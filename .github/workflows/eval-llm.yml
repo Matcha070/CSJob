@@ -1,0 +1,31 @@
+# M2 eval with the LLM stage (Typhoon). Runs on GitHub because TYPHOON_API_KEY lives in the
+# repo secrets. Results are printed in the log and uploaded as an artifact.
+name: eval-llm
+
+on:
+  push:
+    paths:
+      - "eval/**"
+      - "config/roles.yaml"
+      - "config/skills.yaml"
+      - "src/jobmarket/extractor/**"
+      - ".github/workflows/eval-llm.yml"
+  workflow_dispatch: {}
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run python -m eval.run --errors 0
+      - run: uv run python -m eval.run --llm --errors 60
+        env:
+          TYPHOON_API_KEY: ${{ secrets.TYPHOON_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: eval/results/
