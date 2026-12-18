@@ -62,6 +62,7 @@
 <!-- จดสิ่งที่เจอระหว่างทำ เช่น การตัดสินใจ ปัญหา และตัวเลขสำคัญ เรียงจากใหม่ไปเก่า -->
 
 - 2026-12-18 M2 eval รอบ Typhoon (prompt v2): role 0.90, level 0.95, skill P 0.79 / R 0.93, must/nice ตรง 0.96 เหลือ skill precision ที่ยังไม่ถึงด่าน
+- 2026-12-18 M2 eval LLM รอบ 7 (gold รอบ 2 ที่ Matcha อนุมัติ): role 0.91, level 0.95, skill precision 0.86, recall 0.94 เหลือ precision ที่ยังไม่ถึง 0.90 ดู `reports/m2-eval-report.md`
 - 2026-12-18 M2 eval แบบกฎอย่างเดียว (gold ร่าง 100 ประกาศ): role acc 0.75 (0.915 เฉพาะชื่อที่กฎตัดสินได้), level acc 0.83, skill precision 0.70 / recall 0.92 ยังไม่ถึงด่าน รอบ LLM ต้องมี `TYPHOON_API_KEY` ดู `reports/m2-eval-report.md`
 - 2026-12-18 พบว่า LINE MAN Wongnai เก็บเนื้อหางานไว้ใน field `content` ไม่ใช่ `description` แก้ connector แล้ว ดึงใหม่ 56 ประกาศ
 
