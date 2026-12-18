@@ -120,3 +120,15 @@ def test_lmwn_description(load):
     }
     p = lmwn.parse(item, "LINE MAN Wongnai")
     assert "LINE MAN Wongnai" in p.description_html
+
+
+def test_lmwn_fetch_joins_intro_and_content(load):
+    detail = load("careers_lmwn_detail.json")
+
+    class FakeClient:
+        def get_json(self, url, params=None):
+            return [{"id": 1104}] if url == lmwn.API else detail
+
+    items = lmwn.fetch("", FakeClient())
+    assert "About LINE MAN Wongnai" in items[0]["description"]
+    assert "Build data pipelines" in items[0]["description"]  # the job body

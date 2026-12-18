@@ -102,7 +102,8 @@ ENTRY = _ci(
 )
 SENIOR = _ci(
     r"\bsenior\b|\bsr\.?(?![a-z])|\bstaff\b|\bprincipal\b|\blead\b|\bhead\b|\bdirector\b"
-    r"|\bmanager\b|\bvp\b|\bchief\b|\barchitect\b|\bexpert\b|\bsupervisor\b"
+    r"|(?<!product )(?<!project )(?<!program )\bmanager\b"  # product manager = a role, not a level
+    r"|\bvp\b|\bchief\b|\barchitect\b|\bexpert\b|\bsupervisor\b"
 )
 MID = _ci(r"\bmid(-| )?level\b|\b(engineer|developer|analyst|scientist) (ii|2)\b")
 
@@ -210,6 +211,42 @@ def load_skills(path: Path = SKILLS_YAML) -> SkillDictionary:
     )
 
 
+# --- Requirements section ----------------------------------------------------------------
+# Skills are read from the part of a posting that lists what the candidate needs, so a
+# tool named only in the duties or the company blurb does not count. No header -> whole text.
+_REQ_START = _ci(
+    r"^\W*(job |basic |minimum |required |preferred |key )?(qualifications?|requirements?"
+    r"|what you('|’)?ll need|what you need|what we('|’)?re looking for|what we look for"
+    r"|what you('|’)?ll bring|what you bring|what will set you up|who you are|about you"
+    r"|you have|must[- ]haves?"
+    r"|(you('|’)?ll be )?successful if|skills|nice[- ]to[- ]have|it('|’)?s great if|คุณสมบัติ)"
+)
+_REQ_END = _ci(
+    r"^\W*(benefits?|what we offer|why (join|you('|’)?ll love|work)|perks|our (benefits|offer)"
+    r"|equal (employment )?opportunit|additional information|about (the company|us)\b"
+    r"|disclaimer|rewards|สวัสดิการ)"
+)
+
+
+_NICE_HEADER = _ci(r"^\W*(preferred|nice[- ]to[- ]have|it('|’)?s great if)")
+
+
+def requirements_section(text: str) -> str:
+    lines = text.splitlines()
+    start = next(
+        (i for i, ln in enumerate(lines) if len(ln.strip()) <= 80 and _REQ_START.search(ln)), None
+    )
+    if start is None or _NICE_HEADER.search(lines[start]):
+        return text  # musts listed without a header before the "nice to have" part
+    out = []
+    for ln in lines[start:]:
+        if len(ln.strip()) <= 80 and _REQ_END.search(ln):
+            break
+        out.append(ln)
+    section = "\n".join(out)
+    return section if len(section) >= 150 else text
+
+
 # --- One posting -------------------------------------------------------------------------
 @dataclass
 class RuleResult:
@@ -234,7 +271,7 @@ def extract_rules(
     title: str, text: str, roles: RoleDictionary, skills: SkillDictionary
 ) -> RuleResult:
     role_id, status = classify_title(title, roles)
-    found = skills.find(f"{title}\n{text}") if status != "not_tech" else set()
+    found = skills.find(f"{title}\n{requirements_section(text)}") if status != "not_tech" else set()
     return RuleResult(
         role_id=role_id,
         role_status=status,

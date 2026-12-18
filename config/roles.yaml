@@ -19,6 +19,7 @@ not_tech:
   - legal|counsel|lawyer
   - accountant|accounting|\btax\b|audit(or)?\b|treasury|payroll
   - procurement|purchasing
+  - \bcredit\b|\bloan|lending|underwrit|relationship (manager|banker|officer)|wealth|insurance agent|telesales
   - customer (service|support|success|experience)(?! engineer)
   - call cent(er|re)
   - warehouse|logistics|driver|rider|courier
@@ -28,6 +29,10 @@ not_tech:
   # Shopee/SPX logistics: SOC = sorting centre, "network" = delivery network
   - soc (operation|planning|&|and)|\(soc|inbound soc|soc / rc|\bsoce\b
   - network (planning|strategy|expansion)|warehouse network
+  - interpreter|\bfp&a\b|finance (head|manager|director|business partner)|\bfraud\b(?!.*analy)|branch manager
+  - banquet|bell attendant|concierge|\bguest\b|booking
+  - \bsku\b|\bsmt\b|process (quality )?engineer
+  - safety and security|security (guard|officer)|loss prevention
 
 # Titles too vague for a rule; always sent to the LLM.
 ambiguous:
@@ -80,7 +85,7 @@ roles:
     group: data_ai
     depth: fine
     title:
-      - data analy|reporting analyst|insights? analyst|analytics|\bmis\b|(marketing|business|commercial|operations?|pricing|growth|risk|fraud|credit|financial|supply chain|crm) (data )?analyst
+      - data analy|reporting analyst|insights? analyst|analytics|\bmis\b|(marketing|growth|crm|product|bi) (data )?analyst
       - data (specialist|management|governance|quality|steward)
 
   # --- Network & Security (fine) ----------------------------------------------------------

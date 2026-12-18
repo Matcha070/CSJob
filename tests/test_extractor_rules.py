@@ -1,5 +1,6 @@
 import pytest
 
+from jobmarket.extractor import rules as R
 from jobmarket.extractor.rules import (
     classify_title,
     extract_rules,
@@ -185,3 +186,29 @@ def test_dictionary_has_no_duplicate_names():
             key = w.lower()
             assert key not in seen, f"{w!r} in both {seen.get(key)} and {s.name}"
             seen[key] = s.name
+
+
+def test_requirements_section_skips_duties_and_benefits():
+    text = (
+        "About us\nWe use Kafka and Tableau everywhere.\n"
+        "Responsibilities\n- Build dashboards in Tableau for the team and the business users\n"
+        "Qualifications\n- 3+ years of Python and SQL experience building data pipelines\n"
+        "- Strong communication skills with technical and business stakeholders\n"
+        "- Comfortable with cloud data warehouses and writing well-tested pipeline code\n"
+        "Benefits\n- Free Kafka training and a learning budget every year\n"
+    )
+    section = R.requirements_section(text)
+    assert "Python" in section and "Tableau" not in section and "Kafka" not in section
+
+
+def test_requirements_section_falls_back_to_whole_text():
+    no_header = "We need Python and SQL. " * 10
+    assert R.requirements_section(no_header) == no_header
+    nice_first = "- 3+ years of Go\n" + "Nice to have\n- Kafka experience\n" * 10
+    assert R.requirements_section(nice_first) == nice_first  # musts had no header
+
+
+def test_product_manager_is_not_a_seniority():
+    assert R.level_from_title("Product Manager") is None
+    assert R.level_from_title("Senior Product Manager") == "senior"
+    assert R.level_from_title("Department Manager - Network Engineer") == "senior"

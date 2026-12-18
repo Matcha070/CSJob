@@ -17,7 +17,9 @@ def fetch(token: str, client: HttpClient) -> list[dict]:
     for item in items:  # the listing has no description; read each position (M2)
         try:
             detail = client.get_json(f"{API}{item['id']}/", {"locale": "en"})
-            item["description"] = detail.get("description") or ""
+            # "description" is the company intro; the job itself is in "content"
+            parts = (detail.get("description"), detail.get("content"))
+            item["description"] = "\n".join(p for p in parts if p)
         except HttpError as e:
             log.warning("lmwn detail failed: %s", e)
     return items

@@ -62,8 +62,8 @@ skills:
   - {name: gRPC, category: programming, aliases: []}
   - {name: Microservices, category: programming, aliases: [Microservice, Micro-services, microservice architecture]}
   - {name: OOP, category: programming, aliases: [Object-Oriented Programming, Object Oriented Programming, Object-oriented design]}
-  - {name: Data Structures and Algorithms, category: programming, aliases: [Data Structures, Algorithms, DSA]}
-  - {name: Design Patterns, category: programming, aliases: [SOLID]}
+  - {name: Data Structures and Algorithms, category: programming, aliases: [Data Structures, DSA]}
+  - {name: Design Patterns, category: programming, aliases: [], patterns: ["(?i:design\\s+patterns?)", "(?<![A-Za-z])SOLID(?![A-Za-z])"], case_sensitive: true, match_name: false}
   - {name: Unit Testing, category: programming, aliases: [unit test, unit tests, TDD, Test-driven development, JUnit, pytest, Jest]}
   - {name: Selenium, category: programming, aliases: []}
   - {name: Cypress, category: programming, aliases: []}
@@ -99,7 +99,7 @@ skills:
   - {name: Excel, category: bi_viz, aliases: [Microsoft Excel, MS Excel, Advanced Excel, Pivot table, Pivot tables, VLOOKUP, XLOOKUP]}
   - {name: Google Sheets, category: bi_viz, aliases: []}
   - {name: Metabase, category: bi_viz, aliases: [Superset, Apache Superset, Redash]}
-  - {name: Data Visualization, category: bi_viz, aliases: [Data Visualisation, Data viz, Dashboard, Dashboards, Dashboarding]}
+  - {name: Data Visualization, category: bi_viz, aliases: [Data Visualisation, Data viz]}
   - {name: Google Analytics, category: bi_viz, aliases: [GA4, Google Tag Manager, GTM]}
   - {name: Mixpanel, category: bi_viz, aliases: [Amplitude]}
   - {name: A/B Testing, category: bi_viz, aliases: [AB testing, A/B tests, Experimentation, Split testing]}
@@ -128,7 +128,7 @@ skills:
   - {name: CI/CD, category: data_cloud, aliases: [CI / CD, Continuous Integration, Continuous Delivery, Continuous Deployment, Jenkins, GitHub Actions, GitLab CI, ArgoCD, Argo CD]}
   - {name: Linux, category: data_cloud, aliases: [Unix, Ubuntu, RHEL, Red Hat, CentOS]}
   - {name: Windows Server, category: data_cloud, aliases: [Active Directory, Microsoft 365, Office 365, O365]}
-  - {name: Prometheus, category: data_cloud, aliases: [Grafana, Datadog, New Relic, Observability, Monitoring tools]}
+  - {name: Prometheus, category: data_cloud, aliases: [Grafana, Datadog, New Relic]}
   - {name: VMware, category: data_cloud, aliases: [vSphere, Virtualization, Hyper-V]}
   - {name: Serverless, category: data_cloud, aliases: []}
   - {name: RabbitMQ, category: data_cloud, aliases: [Message queue, Message queues, ActiveMQ]}
@@ -168,7 +168,7 @@ skills:
   - {name: Load Balancer, category: network, aliases: [Load Balancing, F5, Nginx, HAProxy]}
   - {name: VPN, category: network, aliases: [IPsec]}
   - {name: Network Monitoring, category: network, aliases: [SNMP, Wireshark, Packet analysis, NOC]}
-  - {name: 5G, category: network, aliases: [4G, LTE, RAN, Telecommunications, Telecom]}
+  - {name: 5G, category: network, aliases: [4G, LTE]}
   - {name: CDN, category: network, aliases: [Cloudflare, Akamai]}
 
   # --- security ---------------------------------------------------------------------------
@@ -201,7 +201,7 @@ skills:
   - {name: Firmware Development, category: iot_embedded, aliases: [Firmware]}
   - {name: PLC, category: iot_embedded, aliases: [PLC programming, Ladder logic, Siemens S7, Allen-Bradley]}
   - {name: SCADA, category: iot_embedded, aliases: [HMI, DCS]}
-  - {name: MQTT, category: iot_embedded, aliases: [CoAP, Zigbee, LoRa, LoRaWAN, BLE, Bluetooth Low Energy]}
+  - {name: MQTT, category: iot_embedded, aliases: [CoAP, Zigbee, LoRaWAN, BLE, Bluetooth Low Energy]}
   - {name: Communication Protocols, category: iot_embedded, aliases: [I2C, SPI, UART, CAN bus, Modbus, RS-485, RS485]}
   - {name: PCB Design, category: iot_embedded, aliases: [Altium, KiCad, Schematic design, Circuit design]}
   - {name: FPGA, category: iot_embedded, aliases: [Verilog, VHDL]}
@@ -211,7 +211,7 @@ skills:
   # --- soft_business ----------------------------------------------------------------------
   - {name: Communication, category: soft_business, aliases: [Communication skills, Communicate, Interpersonal skills, การสื่อสาร, ทักษะการสื่อสาร]}
   - {name: Problem Solving, category: soft_business, aliases: [Problem-solving, Analytical thinking, Critical thinking, Analytical skills, การแก้ปัญหา]}
-  - {name: Teamwork, category: soft_business, aliases: [Team player, Collaboration, Collaborative, ทำงานเป็นทีม]}
+  - {name: Teamwork, category: soft_business, aliases: [Team player, Team-player, ทำงานเป็นทีม]}
   - {name: Stakeholder Management, category: soft_business, aliases: [Stakeholder engagement, Cross-functional collaboration, Cross-functional teams]}
   - {name: Presentation, category: soft_business, aliases: [Presentation skills, Storytelling, Data storytelling, การนำเสนอ]}
   - {name: Leadership, category: soft_business, aliases: [Mentoring, Mentorship, People management, Team lead, ภาวะผู้นำ]}
@@ -230,7 +230,7 @@ skills:
   - {name: Financial Knowledge, category: soft_business, aliases: [Finance domain, Banking domain, Fintech domain, Payments domain, Accounting knowledge]}
   - {name: Business Acumen, category: soft_business, aliases: [Business sense, Commercial awareness, Business understanding]}
   - {name: Attention to Detail, category: soft_business, aliases: [Detail-oriented, Detail oriented, Meticulous]}
-  - {name: Self-motivated, category: soft_business, aliases: [Self-starter, Proactive, Ownership, Fast learner, Quick learner, Eager to learn]}
+  - {name: Self-motivated, category: soft_business, aliases: [Self-starter, Proactive, Fast learner, Quick learner, Eager to learn]}
   - {name: Customer Focus, category: soft_business, aliases: [Customer-centric, Customer centric, Customer-oriented, Service mind, Service-minded]}
 
   # --- language ---------------------------------------------------------------------------

@@ -63,7 +63,13 @@ def predict(item: dict, roles, skills, client) -> dict:
     pred_skills = {k: req for k, (req, _) in m.skills.items()}
     for raw in m.candidates:
         pred_skills.setdefault(normalize(raw), "unknown")
-    return {"role": m.role_id, "level": m.seniority, "skills": pred_skills, "cost": cost}
+    return {
+        "role": m.role_id,
+        "level": m.seniority,
+        "skills": pred_skills,
+        "cost": cost,
+        "rule_matched": rules.role_id is not None,  # title decided by the dictionary
+    }
 
 
 def score(items: list[dict], preds: list[dict], skills) -> dict:
@@ -72,7 +78,10 @@ def score(items: list[dict], preds: list[dict], skills) -> dict:
         gold_sk = {skill_key(s, skills): "must" for s in item.get("must") or []}
         gold_sk |= {skill_key(s, skills): "nice" for s in item.get("nice") or []}
         is_tech = item["role"] != "not_tech"
-        for g in ("all", item.get("language") or "en"):
+        keys = ["all", item.get("language") or "en"]
+        if pred.get("rule_matched"):
+            keys.append("rule_matched")
+        for g in keys:
             c = groups[g]
             c["n"] += 1
             c["role_ok"] += pred["role"] == item["role"]
@@ -130,6 +139,7 @@ def main(argv: list[str] | None = None) -> None:
     )
     ap.add_argument("--llm", action="store_true", help="include the LLM stage")
     ap.add_argument("--no-save", action="store_true")
+    ap.add_argument("--errors", type=int, default=15, help="how many error lines to show")
     args = ap.parse_args(argv)
     mode = "llm" if args.llm else "rules"
     client = llm.make_client() if args.llm else None
@@ -146,8 +156,8 @@ def main(argv: list[str] | None = None) -> None:
     print(f"mode={mode} prompt={llm.PROMPT_VERSION if args.llm else '-'} cost=${cost:.4f}")
     cols = ["n", "role_acc", "level_acc", "skill_precision", "skill_recall", "skill_f1"]
     cols.append("must_nice_agree")
-    print(f"{'':6}" + "".join(f"{c:>17}" for c in cols))
-    for g in ("all", "en", "th"):
+    print(f"{'':13}" + "".join(f"{c:>17}" for c in cols))
+    for g in ("all", "en", "th", "rule_matched"):
         if g not in metrics:
             continue
         row = metrics[g]
@@ -157,14 +167,15 @@ def main(argv: list[str] | None = None) -> None:
             was = (prev or {}).get("metrics", {}).get(g, {}).get(c)
             delta = f" ({v - was:+.2f})" if isinstance(v, float) and isinstance(was, float) else ""
             cells.append(f"{'-' if v is None else v}{delta}")
-        print(f"{g:6}" + "".join(f"{x:>17}" for x in cells))
+        print(f"{g:13}" + "".join(f"{x:>17}" for x in cells))
     if metrics.get("th", {}).get("n", 0) < 20:
         print("note: fewer than 20 Thai postings in the gold set; Thai numbers are not reliable")
     overall = metrics["all"]
     missed = [k for k, t in TARGETS.items() if (overall.get(k) or 0) < t]
     print("targets met" if not missed else f"below target: {', '.join(missed)}")
+    print("rule_matched = postings whose title the dictionary classified (no LLM needed for role)")
     print("\nfirst errors:")
-    print("\n".join(errors(items, preds, skills)) or "(none)")
+    print("\n".join(errors(items, preds, skills, limit=args.errors)) or "(none)")
 
     if not args.no_save:
         RESULTS.mkdir(exist_ok=True)
