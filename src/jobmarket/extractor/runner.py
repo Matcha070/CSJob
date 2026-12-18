@@ -4,7 +4,7 @@ Usage:
     uv run python -m jobmarket.extractor [--limit 20] [--no-llm] [--force]
 
 A posting is (re)processed only when its content_hash differs from extracted_hash, so
-unchanged postings never go to the LLM twice. Without ANTHROPIC_API_KEY (or with
+unchanged postings never go to the LLM twice. Without TYPHOON_API_KEY (or with
 --no-llm) only the rules run; extracted_hash stays empty for postings that still need
 the LLM, so the next run with a key picks them up.
 """
@@ -208,6 +208,9 @@ def run_extraction(
     limit: int | None = None,
     force: bool = False,
 ) -> ExtractStats:
+    if force and client is None:
+        # a rules-only pass would wipe LLM fields of finished postings
+        raise ValueError("--force needs the LLM (set TYPHOON_API_KEY, drop --no-llm)")
     roles, skills = load_roles(), load_skills()
     sync_dictionaries(conn, roles, skills)
     conn.commit()
@@ -263,7 +266,7 @@ def main(argv: list[str] | None = None) -> None:
         db.migrate(conn)
         client = None if args.no_llm else llm.make_client()
         if client is None and not args.no_llm:
-            log.warning("ANTHROPIC_API_KEY not set: running rules only")
+            log.warning("TYPHOON_API_KEY not set: running rules only")
         stats = run_extraction(conn, client, limit=args.limit, force=args.force)
     print(
         f"processed {stats.processed} | LLM calls {stats.llm_calls} | review {stats.review} | "

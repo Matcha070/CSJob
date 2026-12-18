@@ -295,7 +295,7 @@ def main(argv: list[str] | None = None) -> None:
         if not args.no_extract:
             client = llm.make_client()
             if client is None:
-                log.warning("ANTHROPIC_API_KEY not set: extractor runs rules only")
+                log.warning("TYPHOON_API_KEY not set: extractor runs rules only")
             run_extraction(conn, client, run_id=run_id, limit=args.limit)
         row = conn.execute(
             """SELECT status, sources_ok, sources_failed, fetched_postings, open_postings,

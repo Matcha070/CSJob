@@ -1,5 +1,5 @@
-# Weekly collect + clean run (FR-1.1). Needs repo secrets DATABASE_URL (Supabase)
-# and DISCORD_WEBHOOK_URL. Not active until the code is pushed to a GitHub repo.
+# Weekly collect + clean + extract run (FR-1.1). Needs repo secrets DATABASE_URL (Supabase),
+# DISCORD_WEBHOOK_URL and TYPHOON_API_KEY.
 name: weekly-pipeline
 
 on:
@@ -41,6 +41,7 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TYPHOON_API_KEY: ${{ secrets.TYPHOON_API_KEY }}
       - name: Alert on crash
         if: failure()
         run: |

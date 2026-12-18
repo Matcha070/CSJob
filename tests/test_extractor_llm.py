@@ -1,5 +1,4 @@
 import json
-from types import SimpleNamespace
 
 from jobmarket.extractor import llm, schema
 from jobmarket.extractor.rules import extract_rules, load_roles, load_skills
@@ -23,26 +22,21 @@ GOOD = {
 }
 
 
-def response(answer, stop="end_turn", text=None):
+def response(answer, finish="stop", text=None):
     body = text if text is not None else json.dumps(answer)
-    return SimpleNamespace(
-        content=[
-            SimpleNamespace(type="thinking", thinking=""),
-            SimpleNamespace(type="text", text=body),
-        ],
-        usage=SimpleNamespace(input_tokens=1000, output_tokens=200),
-        stop_reason=stop,
-    )
+    return {
+        "choices": [{"message": {"role": "assistant", "content": body}, "finish_reason": finish}],
+        "usage": {"prompt_tokens": 1000, "completion_tokens": 200},
+    }
 
 
 class FakeClient:
     def __init__(self, *responses):
         self._responses = list(responses)
         self.requests = []
-        self.messages = self
 
-    def create(self, **kw):
-        self.requests.append(kw)
+    def chat(self, payload):
+        self.requests.append(payload)
         r = self._responses.pop(0)
         if isinstance(r, Exception):
             raise r
@@ -68,13 +62,17 @@ def test_request_shape():
     res = llm.extract_llm(client, "Data Specialist", "SQL and Excel", RULES, ROLES)
     assert res.status == "ok" and res.answer == GOOD
     req = client.requests[0]
-    assert req["model"] == llm.MODEL
-    assert "temperature" not in req  # current models reject sampling parameters
-    assert req["output_config"]["format"]["type"] == "json_schema"
-    enum = req["output_config"]["format"]["schema"]["properties"]["role_id"]["enum"]
-    assert "not_tech" in enum and "data_analyst" in enum
-    assert "Dictionary matches: Excel, SQL" in req["messages"][0]["content"]
-    assert res.cost_usd == (1000 * 0.10 + 200 * 0.50) / 1e6
+    assert req["model"] == llm.MODEL and req["temperature"] == 0
+    user = req["messages"][1]["content"]
+    assert "- not_tech:" in user and "- data_analyst:" in user
+    assert "Dictionary matches: Excel, SQL" in user
+    assert res.input_tokens == 1000 and res.output_tokens == 200
+    assert res.cost_usd == 0  # free Typhoon API
+
+
+def test_parse_answer_tolerates_fences_and_text():
+    assert llm.parse_answer('```json\n{"a": 1}\n```') == {"a": 1}
+    assert llm.parse_answer('Here it is: {"a": 1} done') == {"a": 1}
 
 
 def test_retry_once_then_ok():
@@ -86,14 +84,14 @@ def test_retry_once_then_ok():
 
 def test_two_bad_answers_go_to_review():
     client = FakeClient(
-        response({**GOOD, "role_id": "astronaut"}), response(None, stop="max_tokens", text="{")
+        response({**GOOD, "role_id": "astronaut"}), response(None, finish="length", text="{")
     )
     res = llm.extract_llm(client, "t", "x", RULES, ROLES)
     assert res.status == "review" and res.answer is None and res.errors
 
 
 def test_api_error_is_error_not_review():
-    client = FakeClient(RuntimeError("boom"), RuntimeError("boom"))
+    client = FakeClient(llm.LlmError("boom"), llm.LlmError("boom"))
     res = llm.extract_llm(client, "t", "x", RULES, ROLES)
     assert res.status == "error"
 
@@ -125,3 +123,27 @@ def test_merge_llm_not_tech_drops_skills():
     rules = extract_rules("Store Manager", "Excel", ROLES, SKILLS)
     m = merge(rules, {**GOOD, "role_id": "not_tech"}, SKILLS)
     assert m.role_id == "not_tech" and m.skills == {} and m.candidates == []
+
+
+def test_typhoon_client_posts_chat_completion(monkeypatch):
+    import io
+    import urllib.request
+
+    sent = {}
+
+    def fake_urlopen(req, timeout):
+        sent["url"], sent["auth"] = req.full_url, req.headers["Authorization"]
+        sent["body"] = json.loads(req.data)
+        return io.BytesIO(json.dumps(response(GOOD)).encode())
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    out = llm.TyphoonClient("k").chat({"model": "m", "messages": []})
+    assert out["choices"][0]["finish_reason"] == "stop"
+    assert sent["url"] == llm.API_URL and sent["auth"] == "Bearer k"
+
+
+def test_make_client_needs_key(monkeypatch):
+    monkeypatch.delenv("TYPHOON_API_KEY", raising=False)
+    assert llm.make_client() is None
+    monkeypatch.setenv("TYPHOON_API_KEY", "k")
+    assert isinstance(llm.make_client(), llm.TyphoonClient)

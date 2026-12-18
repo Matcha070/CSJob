@@ -4,6 +4,7 @@ import os
 
 import pytest
 
+from jobmarket.extractor.llm import LlmError
 from tests.test_extractor_llm import GOOD, FakeClient, response
 from tests.test_pipeline import COMPANIES, fake_fetcher, job
 
@@ -90,7 +91,10 @@ def test_rules_only_then_llm_later(conn):
     assert extract(conn, FakeClient()).processed == 0
 
 
-def test_changed_content_is_extracted_again_and_cost_logged(conn):
+def test_changed_content_is_extracted_again_and_cost_logged(conn, monkeypatch):
+    from jobmarket.extractor import llm
+
+    monkeypatch.setattr(llm, "PRICE_IN", 1.0)  # Typhoon is free; check the plumbing anyway
     run_id = collect(conn, JOBS[:1])
     extract(conn, FakeClient(response(GOOD)), run_id=run_id)
     changed = [job("1", "Data Specialist", html="<p>SQL, Tableau.</p>")]
@@ -100,7 +104,7 @@ def test_changed_content_is_extracted_again_and_cost_logged(conn):
     runs = conn.execute(
         "SELECT model, prompt_version, status FROM extraction_runs ORDER BY extraction_id"
     ).fetchall()
-    assert runs == [("claude-haiku-5-5", "v1", "ok")] * 2
+    assert runs == [("typhoon-v2.5-30b-a3b-instruct", "v1", "ok")] * 2
     cost = conn.execute("SELECT llm_cost_usd FROM pipeline_runs WHERE run_id = %s", (run_id,))
     assert float(cost.fetchone()[0]) > 0
 
@@ -114,5 +118,40 @@ def test_review_queue_and_api_errors(conn):
     assert by_title(conn)["Data Specialist"][3] is True  # not re-sent every week
 
     collect(conn, [job("1", "Data Specialist", html="<p>new text</p>")])
-    extract(conn, FakeClient(RuntimeError("down"), RuntimeError("down")))
+    extract(conn, FakeClient(LlmError("down"), LlmError("down")))
     assert by_title(conn)["Data Specialist"][3] is None  # API error -> retry next run
+
+
+def test_candidate_review(conn, tmp_path):
+    import shutil
+
+    from jobmarket.extractor import candidates
+    from jobmarket.extractor.rules import SKILLS_YAML, load_skills
+
+    path = tmp_path / "skills.yaml"
+    shutil.copy(SKILLS_YAML, path)
+    collect(
+        conn,
+        [
+            job("1", "Data Specialist", html="<p>SQL and Apache Iceberg.</p>"),
+            job("2", "Data Engineer II", html="<p>We use Iceberg tables and PySpark SQL.</p>"),
+        ],
+    )
+    answer = {**GOOD, "skills": [{"name": "Apache Iceberg", "requirement": "must"}]}
+    extract(conn, FakeClient(response(answer), response(answer)))
+    assert [r[0] for r in candidates.pending(conn)] == ["Apache Iceberg"]
+
+    added = candidates.approve(conn, "Apache Iceberg", "data_cloud", path=path)
+    assert load_skills(path).lookup("apache iceberg") == "Apache Iceberg"
+    assert added == 1  # posting 1 names it; posting 2 only says "Iceberg"
+    assert candidates.pending(conn) == []
+
+    candidates.add_alias("Iceberg", "Apache Iceberg", path)
+    assert candidates.backfill(conn, "Apache Iceberg", path) == 1
+    status = conn.execute("SELECT status, mapped_skill_id IS NOT NULL FROM skill_candidates")
+    assert status.fetchall() == [("approved", True)]
+
+    with pytest.raises(ValueError):
+        candidates.add_skill("Python", "programming", path)  # already known
+    with pytest.raises(ValueError):
+        candidates.add_alias("Something", "No Such Skill", path)
