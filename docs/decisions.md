@@ -7,7 +7,7 @@
 - **เหตุผล:** ทักษะที่โผล่ในคำอธิบายบริษัทหรือหน้าที่งานทำให้ precision ต่ำ (0.65 → 0.70 หลังแก้ ส่วน recall ลด 0.01)
 - **soft skill ใน gold:** นับ soft skill และภาษาทุกครั้งที่ส่วนคุณสมบัติขอ (Matcha เลือก 2026-12-18) แก้ป้ายแล้ว 16 ประกาศ
 - **ภาษาไทยใน gold:** มี 10% (เป้าเดิม 30%) เพราะข้อมูลมีประกาศภาษาไทย 26 รายการและไม่มีสาย tech Matcha เลือกลดเกณฑ์เหลือเท่าที่มี (2026-12-18) รายงานตัวเลขภาษาไทยพร้อมหมายเหตุว่ายังเชื่อไม่ได้
-- **สถานะ:** ใช้อยู่ (gold ร่างโดย Claude รอ Matcha ตรวจ)
+- **สถานะ:** ใช้อยู่ (gold ร่างโดย Claude, Matcha ตรวจและเห็นด้วย 2026-12-18)
 
 ## 2026-12-18 M2: ใช้ Typhoon เป็น LLM
 - **ตัดสินใจ:** ใช้ Typhoon `typhoon-v2.5-30b-a3b-instruct` ของ SCB 10X ผ่าน API ฟรีที่ `api.opentyphoon.ai` (OpenAI-compatible, เรียกด้วย urllib ไม่เพิ่ม dependency) temperature 0, ขอ JSON ใน prompt แล้วตรวจด้วย `extractor/schema.py`, ลองใหม่ 1 ครั้ง, key อยู่ใน `TYPHOON_API_KEY` เดิมแผนเสนอ Claude Haiku 5.5 แต่ Matcha เปลี่ยนเป็น Typhoon
