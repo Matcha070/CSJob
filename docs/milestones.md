@@ -35,7 +35,7 @@
 - [x] ติดป้ายชุดทดสอบ 100 ประกาศใน `eval/gold/` (ภาษาไทยอย่างน้อย 30%, กระจายทุกกลุ่ม) (Claude ร่าง, Matcha ตรวจและเห็นด้วยเมื่อ 2026-12-18; ภาษาไทย 10%: Matcha ลดเกณฑ์เหลือเท่าที่มีเมื่อ 2026-12-18 เพราะข้อมูลมีประกาศไทยแค่ 26 รายการและไม่มีสาย tech)
 - [x] `eval/run.py` วัด precision / recall ของทักษะ และ accuracy ของอาชีพกับระดับ แยกตามภาษา
 - [x] Extractor ขั้นพจนานุกรม (rules)
-- [ ] Extractor ขั้น LLM: schema, temperature 0, retry 1 ครั้ง, `prompt_version`, ข้ามประกาศที่ `content_hash` ไม่เปลี่ยน (โค้ด + เทสต์เสร็จ ใช้ Typhoon; ยังไม่ได้รันจริงเพราะรอ `TYPHOON_API_KEY`)
+- [x] Extractor ขั้น LLM: schema, temperature 0, retry 1 ครั้ง, `prompt_version`, ข้ามประกาศที่ `content_hash` ไม่เปลี่ยน (ใช้ Typhoon prompt v2, รัน eval บน GitHub Actions ด้วย secret)
 - [x] ตาราง `posting_skills`, `extraction_runs`, `skill_candidates` (`migrations/003_extraction.sql`, ยังไม่ได้ลง Supabase)
 - [x] วิธีอนุมัติ `skill_candidates` (`python -m jobmarket.extractor.candidates`)
 - [x] รายงานค่าใช้จ่าย LLM ต่อรอบ (`extraction_runs.cost_usd` + `pipeline_runs.llm_cost_usd`; Typhoon ฟรีจึงเป็น 0)
@@ -61,6 +61,7 @@
 
 <!-- จดสิ่งที่เจอระหว่างทำ เช่น การตัดสินใจ ปัญหา และตัวเลขสำคัญ เรียงจากใหม่ไปเก่า -->
 
+- 2026-12-18 M2 eval รอบ Typhoon (prompt v2): role 0.90, level 0.95, skill P 0.79 / R 0.93, must/nice ตรง 0.96 เหลือ skill precision ที่ยังไม่ถึงด่าน
 - 2026-12-18 M2 eval แบบกฎอย่างเดียว (gold ร่าง 100 ประกาศ): role acc 0.75 (0.915 เฉพาะชื่อที่กฎตัดสินได้), level acc 0.83, skill precision 0.70 / recall 0.92 ยังไม่ถึงด่าน รอบ LLM ต้องมี `TYPHOON_API_KEY` ดู `reports/m2-eval-report.md`
 - 2026-12-18 พบว่า LINE MAN Wongnai เก็บเนื้อหางานไว้ใน field `content` ไม่ใช่ `description` แก้ connector แล้ว ดึงใหม่ 56 ประกาศ
 
