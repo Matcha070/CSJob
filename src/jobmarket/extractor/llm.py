@@ -26,7 +26,7 @@ log = logging.getLogger("jobmarket.extractor.llm")
 
 API_URL = "https://api.opentyphoon.ai/v1/chat/completions"
 MODEL = "typhoon-v2.5-30b-a3b-instruct"
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"
 # The free Typhoon API costs nothing; keep the prices here so cost reports stay honest
 # if the project moves to a paid host. USD per million tokens.
 PRICE_IN = 0.0
@@ -47,6 +47,10 @@ Fields:
 - role_id: the occupation, one of the ids listed in the request. Use not_tech when the job
   is not a technology job (sales, operations, HR, finance, logistics and so on), even if
   the company is a tech company. Judge from the duties, not only the title.
+  An analyst, planner or specialist whose work is operations, finance, logistics, risk,
+  fraud, privacy/legal or business planning is not_tech, even when it uses Excel, SQL or
+  dashboards. business_analyst means turning business needs into requirements for IT
+  systems or software.
 - seniority: "intern" (internship, trainee, co-op), "entry" (junior, new graduate, or asks
   for 0-2 years), "mid" (3-4 years, or no level stated and nothing suggests junior or
   senior), "senior" (5+ years, or senior / staff / principal / lead / manager / head roles).

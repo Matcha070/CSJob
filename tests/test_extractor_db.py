@@ -104,7 +104,7 @@ def test_changed_content_is_extracted_again_and_cost_logged(conn, monkeypatch):
     runs = conn.execute(
         "SELECT model, prompt_version, status FROM extraction_runs ORDER BY extraction_id"
     ).fetchall()
-    assert runs == [("typhoon-v2.5-30b-a3b-instruct", "v1", "ok")] * 2
+    assert runs == [(llm.MODEL, llm.PROMPT_VERSION, "ok")] * 2
     cost = conn.execute("SELECT llm_cost_usd FROM pipeline_runs WHERE run_id = %s", (run_id,))
     assert float(cost.fetchone()[0]) > 0
 

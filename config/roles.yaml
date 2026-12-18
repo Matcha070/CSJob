@@ -41,6 +41,7 @@ ambiguous:
   - ^specialist$
   - ^engineer$
   - ^analyst$
+  - ^(senior |junior |staff |principal |lead )?engineer( [ivx]+)?$  # bare "Senior Engineer": let the LLM read the duties
 
 roles:
   # --- Data & AI (fine) -----------------------------------------------------------------
