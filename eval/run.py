@@ -66,7 +66,12 @@ def predict(item: dict, roles, skills, client) -> dict:
     # experiment: keep a dictionary skill only when the LLM also listed it
     llm_named = {skills.lookup(x["name"]) for x in (answer or {}).get("skills", [])}
     confirmed = {k: v for k, v in pred_skills.items() if answer is None or k in llm_named}
+    soft = {x.name for x in skills.skills if x.category in ("soft_business", "language")}
+    soft_confirmed = {
+        k: v for k, v in pred_skills.items() if answer is None or k not in soft or k in llm_named
+    }
     return {
+        "skills_soft_confirmed": soft_confirmed,
         "skills_confirmed": confirmed,
         "candidates": len(m.candidates),
         "role": m.role_id,
@@ -158,6 +163,8 @@ def main(argv: list[str] | None = None) -> None:
     if args.llm:
         alt = [p | {"skills": p["skills_confirmed"]} for p in preds]
         metrics["llm_confirmed"] = score(items, alt, skills)["all"]
+        alt = [p | {"skills": p["skills_soft_confirmed"]} for p in preds]
+        metrics["soft_confirmed"] = score(items, alt, skills)["all"]
     cost = sum(p["cost"] for p in preds)
     n_cand = sum(p["candidates"] for p in preds)
     prev = previous(mode)
@@ -169,7 +176,7 @@ def main(argv: list[str] | None = None) -> None:
     cols = ["n", "role_acc", "level_acc", "skill_precision", "skill_recall", "skill_f1"]
     cols.append("must_nice_agree")
     print(f"{'':13}" + "".join(f"{c:>17}" for c in cols))
-    for g in ("all", "en", "th", "rule_matched", "llm_confirmed"):
+    for g in ("all", "en", "th", "rule_matched", "llm_confirmed", "soft_confirmed"):
         if g not in metrics:
             continue
         row = metrics[g]
@@ -188,6 +195,7 @@ def main(argv: list[str] | None = None) -> None:
     print("rule_matched = postings whose title the dictionary classified (no LLM needed for role)")
     if args.llm:
         print("llm_confirmed = all postings, dictionary skills kept only if the LLM listed them")
+        print("soft_confirmed = same, but only for soft skills and languages")
     print("\nfirst errors:")
     print("\n".join(errors(items, preds, skills, limit=args.errors)) or "(none)")
 

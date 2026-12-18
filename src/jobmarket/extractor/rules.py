@@ -253,6 +253,15 @@ def requirements_section(text: str) -> str:
     return section if len(section) >= 150 else text
 
 
+_DEGREE_LINE = _ci(r"degree|bachelor|master'?s|ph\.?d|ปริญญา")
+
+
+def skill_text(text: str) -> str:
+    """Requirements section minus degree lines ("BSc in Statistics" names a field, not a skill)."""
+    lines = requirements_section(text).splitlines()
+    return "\n".join(ln for ln in lines if not _DEGREE_LINE.search(ln))
+
+
 # --- One posting -------------------------------------------------------------------------
 @dataclass
 class RuleResult:
@@ -277,7 +286,7 @@ def extract_rules(
     title: str, text: str, roles: RoleDictionary, skills: SkillDictionary
 ) -> RuleResult:
     role_id, status = classify_title(title, roles)
-    found = skills.find(f"{title}\n{requirements_section(text)}") if status != "not_tech" else set()
+    found = skills.find(f"{title}\n{skill_text(text)}") if status != "not_tech" else set()
     return RuleResult(
         role_id=role_id,
         role_status=status,

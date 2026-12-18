@@ -72,7 +72,7 @@ skills:
   - {name: Robot Framework, category: programming, aliases: []}
   - {name: Postman, category: programming, aliases: []}
   - {name: JMeter, category: programming, aliases: [k6, Load testing, Performance testing]}
-  - {name: Git, category: programming, aliases: [GitHub, GitLab, Bitbucket, Version control]}
+  - {name: Git, category: programming, aliases: [Bitbucket, Version control], patterns: ["(?<![A-Za-z0-9_+#.])Git(Hub|Lab)?(?![A-Za-z0-9_+#])(?!\\s+(Actions|CI|Copilot))"]}
   - {name: Unity, category: programming, aliases: [Unity3D], case_sensitive: true}
   - {name: Unreal Engine, category: programming, aliases: [Unreal]}
 
@@ -106,7 +106,7 @@ skills:
   - {name: Statistics, category: bi_viz, aliases: [Statistical analysis, Statistical, Hypothesis testing, สถิติ]}
 
   # --- data_cloud -------------------------------------------------------------------------
-  - {name: AWS, category: data_cloud, aliases: [Amazon Web Services, EC2, S3, AWS Lambda, Lambda, Redshift, AWS Glue, EMR, SageMaker]}
+  - {name: AWS, category: data_cloud, aliases: [Amazon Web Services, EC2, AWS Lambda, Redshift, AWS Glue, Amazon EMR, AWS EMR, SageMaker]}
   - {name: Azure, category: data_cloud, aliases: [Microsoft Azure, Azure Data Factory, ADF, Synapse, Azure Synapse]}
   - {name: GCP, category: data_cloud, aliases: [Google Cloud, Google Cloud Platform, Cloud Functions, Dataflow, Pub/Sub]}
   - {name: BigQuery, category: data_cloud, aliases: [Big Query]}
@@ -118,7 +118,7 @@ skills:
   - {name: Airflow, category: data_cloud, aliases: [Apache Airflow, Cloud Composer]}
   - {name: dbt, category: data_cloud, aliases: [data build tool]}
   - {name: Flink, category: data_cloud, aliases: [Apache Flink]}
-  - {name: ETL, category: data_cloud, aliases: [ELT, ETL/ELT, Data pipeline, Data pipelines, Data integration]}
+  - {name: ETL, category: data_cloud, aliases: [ELT, ETL/ELT]}
   - {name: Data Warehouse, category: data_cloud, aliases: [Data Warehousing, Data Lake, Lakehouse, Data Lakehouse, DWH, EDW]}
   - {name: Informatica, category: data_cloud, aliases: [Talend, SSIS, Pentaho, DataStage]}
   - {name: Docker, category: data_cloud, aliases: [Containerization, Containerized]}
@@ -214,9 +214,9 @@ skills:
   - {name: Teamwork, category: soft_business, aliases: [Team player, Team-player, ทำงานเป็นทีม]}
   - {name: Stakeholder Management, category: soft_business, aliases: [Stakeholder engagement, Cross-functional collaboration, Cross-functional teams]}
   - {name: Presentation, category: soft_business, aliases: [Presentation skills, Storytelling, Data storytelling, การนำเสนอ]}
-  - {name: Leadership, category: soft_business, aliases: [Mentoring, Mentorship, People management, Team lead, ภาวะผู้นำ]}
+  - {name: Leadership, category: soft_business, aliases: [Mentoring, People management, Team lead, ภาวะผู้นำ]}
   - {name: Project Management, category: soft_business, aliases: [PMP, PRINCE2, การบริหารโครงการ]}
-  - {name: Agile, category: soft_business, aliases: [Scrum, Kanban, Agile methodology, SAFe, Sprint]}
+  - {name: Agile, category: soft_business, aliases: [Scrum, Kanban, Agile methodology]}
   - {name: Jira, category: soft_business, aliases: [Confluence, Atlassian]}
   - {name: Requirements Gathering, category: soft_business, aliases: [Requirement gathering, Requirements analysis, Requirement analysis, BRD, FRD, User stories, User story, Business requirements]}
   - {name: Process Improvement, category: soft_business, aliases: [Business process, BPMN, Process mapping, Lean Six Sigma, Six Sigma]}

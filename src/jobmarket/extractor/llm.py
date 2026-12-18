@@ -26,7 +26,7 @@ log = logging.getLogger("jobmarket.extractor.llm")
 
 API_URL = "https://api.opentyphoon.ai/v1/chat/completions"
 MODEL = "typhoon-v2.5-30b-a3b-instruct"
-PROMPT_VERSION = "v2"
+PROMPT_VERSION = "v3"
 # The free Typhoon API costs nothing; keep the prices here so cost reports stay honest
 # if the project moves to a paid host. USD per million tokens.
 PRICE_IN = 0.0
@@ -64,8 +64,11 @@ Fields:
   qualifications and "nice" for preferred / a plus / bonus. Use the shortest common
   English name ("Python", "Power BI", "Kubernetes", "English"), one entry per skill, no
   duplicates. Include the skills under "Dictionary matches" when the posting really asks
-  for them, and add any the dictionary missed. Leave out generic phrases that are not
-  skills ("a degree", "good attitude"), the company's own product names, and benefits.
+  for them, and add any the dictionary missed. Take skills only from what the candidate
+  must or should bring (requirements / qualifications); a tool named only in the duties,
+  the team or the company description does not count. Leave out generic phrases that are
+  not skills ("a degree", "good attitude"), fields of study ("degree in Statistics"), the
+  company's own product names, and benefits.
 """
 
 
