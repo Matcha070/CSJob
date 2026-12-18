@@ -1,7 +1,9 @@
 """Weekly pipeline: collect -> raw -> clean -> postings, logged in pipeline_runs.
 
+Then runs the extractor (roles, levels, skills) on new or changed postings.
+
 Usage:
-    uv run python -m jobmarket.pipeline [--limit 20] [--only greenhouse:agoda ...]
+    uv run python -m jobmarket.pipeline [--limit 20] [--only greenhouse:agoda ...] [--no-extract]
 """
 
 import argparse
@@ -18,6 +20,8 @@ from psycopg.types.json import Jsonb
 from jobmarket import db
 from jobmarket.cleaner import clean, is_thailand
 from jobmarket.connectors import get_connector
+from jobmarket.extractor import llm
+from jobmarket.extractor.runner import run_extraction
 from jobmarket.http import HttpClient
 from jobmarket.models import JobPosting
 
@@ -281,12 +285,18 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--limit", type=int, help="max postings per source (small test runs)")
     ap.add_argument("--only", nargs="*", help="sources to run, e.g. greenhouse:agoda lever")
     ap.add_argument("--delay", type=float, default=1.0, help="seconds between requests")
+    ap.add_argument("--no-extract", action="store_true", help="skip the M2 extractor step")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     with db.connect() as conn:
         db.migrate(conn)
         fetcher = default_fetcher(HttpClient(delay=args.delay), args.limit)
         run_id = run(conn, fetcher, args.only, close=not args.limit)
+        if not args.no_extract:
+            client = llm.make_client()
+            if client is None:
+                log.warning("ANTHROPIC_API_KEY not set: extractor runs rules only")
+            run_extraction(conn, client, run_id=run_id, limit=args.limit)
         row = conn.execute(
             """SELECT status, sources_ok, sources_failed, fetched_postings, open_postings,
                       new_postings, closed_postings FROM pipeline_runs WHERE run_id = %s""",

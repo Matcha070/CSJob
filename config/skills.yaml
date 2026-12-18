@@ -1,0 +1,241 @@
+# Skill dictionary (PRD section 4). One canonical name per skill, plus aliases and a category.
+# The rule extractor matches `name` and every alias as whole words, case-insensitively,
+# where "whole word" means not glued to another Latin letter/digit (Thai text around it is ok).
+# Use `case_sensitive: true` for short names that are also common words ("Go", "R", "C").
+# Use `patterns` for regexes when a plain alias would match too much.
+# New skills come only from approved skill_candidates (scripts/review_candidates.py).
+#
+# categories:
+#   programming       ภาษาโปรแกรม + framework
+#   database_sql      ฐานข้อมูล / SQL
+#   bi_viz            BI / visualization
+#   data_cloud        data platform / cloud / devops tooling
+#   ml_ai             ML / AI
+#   network           network
+#   security          security
+#   iot_embedded      IoT / embedded
+#   soft_business     soft skill / ธุรกิจ
+#   language          ภาษา (คน)
+
+skills:
+  # --- programming ------------------------------------------------------------------------
+  - {name: Python, category: programming, aliases: [ไพธอน]}
+  - {name: Java, category: programming, aliases: [], patterns: ["(?<![A-Za-z0-9_+#.])Java(?!\\s*Script)(?![A-Za-z0-9_+#])"], case_sensitive: true, match_name: false}
+  - {name: JavaScript, category: programming, aliases: [Java Script, ECMAScript, ES6]}
+  - {name: TypeScript, category: programming, aliases: []}
+  - {name: Go, category: programming, aliases: [Golang, Go lang], patterns: ["(?<![A-Za-z0-9_+#.])Go(?=\\s*(,|/|\\)|and\\b|or\\b|developer|engineer|programming|language))"], case_sensitive: true, match_name: false}
+  - {name: C, category: programming, aliases: [], patterns: ["(?<![A-Za-z0-9_+#.])C(?=\\s*(/|,)\\s*C\\+\\+)", "(?<=[,/]\\s)C(?=[,/)]|\\s+(and|or)\\b)", "(?<=[,/])C(?=[,/)])"], case_sensitive: true, match_name: false}
+  - {name: C++, category: programming, aliases: [CPP]}
+  - {name: C#, category: programming, aliases: [C Sharp, CSharp]}
+  - {name: .NET, category: programming, aliases: [dotnet, ASP.NET, .NET Core]}
+  - {name: Kotlin, category: programming, aliases: []}
+  - {name: Swift, category: programming, aliases: [SwiftUI], case_sensitive: true}
+  - {name: Objective-C, category: programming, aliases: [ObjC, Objective C]}
+  - {name: Dart, category: programming, aliases: [], case_sensitive: true}
+  - {name: Flutter, category: programming, aliases: []}
+  - {name: React Native, category: programming, aliases: []}
+  - {name: PHP, category: programming, aliases: []}
+  - {name: Laravel, category: programming, aliases: []}
+  - {name: Ruby, category: programming, aliases: [Ruby on Rails, Rails], case_sensitive: true}
+  - {name: Rust, category: programming, aliases: [], case_sensitive: true}
+  - {name: Scala, category: programming, aliases: [], case_sensitive: true}
+  - {name: R, category: programming, aliases: [RStudio, R language, R programming], patterns: ["(?:Python|SQL|SAS|Scala|Java|SPSS|Stata)\\s*(?:,|/|\\bor\\b|\\band\\b)\\s*R(?![A-Za-z0-9_+#&])", "(?<![A-Za-z0-9_+#.&])R\\s*(?:,|/|\\bor\\b|\\band\\b)\\s*(?:Python|SQL|SAS|Scala|SPSS|Stata)", "[,/(]\\s*R\\s*[,/)]"], case_sensitive: true, match_name: false}
+  - {name: MATLAB, category: programming, aliases: []}
+  - {name: SAS, category: programming, aliases: [SAS Enterprise Guide], case_sensitive: true}
+  - {name: Bash, category: programming, aliases: [Shell script, Shell scripting, Unix shell]}
+  - {name: PowerShell, category: programming, aliases: []}
+  - {name: VBA, category: programming, aliases: [Excel VBA, Visual Basic]}
+  - {name: Solidity, category: programming, aliases: []}
+  - {name: HTML, category: programming, aliases: [HTML5]}
+  - {name: CSS, category: programming, aliases: [CSS3, SCSS, Sass, Tailwind, TailwindCSS]}
+  - {name: React, category: programming, aliases: [React.js, ReactJS, React JS], patterns: ["(?<![A-Za-z0-9_+#.])React(?!\\s*Native)(?![A-Za-z0-9_+#])"], match_name: false}
+  - {name: Next.js, category: programming, aliases: [NextJS, Next JS]}
+  - {name: Vue.js, category: programming, aliases: [Vue, VueJS, Nuxt]}
+  - {name: Angular, category: programming, aliases: [AngularJS]}
+  - {name: Node.js, category: programming, aliases: [NodeJS, Node JS, Express.js, ExpressJS, NestJS]}
+  - {name: Spring Boot, category: programming, aliases: [Spring, Spring Framework]}
+  - {name: Django, category: programming, aliases: []}
+  - {name: FastAPI, category: programming, aliases: []}
+  - {name: Flask, category: programming, aliases: []}
+  - {name: REST API, category: programming, aliases: [RESTful, REST APIs, RESTful API, RESTful APIs, Web API]}
+  - {name: GraphQL, category: programming, aliases: []}
+  - {name: gRPC, category: programming, aliases: []}
+  - {name: Microservices, category: programming, aliases: [Microservice, Micro-services, microservice architecture]}
+  - {name: OOP, category: programming, aliases: [Object-Oriented Programming, Object Oriented Programming, Object-oriented design]}
+  - {name: Data Structures and Algorithms, category: programming, aliases: [Data Structures, Algorithms, DSA]}
+  - {name: Design Patterns, category: programming, aliases: [SOLID]}
+  - {name: Unit Testing, category: programming, aliases: [unit test, unit tests, TDD, Test-driven development, JUnit, pytest, Jest]}
+  - {name: Selenium, category: programming, aliases: []}
+  - {name: Cypress, category: programming, aliases: []}
+  - {name: Playwright, category: programming, aliases: []}
+  - {name: Appium, category: programming, aliases: []}
+  - {name: Robot Framework, category: programming, aliases: []}
+  - {name: Postman, category: programming, aliases: []}
+  - {name: JMeter, category: programming, aliases: [k6, Load testing, Performance testing]}
+  - {name: Git, category: programming, aliases: [GitHub, GitLab, Bitbucket, Version control]}
+  - {name: Unity, category: programming, aliases: [Unity3D], case_sensitive: true}
+  - {name: Unreal Engine, category: programming, aliases: [Unreal]}
+
+  # --- database_sql -----------------------------------------------------------------------
+  - {name: SQL, category: database_sql, aliases: [T-SQL, PL/SQL, TSQL, ANSI SQL]}
+  - {name: PostgreSQL, category: database_sql, aliases: [Postgres]}
+  - {name: MySQL, category: database_sql, aliases: [MariaDB]}
+  - {name: SQL Server, category: database_sql, aliases: [MSSQL, MS SQL, Microsoft SQL Server]}
+  - {name: Oracle Database, category: database_sql, aliases: [Oracle DB, Oracle SQL]}
+  - {name: MongoDB, category: database_sql, aliases: [Mongo]}
+  - {name: Redis, category: database_sql, aliases: []}
+  - {name: Cassandra, category: database_sql, aliases: []}
+  - {name: Elasticsearch, category: database_sql, aliases: [Elastic Search, ELK, OpenSearch]}
+  - {name: DynamoDB, category: database_sql, aliases: []}
+  - {name: NoSQL, category: database_sql, aliases: []}
+  - {name: Data Modeling, category: database_sql, aliases: [Data Modelling, Dimensional modeling, Dimensional modelling, Star schema, Kimball]}
+  - {name: Database Design, category: database_sql, aliases: [Database tuning, Query optimization, Query tuning]}
+
+  # --- bi_viz -----------------------------------------------------------------------------
+  - {name: Power BI, category: bi_viz, aliases: [PowerBI, PBI, Microsoft Power BI, DAX, Power Query]}
+  - {name: Tableau, category: bi_viz, aliases: []}
+  - {name: Looker, category: bi_viz, aliases: [LookML, Looker Studio, Google Data Studio, Data Studio]}
+  - {name: Qlik, category: bi_viz, aliases: [QlikView, Qlik Sense]}
+  - {name: Excel, category: bi_viz, aliases: [Microsoft Excel, MS Excel, Advanced Excel, Pivot table, Pivot tables, VLOOKUP, XLOOKUP]}
+  - {name: Google Sheets, category: bi_viz, aliases: []}
+  - {name: Metabase, category: bi_viz, aliases: [Superset, Apache Superset, Redash]}
+  - {name: Data Visualization, category: bi_viz, aliases: [Data Visualisation, Data viz, Dashboard, Dashboards, Dashboarding]}
+  - {name: Google Analytics, category: bi_viz, aliases: [GA4, Google Tag Manager, GTM]}
+  - {name: Mixpanel, category: bi_viz, aliases: [Amplitude]}
+  - {name: A/B Testing, category: bi_viz, aliases: [AB testing, A/B tests, Experimentation, Split testing]}
+  - {name: Statistics, category: bi_viz, aliases: [Statistical analysis, Statistical, Hypothesis testing, สถิติ]}
+
+  # --- data_cloud -------------------------------------------------------------------------
+  - {name: AWS, category: data_cloud, aliases: [Amazon Web Services, EC2, S3, AWS Lambda, Lambda, Redshift, AWS Glue, EMR, SageMaker]}
+  - {name: Azure, category: data_cloud, aliases: [Microsoft Azure, Azure Data Factory, ADF, Synapse, Azure Synapse]}
+  - {name: GCP, category: data_cloud, aliases: [Google Cloud, Google Cloud Platform, Cloud Functions, Dataflow, Pub/Sub]}
+  - {name: BigQuery, category: data_cloud, aliases: [Big Query]}
+  - {name: Snowflake, category: data_cloud, aliases: []}
+  - {name: Databricks, category: data_cloud, aliases: [Delta Lake]}
+  - {name: Apache Spark, category: data_cloud, aliases: [Spark, PySpark, Spark SQL]}
+  - {name: Hadoop, category: data_cloud, aliases: [HDFS, Hive, Apache Hive, Impala]}
+  - {name: Kafka, category: data_cloud, aliases: [Apache Kafka, Kafka Streams, Confluent]}
+  - {name: Airflow, category: data_cloud, aliases: [Apache Airflow, Cloud Composer]}
+  - {name: dbt, category: data_cloud, aliases: [data build tool]}
+  - {name: Flink, category: data_cloud, aliases: [Apache Flink]}
+  - {name: ETL, category: data_cloud, aliases: [ELT, ETL/ELT, Data pipeline, Data pipelines, Data integration]}
+  - {name: Data Warehouse, category: data_cloud, aliases: [Data Warehousing, Data Lake, Lakehouse, Data Lakehouse, DWH, EDW]}
+  - {name: Informatica, category: data_cloud, aliases: [Talend, SSIS, Pentaho, DataStage]}
+  - {name: Docker, category: data_cloud, aliases: [Containerization, Containerized]}
+  - {name: Kubernetes, category: data_cloud, aliases: [K8s, EKS, GKE, AKS, OpenShift, Helm]}
+  - {name: Terraform, category: data_cloud, aliases: [Infrastructure as Code, IaC, CloudFormation, Pulumi]}
+  - {name: Ansible, category: data_cloud, aliases: [Puppet]}
+  - {name: CI/CD, category: data_cloud, aliases: [CI / CD, Continuous Integration, Continuous Delivery, Continuous Deployment, Jenkins, GitHub Actions, GitLab CI, ArgoCD, Argo CD]}
+  - {name: Linux, category: data_cloud, aliases: [Unix, Ubuntu, RHEL, Red Hat, CentOS]}
+  - {name: Windows Server, category: data_cloud, aliases: [Active Directory, Microsoft 365, Office 365, O365]}
+  - {name: Prometheus, category: data_cloud, aliases: [Grafana, Datadog, New Relic, Observability, Monitoring tools]}
+  - {name: VMware, category: data_cloud, aliases: [vSphere, Virtualization, Hyper-V]}
+  - {name: Serverless, category: data_cloud, aliases: []}
+  - {name: RabbitMQ, category: data_cloud, aliases: [Message queue, Message queues, ActiveMQ]}
+
+  # --- ml_ai ------------------------------------------------------------------------------
+  - {name: Machine Learning, category: ml_ai, aliases: [ML, การเรียนรู้ของเครื่อง], case_sensitive: false}
+  - {name: Deep Learning, category: ml_ai, aliases: [Neural Networks, Neural Network]}
+  - {name: TensorFlow, category: ml_ai, aliases: [Keras, TF2]}
+  - {name: PyTorch, category: ml_ai, aliases: [Torch]}
+  - {name: scikit-learn, category: ml_ai, aliases: [sklearn, scikit learn]}
+  - {name: XGBoost, category: ml_ai, aliases: [LightGBM, CatBoost, Gradient boosting]}
+  - {name: Pandas, category: ml_ai, aliases: []}
+  - {name: NumPy, category: ml_ai, aliases: [SciPy]}
+  - {name: Jupyter, category: ml_ai, aliases: [Jupyter Notebook, JupyterLab]}
+  - {name: NLP, category: ml_ai, aliases: [Natural Language Processing, Text mining, Named entity recognition]}
+  - {name: Computer Vision, category: ml_ai, aliases: [Image processing, OpenCV, Object detection, YOLO]}
+  - {name: LLM, category: ml_ai, aliases: [LLMs, Large Language Model, Large Language Models, GPT, Generative AI, GenAI, Gen AI]}
+  - {name: RAG, category: ml_ai, aliases: [Retrieval-Augmented Generation, Retrieval Augmented Generation, Vector database, Vector databases, Vector DB, Pinecone, FAISS, pgvector]}
+  - {name: LangChain, category: ml_ai, aliases: [LlamaIndex, LangGraph]}
+  - {name: Prompt Engineering, category: ml_ai, aliases: []}
+  - {name: Hugging Face, category: ml_ai, aliases: [HuggingFace, Transformers]}
+  - {name: MLOps, category: ml_ai, aliases: [MLflow, Kubeflow, Model deployment, Model serving, Vertex AI]}
+  - {name: Recommender Systems, category: ml_ai, aliases: [Recommendation system, Recommendation systems, Recommender system, Recommendation engine]}
+  - {name: Time Series, category: ml_ai, aliases: [Forecasting, Time-series]}
+  - {name: Reinforcement Learning, category: ml_ai, aliases: []}
+  - {name: Predictive Modeling, category: ml_ai, aliases: [Predictive Modelling, Predictive analytics, Regression models, Regression analysis, Classification models]}
+  - {name: Feature Engineering, category: ml_ai, aliases: []}
+
+  # --- network ----------------------------------------------------------------------------
+  - {name: TCP/IP, category: network, aliases: [TCP, OSI model, IP networking]}
+  - {name: Routing and Switching, category: network, aliases: [Routers, BGP, OSPF, EIGRP, MPLS, VLAN, VLANs, Layer 2, Layer 3]}
+  - {name: Cisco, category: network, aliases: [CCNA, CCNP, CCIE, Cisco IOS]}
+  - {name: Juniper, category: network, aliases: [JNCIA, JNCIP]}
+  - {name: SD-WAN, category: network, aliases: [SDWAN, WAN, LAN, LAN/WAN]}
+  - {name: Wireless Networking, category: network, aliases: [WiFi, Wi-Fi, WLAN, Aruba]}
+  - {name: DNS, category: network, aliases: [DHCP]}
+  - {name: Load Balancer, category: network, aliases: [Load Balancing, F5, Nginx, HAProxy]}
+  - {name: VPN, category: network, aliases: [IPsec]}
+  - {name: Network Monitoring, category: network, aliases: [SNMP, Wireshark, Packet analysis, NOC]}
+  - {name: 5G, category: network, aliases: [4G, LTE, RAN, Telecommunications, Telecom]}
+  - {name: CDN, category: network, aliases: [Cloudflare, Akamai]}
+
+  # --- security ---------------------------------------------------------------------------
+  - {name: SIEM, category: security, aliases: [Splunk, QRadar, Microsoft Sentinel, Azure Sentinel, ArcSight, LogRhythm]}
+  - {name: SOC Operations, category: security, aliases: [Security Operations Center, Security Operations Centre, Security monitoring]}
+  - {name: Incident Response, category: security, aliases: [DFIR, Digital forensics, Forensics]}
+  - {name: Threat Intelligence, category: security, aliases: [Threat hunting, MITRE ATT&CK, MITRE ATTACK]}
+  - {name: Penetration Testing, category: security, aliases: [Pentest, Pentesting, Pen test, Ethical hacking, Red team, Red teaming, Burp Suite, Metasploit]}
+  - {name: Vulnerability Management, category: security, aliases: [Vulnerability assessment, VAPT, Nessus, Qualys, Rapid7]}
+  - {name: Firewall, category: security, aliases: [Firewalls, Palo Alto, Fortinet, FortiGate, Check Point, Checkpoint, NGFW, WAF]}
+  - {name: IDS/IPS, category: security, aliases: [IDS, IPS, Intrusion detection, Intrusion prevention]}
+  - {name: EDR, category: security, aliases: [XDR, CrowdStrike, SentinelOne, Microsoft Defender, Carbon Black]}
+  - {name: IAM, category: security, aliases: [Identity and Access Management, Identity & Access Management, Okta, SSO, Single Sign-On, PAM, CyberArk, Active Directory security]}
+  - {name: Cloud Security, category: security, aliases: [CSPM, CNAPP, Cloud security posture]}
+  - {name: Application Security, category: security, aliases: [AppSec, OWASP, SAST, DAST, Secure coding, DevSecOps]}
+  - {name: Cryptography, category: security, aliases: [Encryption, PKI, TLS, SSL/TLS, HSM]}
+  - {name: ISO 27001, category: security, aliases: [ISO/IEC 27001, ISMS]}
+  - {name: NIST, category: security, aliases: [NIST CSF, NIST Cybersecurity Framework]}
+  - {name: PCI DSS, category: security, aliases: [PCI-DSS, PCI]}
+  - {name: GRC, category: security, aliases: [Governance Risk and Compliance, Risk assessment, IT risk, IT audit, SOC 2, SOC2]}
+  - {name: Data Privacy, category: security, aliases: [PDPA, GDPR, Data protection]}
+  - {name: Security Certifications, category: security, aliases: [CISSP, CISM, CEH, OSCP, Security+, CompTIA Security+, GIAC, CISA]}
+  - {name: Malware Analysis, category: security, aliases: [Reverse engineering]}
+
+  # --- iot_embedded -----------------------------------------------------------------------
+  - {name: Embedded C, category: iot_embedded, aliases: [Embedded C/C++, Embedded software, Embedded systems, Embedded system]}
+  - {name: Microcontrollers, category: iot_embedded, aliases: [Microcontroller, MCU, STM32, ESP32, Arduino, ARM Cortex, Raspberry Pi]}
+  - {name: RTOS, category: iot_embedded, aliases: [FreeRTOS, Zephyr, Real-time operating system]}
+  - {name: Embedded Linux, category: iot_embedded, aliases: [Yocto, Buildroot]}
+  - {name: Firmware Development, category: iot_embedded, aliases: [Firmware]}
+  - {name: PLC, category: iot_embedded, aliases: [PLC programming, Ladder logic, Siemens S7, Allen-Bradley]}
+  - {name: SCADA, category: iot_embedded, aliases: [HMI, DCS]}
+  - {name: MQTT, category: iot_embedded, aliases: [CoAP, Zigbee, LoRa, LoRaWAN, BLE, Bluetooth Low Energy]}
+  - {name: Communication Protocols, category: iot_embedded, aliases: [I2C, SPI, UART, CAN bus, Modbus, RS-485, RS485]}
+  - {name: PCB Design, category: iot_embedded, aliases: [Altium, KiCad, Schematic design, Circuit design]}
+  - {name: FPGA, category: iot_embedded, aliases: [Verilog, VHDL]}
+  - {name: ROS, category: iot_embedded, aliases: [Robot Operating System, ROS2]}
+  - {name: IoT Platforms, category: iot_embedded, aliases: [AWS IoT, Azure IoT, IoT platform, Edge computing]}
+
+  # --- soft_business ----------------------------------------------------------------------
+  - {name: Communication, category: soft_business, aliases: [Communication skills, Communicate, Interpersonal skills, การสื่อสาร, ทักษะการสื่อสาร]}
+  - {name: Problem Solving, category: soft_business, aliases: [Problem-solving, Analytical thinking, Critical thinking, Analytical skills, การแก้ปัญหา]}
+  - {name: Teamwork, category: soft_business, aliases: [Team player, Collaboration, Collaborative, ทำงานเป็นทีม]}
+  - {name: Stakeholder Management, category: soft_business, aliases: [Stakeholder engagement, Cross-functional collaboration, Cross-functional teams]}
+  - {name: Presentation, category: soft_business, aliases: [Presentation skills, Storytelling, Data storytelling, การนำเสนอ]}
+  - {name: Leadership, category: soft_business, aliases: [Mentoring, Mentorship, People management, Team lead, ภาวะผู้นำ]}
+  - {name: Project Management, category: soft_business, aliases: [PMP, PRINCE2, การบริหารโครงการ]}
+  - {name: Agile, category: soft_business, aliases: [Scrum, Kanban, Agile methodology, SAFe, Sprint]}
+  - {name: Jira, category: soft_business, aliases: [Confluence, Atlassian]}
+  - {name: Requirements Gathering, category: soft_business, aliases: [Requirement gathering, Requirements analysis, Requirement analysis, BRD, FRD, User stories, User story, Business requirements]}
+  - {name: Process Improvement, category: soft_business, aliases: [Business process, BPMN, Process mapping, Lean Six Sigma, Six Sigma]}
+  - {name: UML, category: soft_business, aliases: [Use case diagram, Flowchart, Flowcharts, ER diagram]}
+  - {name: UX/UI Design, category: soft_business, aliases: [UX, UI/UX, UX/UI, User experience, User interface design, Figma, Adobe XD, Wireframe, Wireframing, Prototyping, User research]}
+  - {name: Product Management, category: soft_business, aliases: [Product roadmap, Product strategy, Product discovery]}
+  - {name: ITIL, category: soft_business, aliases: [IT Service Management, ITSM, ServiceNow]}
+  - {name: SAP, category: soft_business, aliases: [SAP ERP, SAP S/4HANA, S/4HANA, SAP HANA, SAP ABAP, ABAP, SAP FICO, SAP MM, SAP SD]}
+  - {name: ERP, category: soft_business, aliases: [Microsoft Dynamics, Dynamics 365, NetSuite, Odoo, Oracle ERP]}
+  - {name: Salesforce, category: soft_business, aliases: [Salesforce CRM, Apex]}
+  - {name: Financial Knowledge, category: soft_business, aliases: [Finance domain, Banking domain, Fintech domain, Payments domain, Accounting knowledge]}
+  - {name: Business Acumen, category: soft_business, aliases: [Business sense, Commercial awareness, Business understanding]}
+  - {name: Attention to Detail, category: soft_business, aliases: [Detail-oriented, Detail oriented, Meticulous]}
+  - {name: Self-motivated, category: soft_business, aliases: [Self-starter, Proactive, Ownership, Fast learner, Quick learner, Eager to learn]}
+  - {name: Customer Focus, category: soft_business, aliases: [Customer-centric, Customer centric, Customer-oriented, Service mind, Service-minded]}
+
+  # --- language ---------------------------------------------------------------------------
+  - {name: English, category: language, aliases: [ภาษาอังกฤษ, อังกฤษ, TOEIC, IELTS, TOEFL]}
+  - {name: Thai, category: language, aliases: [ภาษาไทย], patterns: ["Thai\\s+(?:language|speaker|speaking|native|fluency|proficiency)", "(?:fluent|fluency|proficient|proficiency)\\s+in\\s+(?:English\\s+(?:and|&)\\s+)?Thai(?![A-Za-z])", "(?:English|Mandarin|Chinese|Japanese)\\s*(?:and|&|/|,)\\s*Thai(?![A-Za-z])", "(?<![A-Za-z])Thai\\s*(?:and|&|/|,)\\s*English"], match_name: false}
+  - {name: Chinese, category: language, aliases: [Mandarin, ภาษาจีน, HSK]}
+  - {name: Japanese, category: language, aliases: [ภาษาญี่ปุ่น, JLPT]}
+  - {name: Korean, category: language, aliases: [ภาษาเกาหลี, TOPIK]}

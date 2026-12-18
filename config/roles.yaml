@@ -1,0 +1,151 @@
+# Role dictionary (PRD section 4). The rule extractor checks `title` patterns in file order
+# and takes the first role that matches; put specific roles before broad ones.
+# Patterns are Python regexes, matched case-insensitively against the job title.
+# A title that matches nothing, or only matches `ambiguous`, goes to the LLM, which decides
+# from the posting text.
+#
+# group: data_ai | network_security | software_dev | iot | other  (roles.group in PRD 7)
+# depth: fine | coarse
+
+# Titles that are clearly not tech jobs, even when they contain a tech word
+# ("Data Center Technician", "Sales Engineer"). Checked before any role.
+not_tech:
+  - data cent(er|re)
+  - (?<!pre-)(?<!pre )\bsales\b(?! engineer)
+  - account (manager|executive|director)
+  - business development
+  - marketing(?! (data|analyst|analytics|technolog))
+  - recruit|talent acquisition|\bhr\b|human resources|people partner
+  - legal|counsel|lawyer
+  - accountant|accounting|\btax\b|audit(or)?\b|treasury|payroll
+  - procurement|purchasing
+  - customer (service|support|success|experience)(?! engineer)
+  - call cent(er|re)
+  - warehouse|logistics|driver|rider|courier
+  - construction|\bmep\b|\bhse\b|housekeeping|chef|cook\b|barista|front office
+  - evaluator|annotator|translator|copywriter|content (writer|creator)
+  - graphic designer|video editor
+  # Shopee/SPX logistics: SOC = sorting centre, "network" = delivery network
+  - soc (operation|planning|&|and)|\(soc|inbound soc|soc / rc|\bsoce\b
+  - network (planning|strategy|expansion)|warehouse network
+
+# Titles too vague for a rule; always sent to the LLM.
+ambiguous:
+  - ^data specialist$
+  - ^(it|technology) (officer|staff|specialist)$
+  - ^specialist$
+  - ^engineer$
+  - ^analyst$
+
+roles:
+  # --- Data & AI (fine) -----------------------------------------------------------------
+  - id: bi_developer
+    name: BI Developer
+    group: data_ai
+    depth: fine
+    title:
+      - \bbi\b.*(developer|engineer)
+      - power ?bi|tableau|looker|qlik
+      - (business intelligence|dashboard|reporting) (developer|engineer)
+  - id: ml_ai_engineer
+    name: ML / AI Engineer
+    group: data_ai
+    depth: fine
+    title:
+      - (machine learning|\bml\b|\bai\b|\bllm\b|genai|gen ai|generative ai|deep learning|nlp|computer vision|ai/ml|ml/ai)( ?/ ?ml)?( solutions?| platform| research| applied)? (engineer|developer|architect|researcher|scientist)
+      - mlops|llmops
+      - (research|applied) engineer.*(ai|ml|model)
+  - id: data_scientist
+    name: Data Scientist
+    group: data_ai
+    depth: fine
+    title:
+      - data scien|applied scien|research scien|decision scien|quantitative (analyst|researcher)
+  - id: data_engineer
+    name: Data Engineer
+    group: data_ai
+    depth: fine
+    title:
+      - data (engineer|architect|platform|warehouse|ops\b)|etl|analytics engineer|big data
+      - data(base)? (developer|integration)
+  - id: business_analyst
+    name: Business Analyst
+    group: data_ai
+    depth: fine
+    title:
+      - business (system )?analyst|systems? analyst|product analyst|functional analyst|requirement
+      - \bba\b
+  - id: data_analyst
+    name: Data Analyst
+    group: data_ai
+    depth: fine
+    title:
+      - data analy|reporting analyst|insights? analyst|analytics|\bmis\b|(marketing|business|commercial|operations?|pricing|growth|risk|fraud|credit|financial|supply chain|crm) (data )?analyst
+      - data (specialist|management|governance|quality|steward)
+
+  # --- Network & Security (fine) ----------------------------------------------------------
+  - id: soc_analyst
+    name: SOC / Security Analyst
+    group: network_security
+    depth: fine
+    title:
+      - \bsoc\b|security (analyst|operations|monitoring)|cyber ?security analyst|threat|incident respon|penetration|pentest|red team|blue team|vulnerability|\bgrc\b|security (risk|compliance)|forensic
+  - id: security_engineer
+    name: Security Engineer
+    group: network_security
+    depth: fine
+    title:
+      - security|cyber|infosec|\biam\b|identity (and|&) access
+  - id: network_engineer
+    name: Network Engineer
+    group: network_security
+    depth: fine
+    title:
+      - network|\bnoc\b|\bccna\b|\bccnp\b|telecom|wireless|\bran\b engineer
+
+  # --- Software Development (coarse) -------------------------------------------------------
+  - id: qa_tester
+    name: QA / Tester
+    group: software_dev
+    depth: coarse
+    title:
+      - \bqa\b|quality assurance|\btest(er|ing)?\b|\bsdet\b|automation test
+  - id: devops_cloud
+    name: DevOps / Cloud
+    group: software_dev
+    depth: coarse
+    title:
+      - devops|devsecops|\bsre\b|site reliability|cloud|platform engineer|infrastructure|kubernetes|system(s)? (engineer|administrator|admin)|sysadmin|linux|database administrator|\bdba\b|release engineer|build engineer
+  - id: iot_embedded
+    name: IoT / Embedded
+    group: iot
+    depth: coarse
+    title:
+      - \biot\b|embedded|firmware|hardware|robotic|\bplc\b|automation engineer|electronic|\bfpga\b|scada
+  - id: software_developer
+    name: Software Developer
+    group: software_dev
+    depth: coarse
+    title:
+      - software|developer|programmer|front ?-?end|back ?-?end|full ?-?stack|mobile|\bios\b|android|flutter|react|\bweb\b|java\b|python|golang|\.net|node|engineering manager|tech(nical)? lead|solutions? architect|software architect|game (developer|engineer|programmer)|\bapi\b|blockchain|smart contract
+      - ^(senior |junior |staff |principal |lead )?engineer( [ivx]+)?( - .*)?$
+
+  # --- Other in tech (coarse) --------------------------------------------------------------
+  - id: other_tech
+    name: อื่นๆ ใน tech
+    group: other
+    depth: coarse
+    title:
+      - it support|help ?desk|service desk|desktop support|technical support|\bit\b|information technology
+      - \bux\b|\bui\b|product designer|interaction designer
+      - \bsap\b|\berp\b|oracle|workday|salesforce|dynamics 365|\bcrm\b (consultant|developer|admin)
+      - (it|technical|technology|digital) (project|program|programme) manager|scrum master|agile coach
+      - product (manager|owner)|technical (product|program|account manager|writer)
+      - solution(s)? (consultant|engineer)|pre-?sales|technical consultant
+
+# PRD role used for postings that are not tech (excluded from the dashboard).
+not_tech_role:
+  id: not_tech
+  name: ไม่ใช่สาย tech
+  group: not_tech
+  depth: coarse
