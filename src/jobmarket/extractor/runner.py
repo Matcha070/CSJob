@@ -98,7 +98,8 @@ def merge(rules: RuleResult, answer: dict | None, skills: SkillDictionary) -> Me
         return out
     if out.role_id is None:
         out.role_id, out.role_method = answer["role_id"], "llm"
-    out.seniority = rules.title_level or answer["seniority"]
+    # title first, then the project's year bands (CLAUDE.md), then the LLM's guess
+    out.seniority = rules.level or answer["seniority"]
     if answer["years_exp_min"] is not None:
         out.years_exp_min = answer["years_exp_min"]
     out.english_required = answer["english_required"]

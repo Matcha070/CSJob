@@ -119,6 +119,14 @@ def test_merge_keeps_clear_title_role_and_level():
     assert (m.role_id, m.role_method, m.seniority) == ("data_engineer", "rule", "senior")
 
 
+def test_merge_year_bands_beat_llm_level():
+    rules = extract_rules(
+        "Data Analyst", "Requires 2-5 years of experience with SQL", ROLES, SKILLS
+    )
+    m = merge(rules, {**GOOD, "role_id": "data_analyst", "seniority": "mid"}, SKILLS)
+    assert m.seniority == "entry"  # 2 years -> entry (CLAUDE.md), not the LLM's mid
+
+
 def test_merge_llm_not_tech_drops_skills():
     rules = extract_rules("Store Manager", "Excel", ROLES, SKILLS)
     m = merge(rules, {**GOOD, "role_id": "not_tech"}, SKILLS)
