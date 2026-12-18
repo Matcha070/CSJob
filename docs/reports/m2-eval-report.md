@@ -6,7 +6,7 @@
 
 - ขั้นพจนานุกรม (ยังไม่มี LLM) ได้ role accuracy 0.75, level accuracy 0.83, skill precision 0.70, recall 0.92 ยังไม่ถึงด่าน M2 (precision ≥ 0.90, recall ≥ 0.80, role/level ≥ 0.90)
 - ถ้านับเฉพาะ 82 ประกาศที่กฎอ่านชื่อตำแหน่งออก role accuracy เป็น 0.915 ส่วนที่เหลือ (18 ประกาศ) กฎส่งต่อให้ LLM ตัดสิน รอบนี้จึงนับเป็นผิด
-- รอบ LLM (Typhoon) ยังรันไม่ได้ ต้องมี `TYPHOON_API_KEY` ก่อน แล้วรัน `uv run python -m eval.run --llm`
+- รอบ LLM (Typhoon) ได้ role 0.89, level 0.86, skill precision 0.75, recall 0.935 ผ่านด่าน recall แต่ precision กับ role/level ยังไม่ถึง
 
 ## ชุดทดสอบ
 
@@ -30,6 +30,18 @@
 | 2 | ตัด alias ที่กว้างเกินไป (Dashboard, Collaboration, Ownership, Observability, Telecom, LoRa, Algorithms, SOLID ตัวเล็ก) | 0.65 | 0.76 | 0.614 | 0.931 |
 | 3 | เพิ่มคำ `not_tech` (ล่าม, FP&A, fraud, โรงแรม, SKU, SMT/process engineer, รปภ.), Product/Project Manager ไม่ใช่ระดับ senior, แก้ป้าย gold 3 ข้อ | 0.75 | 0.83 | 0.653 | 0.931 |
 | 4 | อ่านทักษะเฉพาะส่วนคุณสมบัติของประกาศ | 0.75 | 0.83 | 0.70 | 0.922 |
+
+## ผลรอบ LLM (Typhoon `typhoon-v2.5-30b-a3b-instruct`, prompt v1, รันบน GitHub Actions, ค่าใช้จ่าย 0 USD)
+
+| รอบ | role acc | level acc | skill P | skill R | must/nice ตรง |
+| --- | --- | --- | --- | --- | --- |
+| LLM 1 (นับทักษะใหม่ที่รออนุมัติเป็นผิดด้วย) | 0.90 | 0.88 | 0.67 | 0.93 | 0.96 |
+| LLM 2 (นับเฉพาะทักษะในพจนานุกรม, จับชื่อสะกดต่าง เช่น iso27001) | 0.89 | 0.86 | 0.75 | 0.935 | 0.96 |
+
+- LLM ช่วยเรื่องอาชีพที่กฎจับไม่ได้ (role 0.75 → 0.89) และแยก must/nice ได้ตรง 96%
+- ผลต่างระหว่างสองรอบใน role/level มาจาก LLM ตอบไม่เหมือนเดิมทุกครั้งแม้ temperature 0
+- ทักษะใหม่ที่ LLM เจอ 101 รายการเข้า `skill_candidates` รอ Matcha อนุมัติ ไม่นับในคะแนน
+- false positive ที่เหลือส่วนใหญ่เป็น soft skill และภาษา (Communication 10, Problem Solving 9, English 9, Self-motivated 7) ซึ่งป้าย gold ร่างไว้ไม่สม่ำเสมอเอง
 
 ## ที่ยังผิดบ่อย
 
