@@ -1,5 +1,5 @@
 # Weekly collect + clean + extract run (FR-1.1). Needs repo secrets DATABASE_URL (Supabase),
-# DISCORD_WEBHOOK_URL and TYPHOON_API_KEY.
+# DISCORD_WEBHOOK_URL and TYPHOON_API_KEY (M2 extractor; without it the extractor runs rules only).
 name: weekly-pipeline
 
 on:
@@ -33,20 +33,25 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      TYPHOON_API_KEY: ${{ secrets.TYPHOON_API_KEY }}
     steps:
+      - name: Skip when DATABASE_URL is not set yet
+        if: env.DATABASE_URL == ''
+        run: echo "::notice::DATABASE_URL secret is not set; skipping the pipeline run."
       - uses: actions/checkout@v4
+        if: env.DATABASE_URL != ''
       - uses: astral-sh/setup-uv@v6
+        if: env.DATABASE_URL != ''
       - run: uv sync
+        if: env.DATABASE_URL != ''
       - run: uv run python -m jobmarket.pipeline
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          TYPHOON_API_KEY: ${{ secrets.TYPHOON_API_KEY }}
+        if: env.DATABASE_URL != ''
       - name: Alert on crash
-        if: failure()
+        if: failure() && env.DISCORD_WEBHOOK_URL != ''
         run: |
           curl -sf -H "Content-Type: application/json" \
             -d "{\"content\": \"CSJob weekly pipeline crashed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" \
             "$DISCORD_WEBHOOK_URL" || true
-        env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
