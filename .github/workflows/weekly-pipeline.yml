@@ -1,0 +1,51 @@
+# Weekly collect + clean run (FR-1.1). Needs repo secrets DATABASE_URL (Supabase)
+# and DISCORD_WEBHOOK_URL. Not active until the code is pushed to a GitHub repo.
+name: weekly-pipeline
+
+on:
+  schedule:
+    - cron: "0 20 * * 0"  # Monday 03:00 Bangkok time
+  workflow_dispatch: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: jobmarket
+          POSTGRES_PASSWORD: jobmarket
+          POSTGRES_DB: jobmarket_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run pytest -q
+        env:
+          TEST_DATABASE_URL: postgresql://jobmarket:jobmarket@localhost:5432/jobmarket_test
+
+  pipeline:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run python -m jobmarket.pipeline
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      - name: Alert on crash
+        if: failure()
+        run: |
+          curl -sf -H "Content-Type: application/json" \
+            -d "{\"content\": \"CSJob weekly pipeline crashed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" \
+            "$DISCORD_WEBHOOK_URL" || true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

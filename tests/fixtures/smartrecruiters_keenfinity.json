@@ -1,0 +1,191 @@
+{
+ "offset": 0,
+ "limit": 2,
+ "totalFound": 3,
+ "content": [
+  {
+   "id": "744000167843860",
+   "name": "Finance & Account Administrative Officer Internship (6 Months)",
+   "uuid": "7c432743-0671-45d7-94ac-22eb56f3e5ba",
+   "jobAdId": "0559f04a-8089-43bd-9269-1af12ad488d7",
+   "defaultJobAd": true,
+   "refNumber": "REF1314A",
+   "company": {
+    "identifier": "Keenfinity",
+    "name": "Keenfinity"
+   },
+   "releasedDate": "2026-12-18T10:01:36.454Z",
+   "location": {
+    "city": "Bangkok",
+    "country": "th",
+    "address": "Thanon Rama IV, Khwaeng Khlong Toei, Khet Khlong Toei, Krung Thep Maha Nakhon, Bangkok, Thailand",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Bangkok, , Thailand"
+   },
+   "industry": {
+    "id": "electrical_manufacturing",
+    "label": "Electrical And Electronic Manufacturing"
+   },
+   "department": {
+    "id": "12571847",
+    "label": "Finance & Accounting"
+   },
+   "function": {
+    "id": "accounting_auditing",
+    "label": "Accounting/Auditing"
+   },
+   "typeOfEmployment": {
+    "id": "intern",
+    "label": "Intern"
+   },
+   "experienceLevel": {
+    "id": "internship",
+    "label": "Internship"
+   },
+   "customField": [
+    {
+     "fieldId": "67dd422ecbeb055e443b73e0",
+     "fieldLabel": "Legal Entity Full Name",
+     "valueId": "b1110518-8067-4f21-9cca-af9fb8460c8e",
+     "valueLabel": "Keenfinity (Thailand) Limited"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "th",
+     "valueLabel": "Thailand"
+    },
+    {
+     "fieldId": "67dd432ee72a4217b434770c",
+     "fieldLabel": "Position Type",
+     "valueId": "92a85ea8-ffb0-4d57-9098-c0bc4f940e5c",
+     "valueLabel": "Intern"
+    },
+    {
+     "fieldId": "67dd4377551feb2e703e5151",
+     "fieldLabel": "Working hours",
+     "valueId": "6e4a7403-6de8-4947-9fbf-9aa53690da57",
+     "valueLabel": "Full-time"
+    },
+    {
+     "fieldId": "67b867af08e2b30804a4f06d",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Keenfinity"
+    },
+    {
+     "fieldId": "67b867af08e2b30804a4f06e",
+     "fieldLabel": "Department",
+     "valueId": "12571847",
+     "valueLabel": "Finance & Accounting"
+    },
+    {
+     "fieldId": "67dd43895e43063dad68b530",
+     "fieldLabel": "Contract type",
+     "valueId": "4d43735a-5219-43d5-8338-f5bc5845108d",
+     "valueLabel": "limited"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Keenfinity/postings/744000167843860",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000136734019",
+   "name": "Finance & Account Administrative Officer Internship (6 Months)",
+   "uuid": "530cde34-5961-4feb-b48f-34a8aa47849d",
+   "jobAdId": "3b763767-e780-4426-8de4-3d614fd41f86",
+   "defaultJobAd": true,
+   "refNumber": "REF884J",
+   "company": {
+    "identifier": "Keenfinity",
+    "name": "Keenfinity"
+   },
+   "releasedDate": "2026-07-09T07:19:22.446Z",
+   "location": {
+    "city": "Bangkok",
+    "country": "th",
+    "address": "Thanon Rama IV, Khwaeng Khlong Toei, Khet Khlong Toei, Krung Thep Maha Nakhon",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Bangkok, , Thailand"
+   },
+   "industry": {
+    "id": "electrical_manufacturing",
+    "label": "Electrical And Electronic Manufacturing"
+   },
+   "department": {
+    "id": "12571847",
+    "label": "Finance & Accounting"
+   },
+   "function": {
+    "id": "accounting_auditing",
+    "label": "Accounting/Auditing"
+   },
+   "typeOfEmployment": {
+    "id": "intern",
+    "label": "Intern"
+   },
+   "experienceLevel": {
+    "id": "internship",
+    "label": "Internship"
+   },
+   "customField": [
+    {
+     "fieldId": "67dd422ecbeb055e443b73e0",
+     "fieldLabel": "Legal Entity Full Name",
+     "valueId": "b1110518-8067-4f21-9cca-af9fb8460c8e",
+     "valueLabel": "Keenfinity (Thailand) Limited"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "th",
+     "valueLabel": "Thailand"
+    },
+    {
+     "fieldId": "67dd432ee72a4217b434770c",
+     "fieldLabel": "Position Type",
+     "valueId": "92a85ea8-ffb0-4d57-9098-c0bc4f940e5c",
+     "valueLabel": "Intern"
+    },
+    {
+     "fieldId": "67dd4377551feb2e703e5151",
+     "fieldLabel": "Working hours",
+     "valueId": "6e4a7403-6de8-4947-9fbf-9aa53690da57",
+     "valueLabel": "Full-time"
+    },
+    {
+     "fieldId": "67b867af08e2b30804a4f06d",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Keenfinity"
+    },
+    {
+     "fieldId": "67b867af08e2b30804a4f06e",
+     "fieldLabel": "Department",
+     "valueId": "12571847",
+     "valueLabel": "Finance & Accounting"
+    },
+    {
+     "fieldId": "67dd43895e43063dad68b530",
+     "fieldLabel": "Contract type",
+     "valueId": "4d43735a-5219-43d5-8338-f5bc5845108d",
+     "valueLabel": "limited"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Keenfinity/postings/744000136734019",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  }
+ ]
+}

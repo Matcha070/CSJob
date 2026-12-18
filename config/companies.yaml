@@ -1,0 +1,251 @@
+# รายชื่อบริษัทที่มีงานในไทย (จาก M0 spike 2026-12-18)
+# source_system: greenhouse | lever | ashby | smartrecruiters | careers_page | workable_search | unknown
+# workable_search = ดึงรวมจาก jobs.workable.com?location=Thailand ครั้งเดียว ไม่ต้องมี board_token
+# careers_page = connector แยกรายบริษัท (board_token = ชื่อ connector)
+companies:
+  - name: "Agoda"
+    source_system: greenhouse
+    board_token: "agoda"
+    industry: "travel tech"
+  - name: "Binance"
+    source_system: greenhouse
+    board_token: "binance"
+    industry: "crypto"
+  - name: "Capco"
+    source_system: greenhouse
+    board_token: "capco"
+    industry: "consulting"
+  - name: "Castrol"
+    source_system: greenhouse
+    board_token: "castrol"
+    industry: "energy"
+  - name: "Datadog"
+    source_system: greenhouse
+    board_token: "datadog"
+    industry: "software"
+  - name: "Geotab"
+    source_system: greenhouse
+    board_token: "geotab"
+    industry: "software / IoT"
+  - name: "InterSystems"
+    source_system: greenhouse
+    board_token: "intersystems"
+    industry: "software"
+  - name: "OKX"
+    source_system: greenhouse
+    board_token: "okx"
+    industry: "crypto"
+  - name: "OpenTable"
+    source_system: greenhouse
+    board_token: "opentable"
+    industry: "software"
+  - name: "Sertis"
+    source_system: greenhouse
+    board_token: "sertis"
+    industry: "data & AI"
+  - name: "WPP Media"
+    source_system: greenhouse
+    board_token: "wppmedia"
+    industry: "media / ad tech"
+  - name: "Xendit"
+    source_system: greenhouse
+    board_token: "xendit"
+    industry: "fintech"
+  - name: "Lalamove"
+    source_system: lever
+    board_token: "lalamove"
+    industry: "logistics tech"
+  - name: "Ninja Van"
+    source_system: lever
+    board_token: "ninjavan"
+    industry: "logistics tech"
+  - name: "Portcast"
+    source_system: lever
+    board_token: "portcast"
+    industry: "logistics tech"
+  - name: "Bjak"
+    source_system: ashby
+    board_token: "bjakcareer"
+    industry: "insurtech"
+    note: "ลงประกาศ remote ซ้ำหลายประเทศ ระวังนับเกิน"
+  - name: "DoIt (Bjak)"
+    source_system: ashby
+    board_token: "doit"
+    industry: "insurtech"
+    note: "กลุ่มเดียวกับ Bjak"
+  - name: "ClassPass"
+    source_system: ashby
+    board_token: "classpass"
+    industry: "software"
+  - name: "Founders Factory"
+    source_system: ashby
+    board_token: "founders-factory"
+    industry: "venture studio"
+  - name: "GetYourGuide"
+    source_system: ashby
+    board_token: "getyourguide"
+    industry: "travel tech"
+  - name: "Halter"
+    source_system: ashby
+    board_token: "halter"
+    industry: "agritech / IoT"
+  - name: "Nivoda"
+    source_system: ashby
+    board_token: "nivoda"
+    industry: "e-commerce"
+  - name: "Thoughtworks"
+    source_system: ashby
+    board_token: "thoughtworks"
+    industry: "consulting"
+  - name: "AFRY"
+    source_system: smartrecruiters
+    board_token: "AFRY"
+    industry: "engineering consulting"
+  - name: "Accor"
+    source_system: smartrecruiters
+    board_token: "AccorHotel"
+    industry: "hospitality"
+  - name: "Bosch"
+    source_system: smartrecruiters
+    board_token: "BoschGroup"
+    industry: "manufacturing / IoT"
+  - name: "Build Executive"
+    source_system: smartrecruiters
+    board_token: "BuildExecutive"
+    industry: "recruitment"
+  - name: "Continental"
+    source_system: smartrecruiters
+    board_token: "Continental"
+    industry: "automotive"
+  - name: "Egis"
+    source_system: smartrecruiters
+    board_token: "EgisGroup"
+    industry: "engineering consulting"
+  - name: "Grab"
+    source_system: smartrecruiters
+    board_token: "Grab"
+    industry: "super app"
+  - name: "JDE Peet's"
+    source_system: smartrecruiters
+    board_token: "JACOBSDOUWEEGBERTS"
+    industry: "FMCG"
+  - name: "Keenfinity"
+    source_system: smartrecruiters
+    board_token: "Keenfinity"
+    industry: "security systems"
+  - name: "MSX International"
+    source_system: smartrecruiters
+    board_token: "MSXInternational"
+    industry: "automotive services"
+  - name: "Syngenta"
+    source_system: smartrecruiters
+    board_token: "SyngentaGroup"
+    industry: "agriculture"
+  - name: "Nielsen"
+    source_system: smartrecruiters
+    board_token: "TheNielsenCompany"
+    industry: "data / research"
+  - name: "Turner & Townsend"
+    source_system: smartrecruiters
+    board_token: "TurnerTownsend"
+    industry: "consulting"
+  - name: "Western Digital"
+    source_system: smartrecruiters
+    board_token: "WesternDigital"
+    industry: "hardware"
+  - name: "Kasikorn / KBTG"
+    source_system: careers_page
+    board_token: "kasikorn"
+    industry: "banking"
+    note: "SuccessFactors jobs2web www.kasikorncareers.com"
+  - name: "LINE MAN Wongnai"
+    source_system: careers_page
+    board_token: "lmwn"
+    industry: "food delivery / tech"
+    note: "careers-api.lmwn.com"
+  - name: "PTT Digital"
+    source_system: careers_page
+    board_token: "pttdigital"
+    industry: "IT services"
+    note: "careers.pttdigital.com"
+  - name: "Shopee (Sea)"
+    source_system: careers_page
+    board_token: "shopee"
+    industry: "e-commerce"
+    note: "ats.workatsea.com city_ids=31"
+  - name: "CP Axtra"
+    source_system: workable_search
+    board_token: null
+    industry: "retail"
+  - name: "Ajaib"
+    source_system: workable_search
+    board_token: null
+    industry: "fintech"
+  - name: "2C2P"
+    source_system: workable_search
+    board_token: null
+    industry: "fintech"
+  - name: "CADDi"
+    source_system: workable_search
+    board_token: null
+    industry: "manufacturing tech"
+  - name: "Cube"
+    source_system: workable_search
+    board_token: null
+    industry: "software"
+  - name: "Data Wow"
+    source_system: workable_search
+    board_token: null
+    industry: "data & AI"
+  - name: "GoTymeX"
+    source_system: workable_search
+    board_token: null
+    industry: "fintech"
+  - name: "Xtremax"
+    source_system: workable_search
+    board_token: null
+    industry: "software"
+  - name: "Emerging Travel Group"
+    source_system: workable_search
+    board_token: null
+    industry: "travel tech"
+  - name: "MASH"
+    source_system: workable_search
+    board_token: null
+    industry: "software"
+  - name: "CoverGo"
+    source_system: workable_search
+    board_token: null
+    industry: "insurtech"
+  - name: "Volga Partners"
+    source_system: workable_search
+    board_token: null
+    industry: "consulting"
+  - name: "Valutico"
+    source_system: workable_search
+    board_token: null
+    industry: "fintech"
+  - name: "OOCA"
+    source_system: workable_search
+    board_token: null
+    industry: "health tech"
+  - name: "EXUS"
+    source_system: workable_search
+    board_token: null
+    industry: "fintech"
+  - name: "YouTrip"
+    source_system: workable_search
+    board_token: null
+    industry: "fintech"
+  - name: "Azeus Convene"
+    source_system: workable_search
+    board_token: null
+    industry: "software"
+  - name: "Fuku"
+    source_system: workable_search
+    board_token: null
+    industry: "software"
+  - name: "IBMC"
+    source_system: workable_search
+    board_token: null
+    industry: "IT services"

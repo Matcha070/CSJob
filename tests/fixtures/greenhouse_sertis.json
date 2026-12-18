@@ -1,0 +1,138 @@
+{
+ "jobs": [
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/sertis/jobs/8984842002",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 6038702002,
+   "location": {
+    "name": "Bangkok, Bangkok Metropolis, Thailand"
+   },
+   "metadata": [
+    {
+     "id": 4017861002,
+     "name": "Employment Type",
+     "value": "Full-time",
+     "value_type": "single_select"
+    },
+    {
+     "id": 96519657002,
+     "name": "Priority",
+     "value": "1.0",
+     "value_type": "number"
+    }
+   ],
+   "id": 8984842002,
+   "updated_at": "2026-12-14T00:54:02-05:00",
+   "requisition_id": null,
+   "title": "AI/MLOps Engineer (Senior-Lead) ",
+   "company_name": "Sertis",
+   "first_published": "2026-12-14T00:53:35-05:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Who We Are&amp;nbsp;&amp;nbsp;&lt;/strong&gt;&lt;/span&gt;&lt;/h3&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;Located in the heart of Bangkok’s Phrom Phong District, Sertis is ASEAN&#39;s leading Data and AI engineering and solutions company. Since 2014, our advanced solutions and products have powered over 400 enterprise Data and AI deployments at the region’s leading companies and conglomerates. &lt;strong&gt;We are also a member firm of Andersen Consulting, a global consulting practice integrating business strategy, digital transformation, and AI-driven technology solutions with Andersen Global’s world-class expertise.&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;h3&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;What We Do&amp;nbsp;&amp;nbsp;&lt;/strong&gt;&lt;/span&gt;&lt;/h3&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;Sertis provides both productized and bespoke AI and Data solutions for our Customers, optimizing and commercializing their data in ways that activate real business results. Our 140+ team have developed product offerings and IP ranging from advanced Computer Vision applications accredited Global Top 20 by NIST, to automated insights monetization for Retailers, eKYC for financial institutions, AI-driven agricultural safety assurance, precision steel cutting, trading algorithms for hedge funds, and enterprise knowledge management systems based on AI.&lt;/span&gt;&lt;/p&gt;\n&lt;h3&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Our Aspiration&amp;nbsp;&lt;/strong&gt;&lt;/span&gt;&lt;/h3&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;We are data and AI pioneers, dedicated to enhancing the economic and social lives of our customers via technology. &amp;nbsp; We are not just living in history, we are making history everyday.&amp;nbsp; In becoming one of the world’s leading Data and AI companies, we always double-down on remaining a place where a diverse mix of talent wants to come, do their best work, and stay. We pride ourselves on bringing the best talent worldwide into a culture that encourages learning, growth opportunities, innovative contributions, and a sense of ownership. &lt;strong&gt;As part of Andersen Consulting, we are committed to delivering best-in-class Data and AI solutions—aligned with a global platform known for innovation, integration, and impact—while continuing to set benchmarks in the region and beyond.&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;br&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;For more information, please visit:&lt;a href=&quot;https://www.sertiscorp.com/&quot;&gt; sertiscorp.com&lt;br&gt;&lt;/a&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;p style=&quot;line-height: 1.4;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Overview of the job&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;p style=&quot;line-height: 1.4;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;As an &lt;strong&gt;AI/ML Engineer Senior-Lead &lt;/strong&gt;at Sertis, you will lead a team of AI engineers, focusing on productionizing advanced data science, managing model deployment on diverse hardware, designing MLOps infrastructure, and optimizing models. Your role involves developing scalable autonomous and intelligent applications, writing production-ready software for model inference, and working on real-world generative AI and agentic systems. You will foster a high-performing team through continuous feedback and performance reviews.&lt;/span&gt;&lt;/p&gt;\n&lt;p style=&quot;line-height: 1.4;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;In this role, you will get to:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Lead and mentor a team of AI engineers,&lt;/strong&gt; fostering their professional growth and technical skills.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Strategically plan and execute AI initiatives&lt;/strong&gt; by managing project roadmaps, resource allocation, and setting clear, data-driven goals.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;Conduct regular performance reviews and provide continuous, constructive feedback to ensure team success and individual development.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;Collaborate with cross-functional teams to understand business requirements and design ML solutions to meet those needs.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;Develop and maintain &lt;strong&gt;scalable infrastructure for model training &lt;/strong&gt;and deployment.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Develop cloud-native APIs, pipelines, and general software&lt;/strong&gt; for model inference.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;Work with &lt;strong&gt;cutting-edge foundation models&lt;/strong&gt; and &lt;strong&gt;build agentic systems from scratch&lt;/strong&gt;&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;Troubleshoot and resolve issues related to generative AI models and implementations.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;Engage with clients to gather requirements and ensure smooth collaboration throughout project lifecycles.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;Develop and maintain technical documentation.&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p style=&quot;line-height: 1.4;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;You&#39;ll be successful if you have:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;4+ years of experience as an AI/MLOps Engineer&lt;/strong&gt; with a background in software development and/or machine learning for cloud-based solutions.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;2+ years of experience in a technical team lead or management role&lt;/strong&gt;.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;A strong understanding of machine learning processes and standards, as well as the Software Development Life Cycle (SDLC).&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Strong programming skills or hands-on coding&lt;/strong&gt;&amp;nbsp;in&lt;strong&gt; Python&lt;/strong&gt;, or other languages commonly used in machine learning applications.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;Understanding of Generative AI concepts and real-world experience developing Generative AI applications&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Hands-on experience with LLM APIs &lt;/strong&gt;such as OpenAI or Hugging Face&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;An&lt;strong&gt; strong understanding and hands-on of REST APIs, git version control, CI/CD, and MLOps principles&lt;/strong&gt;.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;Experience with cloud platforms and infrastructure such as&amp;nbsp;&lt;strong&gt;AWS (ECR, S3), GCP and Kubernetes, Terraform&lt;/strong&gt;&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;Experience with Docker and containerization.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;Excellent problem-solving skills and the ability to work well in a fast-paced, collaborative environment.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;The ability to scope projects, define architectures, and choose technologies based on project requirements.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Strong communication and interpersonal skills &lt;/strong&gt;to effectively collaborate with clients and team members.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;Proven experience in providing technical mentorship and guidance to junior engineers.&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p style=&quot;line-height: 1.4;&quot;&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p style=&quot;line-height: 1.4;&quot;&gt;&lt;span style=&quot;font-weight: 400; font-size: 12pt; font-family: arial, helvetica, sans-serif;&quot;&gt;&lt;strong&gt;APPLY NOW!&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;p style=&quot;line-height: 1.4;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12pt;&quot;&gt;Sertis may collect, use, or disclose your personal data or personal data of other persons provided by you in order to carry out your recruitment process. For more information, please refer to our&amp;nbsp;&lt;a class=&quot;c-link&quot; href=&quot;https://careers.sertiscorp.com/recruitment-privacy-notice&quot; target=&quot;_blank&quot; data-stringify-link=&quot;https://careers.sertiscorp.com/recruitment-privacy-notice&quot; data-sk=&quot;tooltip_parent&quot;&gt;Recruitment Privacy Notice&lt;/a&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size: 12pt;&quot;&gt;#LI-SERTIS&lt;/span&gt;&lt;br&gt;&lt;/span&gt;&lt;/p&gt;",
+   "departments": [
+    {
+     "id": 4099888002,
+     "name": "Engineering",
+     "child_ids": [
+      4004251002,
+      4049955002,
+      4004253002,
+      4099885002,
+      4053647002,
+      4061423002
+     ],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 4001856002,
+     "name": "Bangkok",
+     "location": "Bangkok, Bangkok Metropolis, Thailand",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": null
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/sertis/jobs/8975526002",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 6576963002,
+   "location": {
+    "name": "Bangkok, Bangkok Metropolis, Thailand"
+   },
+   "metadata": [
+    {
+     "id": 4017861002,
+     "name": "Employment Type",
+     "value": "Contract",
+     "value_type": "single_select"
+    },
+    {
+     "id": 96519657002,
+     "name": "Priority",
+     "value": "1.0",
+     "value_type": "number"
+    }
+   ],
+   "id": 8975526002,
+   "updated_at": "2026-12-07T23:30:20-05:00",
+   "requisition_id": null,
+   "title": "Database Administrator (Fixed-term contract)",
+   "company_name": "Sertis",
+   "first_published": "2026-12-07T23:30:20-05:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Who We Are&amp;nbsp;&amp;nbsp;&lt;/strong&gt;&lt;/span&gt;&lt;/h3&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;Located in the heart of Bangkok’s Phrom Phong District, Sertis is ASEAN&#39;s leading Data and AI engineering and solutions company. Since 2014, our advanced solutions and products have powered over 400 enterprise Data and AI deployments at the region’s leading companies and conglomerates. &lt;strong&gt;We are also a member firm of Andersen Consulting, a global consulting practice integrating business strategy, digital transformation, and AI-driven technology solutions with Andersen Global’s world-class expertise.&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;h3&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;What We Do&amp;nbsp;&amp;nbsp;&lt;/strong&gt;&lt;/span&gt;&lt;/h3&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;Sertis provides both productized and bespoke AI and Data solutions for our Customers, optimizing and commercializing their data in ways that activate real business results. Our 140+ team have developed product offerings and IP ranging from advanced Computer Vision applications accredited Global Top 20 by NIST, to automated insights monetization for Retailers, eKYC for financial institutions, AI-driven agricultural safety assurance, precision steel cutting, trading algorithms for hedge funds, and enterprise knowledge management systems based on AI.&lt;/span&gt;&lt;/p&gt;\n&lt;h3&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Our Aspiration&amp;nbsp;&lt;/strong&gt;&lt;/span&gt;&lt;/h3&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;We are data and AI pioneers, dedicated to enhancing the economic and social lives of our customers via technology. &amp;nbsp; We are not just living in history, we are making history everyday.&amp;nbsp; In becoming one of the world’s leading Data and AI companies, we always double-down on remaining a place where a diverse mix of talent wants to come, do their best work, and stay. We pride ourselves on bringing the best talent worldwide into a culture that encourages learning, growth opportunities, innovative contributions, and a sense of ownership. &lt;strong&gt;As part of Andersen Consulting, we are committed to delivering best-in-class Data and AI solutions—aligned with a global platform known for innovation, integration, and impact—while continuing to set benchmarks in the region and beyond.&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;br&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;For more information, please visit:&lt;a href=&quot;https://www.sertiscorp.com/&quot;&gt; sertiscorp.com&lt;br&gt;&lt;/a&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;p style=&quot;line-height: 1.2;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;About the job&amp;nbsp;&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;p style=&quot;line-height: 1.2;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;We are looking for an experienced &lt;strong&gt;Database Administrator&lt;/strong&gt; to help our clients design, implement, and maintain secure, high-performing, and highly available database environments. You will work closely with development and infrastructure teams to make sure our database systems are reliable, scalable, and well-tuned.&lt;br&gt;&lt;br&gt;*Thai nationals apply only*&lt;/span&gt;&lt;/p&gt;\n&lt;p style=&quot;line-height: 1.2;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;In this role, you will get to:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;p style=&quot;line-height: 1.2;&quot;&gt;&amp;nbsp;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Design and planning:&lt;/strong&gt; Work with development teams on database design, server sizing, capacity planning, and performance testing.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Implementation:&lt;/strong&gt; Build and configure database servers across all layers, including storage, operating system, and database.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Operations:&lt;/strong&gt; Manage installation, configuration, backup and recovery, replication, and day-to-day monitoring.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Performance tuning:&lt;/strong&gt; Find and fix performance bottlenecks to keep systems running well.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Information lifecycle management:&lt;/strong&gt; Manage data retention, archiving, and purging in line with company policy.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Security and compliance:&lt;/strong&gt; Apply and maintain database security controls that meet organizational and industry standards.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Monitoring and troubleshooting:&lt;/strong&gt; Track database errors, bugs, and incidents, and resolve them promptly.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Capacity management:&lt;/strong&gt; Monitor database usage and growth, and recommend capacity improvements.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Standards and documentation:&lt;/strong&gt; Develop and maintain DBA standards, procedures, and best practices.&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p style=&quot;line-height: 1.2;&quot;&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p style=&quot;line-height: 1.2;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;&amp;nbsp;&lt;/strong&gt;&lt;strong&gt;You’ll be successful if you have:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;p style=&quot;line-height: 1.2;&quot;&gt;&amp;nbsp;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;Bachelor’s degree or higher in Computer Science, Computer Engineering, Information Technology, or a related field.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;At least 3 years of IT experience, with hands-on DBA experience in Oracle or DB2 on Unix/Linux.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;Experience with database monitoring, diagnostic, and performance tuning tools.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;Experience with replication and high-availability solutions such as Oracle Data Guard, DB2 HADR, or third-party tools.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;Experience with maintaining Oracle Exadata and&amp;nbsp;information lifecycle management tools.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;Knowledge of database development and IT infrastructure, including OS, storage, network, or security.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;Strong communication and negotiation skills.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;Self-motivated, with a commitment to continuous learning.&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p style=&quot;line-height: 1.2;&quot;&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p style=&quot;line-height: 1.2;&quot;&gt;&lt;span style=&quot;font-size: 12pt; font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;APPLY NOW!&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;p style=&quot;line-height: 1.2;&quot;&gt;&lt;span style=&quot;font-size: 12pt; font-family: helvetica, arial, sans-serif;&quot;&gt;Sertis may collect, use, or disclose your personal data or personal data of other persons provided by you in order to carry out your recruitment process. For more information, please refer to our&amp;nbsp;&lt;a class=&quot;c-link&quot; href=&quot;https://careers.sertiscorp.com/recruitment-privacy-notice&quot; target=&quot;_blank&quot; data-stringify-link=&quot;https://careers.sertiscorp.com/recruitment-privacy-notice&quot; data-sk=&quot;tooltip_parent&quot;&gt;Recruitment Privacy Notice&lt;/a&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;#LI-SERTIS&lt;/span&gt;&lt;/p&gt;",
+   "departments": [
+    {
+     "id": 4099886002,
+     "name": "Data",
+     "child_ids": [
+      4004252002,
+      4049956002,
+      4004250002
+     ],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 4001856002,
+     "name": "Bangkok",
+     "location": "Bangkok, Bangkok Metropolis, Thailand",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": null
+  }
+ ],
+ "meta": {
+  "total": 7
+ }
+}

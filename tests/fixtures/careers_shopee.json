@@ -1,0 +1,41 @@
+{
+ "code": 0,
+ "message": "success",
+ "data": {
+  "job_list": [
+   {
+    "id": 138725,
+    "job_id": "J02224082",
+    "job_name": "Marketing Project Management (SPX Express)",
+    "department_id": 8,
+    "employment_id": 2,
+    "region_id": 30,
+    "city_id": 31,
+    "post_type": 2,
+    "external_entity_id": 5,
+    "job_type_id": 0,
+    "job_description": "<ul><li>Brand and strategy: Own SPX&#39;s positioning and messaging, build the marketing roadmap, and track market and competitor trends.</li><li>Seller acquisition: Work with Sales and Commercial to find what stops sellers from choosing SPX, then run campaigns, content, and events to fix it.</li><li>Analytics: Set up the measurement framework, build business cases, and judge every initiative on ROI and incremental ADO, not vanity metrics.</li><li>Stakeholders and projects: Align with senior stakeholders, run cross-functional projects and agencies, and present recommendations to management.</li></ul>",
+    "requirements": "<ul><li>3 to 5+ years in marketing, brand, growth, or commercial marketing.</li><li>Solid fundamentals in brand, positioning, segmentation, and digital.</li><li>Turns data into business recommendations tied to acquisition and revenue.</li><li>Owns work end to end, from problem to strategy, execution, and results.</li><li>Strong project management and cross-functional collaboration.</li><li>Clear presenter who can persuade management with logic and data.</li><li>Comfortable in a fast-moving setup with limited resources and processes.</li><li>Advanced Excel or Google Sheets; fluent in Thai and English.</li></ul>",
+    "sub_team_description": "<p>The SPX Express Marketing team develops marketing solutions and projects that grow buyer awareness, strengthen the SPX brand, and drive order conversion. We work across channels and with partners to bring ideas to market, and we use data to measure impact and decide where to invest next.</p>",
+    "application_form_id": 17
+   },
+   {
+    "id": 118004,
+    "job_id": "J00288094",
+    "job_name": "Outbound Operations Lead - Ayutthaya (SPX Express)",
+    "department_id": 9,
+    "employment_id": 2,
+    "region_id": 30,
+    "city_id": 31,
+    "post_type": 2,
+    "external_entity_id": 1,
+    "job_type_id": 0,
+    "job_description": "<ul><li>Monitor and manage Sorting Center (SOC) operational teams of Outbound Sort and Outbound Dispatch by using the daily performance report, history of excellence, and team development. </li><li>Work with internal and external functions to properly handle pushed-out parcels. </li><li>Improve the staff&#39;s Key Performance Indicators (KPIs) on productivity, quality, service level, and stakeholder satisfaction on a continuing basis.</li><li>Able to perform backlog chasing in line with SLA</li><li>Able to report to management concern party a summary of data, operational concerns, and improvement procedures. </li><li>Optimize manpower from the planning team to operate as our cycle time and hourly volume </li><li>Coaching and advising team members.</li></ul><p> </p>",
+    "requirements": "<ul><li>Bachelor&#39;s Degree in Logistics Management, Supply chain Management or any related field</li><li>At least 3 years of working experience in logistics, supply chain or express industry</li><li>Good communication both in Thai &amp; English and stakeholder management skills</li><li>Analytical ability - logical thinking and optimization</li><li>Strong working knowledge of Spreadsheets (Excel/Google Sheets)</li><li>Proven working experience in project management</li><li>Multitasking and prioritizing skills.</li><li>Work with fast, timeline and extra-long working hours during campaign</li><li>Able to be flexible for afternoon and morning shifts</li><li>Fast response</li></ul>",
+    "sub_team_description": "",
+    "application_form_id": 17
+   }
+  ],
+  "total_count": 383
+ }
+}

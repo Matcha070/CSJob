@@ -1,0 +1,54 @@
+[
+ {
+  "id": 1104,
+  "title": "Staff Software Engineer, Backend (Search)",
+  "route_name": "staff-software-engineer-search",
+  "department": "Engineering",
+  "employment": "Permanent",
+  "keywords": "",
+  "department_route_name": "development",
+  "locations": [
+   "Bangkok"
+  ],
+  "is_prioritized": false,
+  "salary": "-",
+  "employment_sequence": 1,
+  "department_sequence": 1,
+  "department_id": 1,
+  "department_name": "Engineering",
+  "companies": [
+   {
+    "name": "LINE MAN",
+    "route_name": "lineman",
+    "title": null,
+    "sequence": 1
+   }
+  ]
+ },
+ {
+  "id": 1553,
+  "title": "Head of Site Reliability Engineering (SRE)",
+  "route_name": "head-of-site-reliability-engineering-sre",
+  "department": "Engineering",
+  "employment": "Permanent",
+  "keywords": "",
+  "department_route_name": "development",
+  "locations": [
+   "Bangkok"
+  ],
+  "is_prioritized": false,
+  "salary": "-",
+  "employment_sequence": 1,
+  "department_sequence": 1,
+  "department_id": 1,
+  "department_name": "Engineering",
+  "companies": [
+   {
+    "name": "LINE MAN",
+    "route_name": "lineman",
+    "title": null,
+    "sequence": 1
+   }
+  ]
+ }
+]
