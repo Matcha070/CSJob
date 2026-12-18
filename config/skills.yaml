@@ -73,7 +73,7 @@ skills:
   - {name: Postman, category: programming, aliases: []}
   - {name: JMeter, category: programming, aliases: [k6, Load testing, Performance testing]}
   - {name: Git, category: programming, aliases: [Bitbucket, Version control], patterns: ["(?<![A-Za-z0-9_+#.])Git(Hub|Lab)?(?![A-Za-z0-9_+#])(?!\\s+(Actions|CI|Copilot))"]}
-  - {name: Unity, category: programming, aliases: [Unity3D], case_sensitive: true}
+  - {name: Unity, category: programming, aliases: [Unity3D], patterns: ["(?<![A-Za-z])Unity(?!\\s+Catalog)(?![A-Za-z])"], case_sensitive: true, match_name: false}
   - {name: Unreal Engine, category: programming, aliases: [Unreal]}
 
   # --- database_sql -----------------------------------------------------------------------
@@ -129,7 +129,7 @@ skills:
   - {name: Linux, category: data_cloud, aliases: [Unix, Ubuntu, RHEL, Red Hat, CentOS]}
   - {name: Windows Server, category: data_cloud, aliases: [Active Directory, Microsoft 365, Office 365, O365]}
   - {name: Prometheus, category: data_cloud, aliases: [Grafana, Datadog, New Relic]}
-  - {name: VMware, category: data_cloud, aliases: [vSphere, Virtualization, Hyper-V]}
+  - {name: VMware, category: data_cloud, aliases: [vSphere, Hyper-V]}
   - {name: Serverless, category: data_cloud, aliases: []}
   - {name: RabbitMQ, category: data_cloud, aliases: [Message queue, Message queues, ActiveMQ]}
 
@@ -149,7 +149,7 @@ skills:
   - {name: RAG, category: ml_ai, aliases: [Retrieval-Augmented Generation, Retrieval Augmented Generation, Vector database, Vector databases, Vector DB, Pinecone, FAISS, pgvector]}
   - {name: LangChain, category: ml_ai, aliases: [LlamaIndex, LangGraph]}
   - {name: Prompt Engineering, category: ml_ai, aliases: []}
-  - {name: Hugging Face, category: ml_ai, aliases: [HuggingFace, Transformers]}
+  - {name: Hugging Face, category: ml_ai, aliases: [HuggingFace]}
   - {name: MLOps, category: ml_ai, aliases: [MLflow, Kubeflow, Model deployment, Model serving, Vertex AI]}
   - {name: Recommender Systems, category: ml_ai, aliases: [Recommendation system, Recommendation systems, Recommender system, Recommendation engine]}
   - {name: Time Series, category: ml_ai, aliases: [Forecasting, Time-series]}
@@ -162,10 +162,10 @@ skills:
   - {name: Routing and Switching, category: network, aliases: [Routers, BGP, OSPF, EIGRP, MPLS, VLAN, VLANs, Layer 2, Layer 3]}
   - {name: Cisco, category: network, aliases: [CCNA, CCNP, CCIE, Cisco IOS]}
   - {name: Juniper, category: network, aliases: [JNCIA, JNCIP]}
-  - {name: SD-WAN, category: network, aliases: [SDWAN, WAN, LAN, LAN/WAN]}
+  - {name: SD-WAN, category: network, aliases: [SDWAN]}
   - {name: Wireless Networking, category: network, aliases: [WiFi, Wi-Fi, WLAN, Aruba]}
   - {name: DNS, category: network, aliases: [DHCP]}
-  - {name: Load Balancer, category: network, aliases: [Load Balancing, F5, Nginx, HAProxy]}
+  - {name: Load Balancer, category: network, aliases: [Load Balancing, Load balancers, F5, Nginx, HAProxy]}
   - {name: VPN, category: network, aliases: [IPsec]}
   - {name: Network Monitoring, category: network, aliases: [SNMP, Wireshark, Packet analysis, NOC]}
   - {name: 5G, category: network, aliases: [4G, LTE]}

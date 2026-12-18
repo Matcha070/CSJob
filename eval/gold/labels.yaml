@@ -25,9 +25,9 @@ postings:
   - {id: g014, role: software_developer, level: mid, must: [Swift, English, Communication, UX/UI Design], nice: []}
   - {id: g015, role: not_tech, note: "equipment/process engineering in manufacturing; AI/ML only a side duty"}
   - {id: g016, role: soc_analyst, level: senior, must: [Firewall, Incident Response, Threat Intelligence, EDR, SIEM, SOC Operations, Communication, Thai, English], nice: [Security Certifications, Data Privacy]}
-  - {id: g017, role: security_engineer, level: senior, must: [Penetration Testing, Cloud Security, IAM, Threat Intelligence, Communication], nice: []}
+  - {id: g017, role: security_engineer, level: senior, must: [Penetration Testing, Cloud Security, IAM, Threat Intelligence, Communication, Windows Server, Application Security], nice: []}
   - {id: g018, role: soc_analyst, level: mid, must: [SIEM, SOC Operations, Incident Response, Threat Intelligence, Data Visualization], nice: [], note: "posting lists duties only"}
-  - {id: g019, role: soc_analyst, level: senior, must: [GRC, ISO 27001, PCI DSS, EDR, Vulnerability Management, Penetration Testing, Communication, Problem Solving, English, Presentation, Self-motivated], nice: []}
+  - {id: g019, role: soc_analyst, level: senior, must: [GRC, ISO 27001, PCI DSS, EDR, Vulnerability Management, Penetration Testing, Communication, Problem Solving, English, Presentation, Self-motivated, Application Security, Data Privacy], nice: []}
   - {id: g020, role: soc_analyst, level: senior, must: [Penetration Testing, Threat Intelligence, Application Security, Linux, Windows Server, SIEM, EDR, Presentation], nice: []}
   - {id: g021, role: data_analyst, level: intern, must: [SQL, NoSQL, Oracle Database, Tableau, Power BI, Data Visualization, English, Communication, Problem Solving], nice: []}
   - {id: g022, role: data_analyst, level: entry, must: [English, Communication, Business Acumen, Statistics, Excel, SAS, R, Python, VBA, SQL, Tableau, A/B Testing, Problem Solving], nice: []}
@@ -38,11 +38,11 @@ postings:
   - {id: g027, role: devops_cloud, level: mid, must: [Python, Bash, Terraform, Ansible, AWS, Docker, Kubernetes, CI/CD, Git, Application Security, Agile], nice: []}
   - {id: g028, role: devops_cloud, level: entry, must: [Problem Solving, Communication, Teamwork], nice: [AWS, Azure, GCP, Python, Bash, PowerShell, Terraform]}
   - {id: g029, role: devops_cloud, level: senior, must: [Prometheus, Kubernetes, Terraform, GCP, AWS, IAM, Go, Python, PostgreSQL, MySQL, Kafka, Redis, Communication, Incident Response, Leadership], nice: []}
-  - {id: g030, role: software_developer, level: senior, must: [Kotlin, Scala, Java, C#, Communication], nice: [Kubernetes, CI/CD, Prometheus]}
+  - {id: g030, role: software_developer, level: senior, must: [Kotlin, Scala, Java, C#, Communication], nice: [Kubernetes, CI/CD, Prometheus, Rust, C]}
   - {id: g031, role: data_engineer, level: senior, must: [AWS, GCP, Azure, Data Warehouse, ETL, Python, Go, Java, Scala, SQL, Data Modeling, Problem Solving, Communication, Teamwork], nice: [Apache Spark, Hadoop]}
   - {id: g032, role: data_engineer, level: mid, must: [SQL, PostgreSQL, ETL, Airflow, Statistics, A/B Testing, Communication, R, Python], nice: []}
   - {id: g033, role: data_engineer, level: senior, must: [ETL, Data Warehouse, ERP, Python, SQL, Apache Spark, Databricks, Data Modeling, Problem Solving, Communication, Data Privacy, Agile], nice: []}
-  - {id: g034, role: data_engineer, level: senior, must: [SQL, Data Warehouse, BigQuery, Snowflake, Apache Spark, ETL, Airflow, dbt, Python, Java, Go, Kotlin, JavaScript, TypeScript, Tableau, Power BI, Metabase, Looker, Communication, Problem Solving], nice: [Data Modeling, A/B Testing, Machine Learning, React, Next.js, Node.js, Leadership]}
+  - {id: g034, role: data_engineer, level: senior, must: [SQL, Data Warehouse, BigQuery, Snowflake, Apache Spark, ETL, Airflow, dbt, Python, Java, Go, Kotlin, JavaScript, TypeScript, Tableau, Power BI, Metabase, Looker, Communication, Problem Solving, AWS, Hadoop], nice: [Data Modeling, A/B Testing, Machine Learning, React, Next.js, Node.js, Leadership]}
   - {id: g035, role: data_engineer, level: senior, must: [Databricks, Snowflake, BigQuery, Apache Spark, Python, SQL, dbt, Git, CI/CD, Azure, AWS, GCP, Data Warehouse, Incident Response], nice: [Flink, Kafka, Data Modeling, Power BI]}
   - {id: g036, role: not_tech, note: "partner test-booking coordinator (ops), not software QA"}
   - {id: g037, role: qa_tester, level: senior, must: [Python, Java, JavaScript, TypeScript, Selenium, Cypress, Appium, Playwright, Microservices, JMeter, Application Security, CI/CD, Problem Solving, Communication, Leadership], nice: []}
@@ -68,16 +68,16 @@ postings:
   - {id: g057, role: data_scientist, level: intern, must: [Python, R, Statistics, Communication, Teamwork], nice: [Machine Learning, LLM, RAG, English, Thai, SQL], note: "title says Junior but body is the intern program"}
   - {id: g058, role: data_scientist, level: senior, must: [Machine Learning, Statistics, A/B Testing, Python, SQL, Communication, Leadership], nice: [Recommender Systems, LLM, RAG]}
   - {id: g059, role: data_scientist, level: mid, must: [Machine Learning, Predictive Modeling, SQL, Python, Airflow, Microservices, English], nice: [Statistics, Recommender Systems, NLP, Apache Spark]}
-  - {id: g060, role: data_scientist, level: entry, must: [Computer Vision, Machine Learning, Python], nice: [Pandas, SQL, Data Visualization, Docker, Git, Problem Solving, English]}
-  - {id: g061, role: security_engineer, level: senior, must: [Application Security, CI/CD, Vulnerability Management, Communication], nice: [Python, Bash]}
-  - {id: g062, role: security_engineer, level: senior, must: [Cryptography, Application Security, Python, Go, Java, C, C++, Ruby, JavaScript, AWS, GCP, Azure, Docker, Kubernetes, Terraform, Cloud Security, Microservices, CI/CD, Git, Bash, IAM, English, Communication, Attention to Detail], nice: [Security Certifications, Problem Solving]}
+  - {id: g060, role: data_scientist, level: entry, must: [Computer Vision, Machine Learning, Python], nice: [Pandas, SQL, Data Visualization, Docker, Git, Problem Solving, English, LLM]}
+  - {id: g061, role: security_engineer, level: senior, must: [Application Security, CI/CD, Vulnerability Management, Communication, Penetration Testing], nice: [Python, Bash]}
+  - {id: g062, role: security_engineer, level: senior, must: [Cryptography, Application Security, Python, Go, Java, C, C++, Ruby, JavaScript, AWS, GCP, Azure, Docker, Kubernetes, Terraform, Cloud Security, Microservices, CI/CD, Git, Bash, IAM, English, Communication, Attention to Detail, DNS, TCP/IP, PostgreSQL, MongoDB, EDR, ISO 27001, NIST, Linux], nice: [Security Certifications, Problem Solving]}
   - {id: g063, role: not_tech, note: "hotel physical safety & security"}
-  - {id: g064, role: security_engineer, level: senior, must: [Windows Server, Linux, Cloud Security, Vulnerability Management, PowerShell, Bash, Python], nice: [Terraform, Ansible, Kubernetes, Security Certifications]}
+  - {id: g064, role: security_engineer, level: senior, must: [Windows Server, Linux, Cloud Security, Vulnerability Management, PowerShell, Bash, Python, AWS, Azure, GCP], nice: [Terraform, Ansible, Kubernetes, Security Certifications]}
   - {id: g065, role: security_engineer, level: senior, must: [IAM, Azure, Leadership, Communication, Incident Response], nice: []}
-  - {id: g066, role: network_engineer, level: senior, must: [Routing and Switching, SD-WAN, VPN, Wireless Networking, Cisco, Firewall, Network Monitoring, Cloud Security, ITIL, Leadership, Communication, English, Problem Solving, Stakeholder Management], nice: []}
+  - {id: g066, role: network_engineer, level: senior, must: [Routing and Switching, SD-WAN, VPN, Wireless Networking, Cisco, Firewall, Network Monitoring, Cloud Security, ITIL, Leadership, Communication, English, Problem Solving, Stakeholder Management, Predictive Modeling], nice: []}
   - {id: g067, role: network_engineer, level: intern, must: [TCP/IP, Routing and Switching, Wireless Networking, Attention to Detail, Communication, Thai, English], nice: [Cisco, Firewall, Python, Bash]}
-  - {id: g068, role: network_engineer, level: senior, must: [Routing and Switching, Cisco, CDN, Communication, Self-motivated], nice: []}
-  - {id: g069, role: network_engineer, level: senior, must: [Cisco, Routing and Switching, Firewall, Wireless Networking, Network Monitoring, Communication], nice: []}
+  - {id: g068, role: network_engineer, level: senior, must: [Routing and Switching, Cisco, CDN, Communication, Self-motivated, DNS, Firewall, Load Balancer], nice: [Kubernetes, Linux]}
+  - {id: g069, role: network_engineer, level: senior, must: [Cisco, Routing and Switching, Firewall, Wireless Networking, Network Monitoring, Communication, Prometheus], nice: []}
   - {id: g070, role: not_tech, note: "optics/mechanical hardware research intern, not a CS role"}
   - {id: g071, role: not_tech, note: "hardware/process research intern; borderline (asks Python/MATLAB/C++ as tools)"}
   - {id: g072, role: iot_embedded, level: mid, must: [PLC, SAP, English, Communication], nice: []}
