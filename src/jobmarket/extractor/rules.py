@@ -178,6 +178,11 @@ def normalize(text: str) -> str:
     return " ".join(text.lower().split())
 
 
+def _compact(text: str) -> str:
+    """'ISO 27001' and 'iso27001' -> 'iso27001' (keeps + and # for C++ / C#)."""
+    return re.sub(r"[^0-9a-z+#\u0e00-\u0e7f]", "", text.lower())
+
+
 @dataclass
 class SkillDictionary:
     skills: list[Skill]
@@ -187,6 +192,7 @@ class SkillDictionary:
         for s in self.skills:
             for w in [s.name, *s.aliases]:
                 self._lookup.setdefault(normalize(w), s.name)
+                self._lookup.setdefault(_compact(w), s.name)
 
     def find(self, text: str) -> set[str]:
         """Canonical names of every dictionary skill mentioned in text."""
@@ -194,7 +200,7 @@ class SkillDictionary:
 
     def lookup(self, name: str) -> str | None:
         """Map a skill name the LLM gave to a canonical name, or None if unknown."""
-        hit = self._lookup.get(normalize(name))
+        hit = self._lookup.get(normalize(name)) or self._lookup.get(_compact(name))
         if hit:
             return hit
         found = self.find(name)

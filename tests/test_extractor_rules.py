@@ -212,3 +212,10 @@ def test_product_manager_is_not_a_seniority():
     assert R.level_from_title("Product Manager") is None
     assert R.level_from_title("Senior Product Manager") == "senior"
     assert R.level_from_title("Department Manager - Network Engineer") == "senior"
+
+
+def test_lookup_ignores_spaces_and_punctuation():
+    skills = R.load_skills()
+    assert skills.lookup("iso27001") == "ISO 27001"
+    assert skills.lookup("pcidss") == "PCI DSS"
+    assert skills.lookup("C++") == "C++" and skills.lookup("c#") == "C#"

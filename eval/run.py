@@ -60,10 +60,11 @@ def predict(item: dict, roles, skills, client) -> dict:
         res = llm.extract_llm(client, item["title"], item["text"], rules, roles)
         answer, cost = res.answer, res.cost_usd
     m = merge(rules, answer, skills)
+    # Candidates wait in skill_candidates and are not tagged on the posting until approved,
+    # so only dictionary skills are scored.
     pred_skills = {k: req for k, (req, _) in m.skills.items()}
-    for raw in m.candidates:
-        pred_skills.setdefault(normalize(raw), "unknown")
     return {
+        "candidates": len(m.candidates),
         "role": m.role_id,
         "level": m.seniority,
         "skills": pred_skills,
@@ -151,9 +152,13 @@ def main(argv: list[str] | None = None) -> None:
     preds = [predict(it, roles, skills, client) for it in items]
     metrics = score(items, preds, skills)
     cost = sum(p["cost"] for p in preds)
+    n_cand = sum(p["candidates"] for p in preds)
     prev = previous(mode)
 
-    print(f"mode={mode} prompt={llm.PROMPT_VERSION if args.llm else '-'} cost=${cost:.4f}")
+    print(
+        f"mode={mode} prompt={llm.PROMPT_VERSION if args.llm else '-'} cost=${cost:.4f}"
+        f" new skill candidates={n_cand} (not scored)"
+    )
     cols = ["n", "role_acc", "level_acc", "skill_precision", "skill_recall", "skill_f1"]
     cols.append("must_nice_agree")
     print(f"{'':13}" + "".join(f"{c:>17}" for c in cols))
