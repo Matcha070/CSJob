@@ -3,6 +3,7 @@
 import pandas as pd
 import streamlit as st
 
+import external_salary
 import metrics
 import rules
 from common import card, pct, show_data_bar, warn_if_low
@@ -107,6 +108,10 @@ def render(f) -> None:
             st.write("–")
         st.caption(f"จาก {known:,} ประกาศที่ระบุรูปแบบการทำงาน")
 
+    if salary is None:
+        group = rq.loc[rq["role_id"] == role_id, "role_group"].iloc[0]
+        show_external_salary(group, set(f.levels) <= {"intern", "entry"})
+
     with card("latest"):
         st.subheader("ประกาศล่าสุด")
         latest = postings[postings["is_open"]].sort_values("first_seen", ascending=False).head(5)
@@ -126,3 +131,27 @@ def render(f) -> None:
                 hide_index=True,
                 column_config={"ลิงก์": st.column_config.LinkColumn(display_text="เปิดประกาศ")},
             )
+
+
+def show_external_salary(group: str, entry_first: bool) -> None:
+    """Published salary reports, shown while our postings carry too few salaries."""
+    with card("external_salary"):
+        st.subheader("อ้างอิงรายงานภายนอก (บาท/เดือน)")
+        st.caption("ไม่ได้คำนวณจากประกาศในระบบนี้ แต่ละแหล่งเก็บข้อมูลคนละวิธี ห้ามนำมาเฉลี่ยรวมกัน")
+        rows = external_salary.figures_for(group, entry_first)
+        st.dataframe(
+            pd.DataFrame(
+                {
+                    "ตำแหน่ง / กลุ่ม": [r.label for r in rows],
+                    "เงินเดือน": [external_salary.range_text(r) for r in rows],
+                    "แหล่ง": [r.source.name for r in rows],
+                    "ช่วงเวลา": [r.source.published for r in rows],
+                    "วิธีเก็บข้อมูล": [
+                        f"{r.source.method} · {r.note}" if r.note else r.source.method for r in rows
+                    ],
+                    "ลิงก์": [r.source.url for r in rows],
+                }
+            ),
+            hide_index=True,
+            column_config={"ลิงก์": st.column_config.LinkColumn(display_text="เปิดแหล่ง")},
+        )
