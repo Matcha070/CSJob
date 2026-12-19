@@ -96,7 +96,8 @@ Business Analyst และ BI Developer อยู่ในกลุ่ม Data &
 - Lever Postings API: https://github.com/lever/postings-api
 - SmartRecruiters Posting API, Ashby Posting API และหน้าค้นหารวมของ Workable (`jobs.workable.com`, location=Thailand) (Matcha อนุมัติ 2026-12-18)
 - หน้า careers ของบริษัทไทยที่ robots.txt ไม่ห้าม ใช้ JSON/HTML ที่หน้าเว็บโหลดเอง: LINE MAN Wongnai, Kasikorn/KBTG, Shopee, PTT Digital (Matcha อนุมัติ 2026-12-18) เพิ่มบริษัทใหม่ได้ต่อเมื่อเช็ก robots.txt และข้อตกลงแล้ว
-- ไม่ใช้: Workday (บล็อกการเรียกอัตโนมัติ), Facebook, JobsDB, JobThai, LinkedIn ส่วนบอร์ดรวมอื่น (เช่น Blognone Jobs, Careerjet) ต้องให้ Matcha อนุมัติก่อน
+- เว็บ careers ที่ใช้ SAP SuccessFactors (jobs2web) ผ่าน connector กลาง `jobs2web` เพิ่มบริษัทได้ด้วยการใส่ host ใน `companies.yaml` หลังเช็ก robots.txt: Central Group, Krungthai Group (Matcha อนุมัติ 2026-12-19)
+- ไม่ใช้: Workday (บล็อกการเรียกอัตโนมัติ), Facebook, JobsDB, JobThai, LinkedIn, Blognone Jobs (Cloudflare บล็อกการเรียกอัตโนมัติ), Careerjet / Jooble (API มีไว้ให้เว็บอื่นแสดงผล ได้แค่คำอธิบายสั้น) ส่วนบอร์ดรวมอื่นต้องให้ Matcha อนุมัติก่อน
 - รายชื่อบริษัทอยู่ในไฟล์ที่ดูแลเอง (`config/companies.yaml`) มีชื่อบริษัท ระบบที่ใช้ รหัสบอร์ด และอุตสาหกรรม เริ่มที่ 50 บริษัทที่มีสำนักงานในไทยและเปิดรับงาน tech
 
 **ข้อจำกัดที่ต้องบอกผู้ใช้:** ข้อมูลมาจากบริษัทที่ใช้ระบบรับสมัครงานออนไลน์เท่านั้น จึงสะท้อนบริษัท tech สตาร์ทอัพ และบริษัทต่างชาติมากกว่าบริษัทไทยทั่วไป
@@ -109,7 +110,7 @@ Business Analyst และ BI Developer อยู่ในกลุ่ม Data &
 
 ```mermaid
 flowchart LR
-    SRC["แหล่งข้อมูล<br/>Greenhouse, Lever, SmartRecruiters,<br/>Ashby, Workable, หน้า careers"] --> C["1 Collector<br/>ดึงทุกสัปดาห์"]
+    SRC["แหล่งข้อมูล<br/>Greenhouse, Lever, SmartRecruiters,<br/>Ashby, Workable, SuccessFactors, หน้า careers"] --> C["1 Collector<br/>ดึงทุกสัปดาห์"]
     C --> CL["2 Cleaner<br/>กรองเฉพาะไทย, รวมประกาศซ้ำ"]
     CL --> EX["3 Extractor<br/>พจนานุกรม + LLM"]
     LLM["LLM API"] --> EX

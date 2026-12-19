@@ -1,4 +1,12 @@
-from jobmarket.connectors import ashby, get_connector, greenhouse, lever, smartrecruiters, workable
+from jobmarket.connectors import (
+    ashby,
+    get_connector,
+    greenhouse,
+    jobs2web,
+    lever,
+    smartrecruiters,
+    workable,
+)
 from jobmarket.connectors.careers import kasikorn, lmwn, pttdigital, shopee
 from jobmarket.models import JobPosting
 
@@ -132,3 +140,50 @@ def test_lmwn_fetch_joins_intro_and_content(load):
     items = lmwn.fetch("", FakeClient())
     assert "About LINE MAN Wongnai" in items[0]["description"]
     assert "Build data pipelines" in items[0]["description"]  # the job body
+
+
+def test_jobs2web_generic_site(load):
+    items, _ = jobs2web.parse_listing(load("careers_kasikorn.html"))
+    item = dict(items[0], base="https://careers.example.co.th")
+    p = jobs2web.parse(item, "Example Group")
+    check_common(p, "jobs2web")
+    assert p.source_job_id.isdigit()
+    assert p.url.startswith("https://careers.example.co.th/job/")
+    assert p.location == items[0]["location"]  # not forced to Thailand
+    assert get_connector("jobs2web", "careers.example.co.th") is jobs2web
+
+
+def test_jobs2web_fetch_pages_and_details(load):
+    listing = load("careers_kasikorn.html")
+    job = load("careers_kasikorn_job.html")
+    calls = []
+
+    class FakeClient:
+        def get_text(self, url, params=None):
+            calls.append((url, params))
+            if url.endswith("/search/"):
+                return listing if params["startrow"] == 0 else ""
+            return job
+
+    items = jobs2web.fetch("careers.example.co.th", FakeClient())
+    assert items and all(it["base"] == "https://careers.example.co.th" for it in items)
+    assert all("Company Overview" in it["description"] for it in items)
+    assert calls[0] == ("https://careers.example.co.th/search/", {"q": "", "startrow": 0})
+
+
+def test_jobs2web_location_defaults_to_thailand():
+    assert jobs2web.thai_location("") == "Thailand"
+    assert jobs2web.thai_location("10500") == "10500 | Thailand"
+    assert jobs2web.thai_location("TH, 10260") == "TH, 10260 | Thailand"
+    assert jobs2web.thai_location("Bangkok, TH") == "Bangkok, TH"
+    assert jobs2web.thai_location("Ho Chi Minh, VN") == "Ho Chi Minh, VN"  # left to the filter
+
+
+def test_jobs2web_unescapes_paths():
+    row = (
+        '<tr class="data-row"><a class="jobTitle-link" '
+        'href="/job/F&amp;A-IT-Support-10500/534235901/">F&amp;A IT Support</a></tr>'
+    )
+    items, total = jobs2web.parse_listing(row)
+    assert items[0]["path"] == "/job/F&A-IT-Support-10500/534235901/"
+    assert items[0]["title"] == "F&A IT Support" and total == 1

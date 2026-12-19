@@ -1,5 +1,6 @@
 # รายชื่อบริษัทที่มีงานในไทย (จาก M0 spike 2026-12-18)
-# source_system: greenhouse | lever | ashby | smartrecruiters | careers_page | workable_search | unknown
+# source_system: greenhouse | lever | ashby | smartrecruiters | careers_page | workable_search | jobs2web | unknown
+# jobs2web = เว็บ careers ของ SAP SuccessFactors (board_token = host ของเว็บ) เช็ก robots.txt ก่อนเพิ่ม
 # workable_search = ดึงรวมจาก jobs.workable.com?location=Thailand ครั้งเดียว ไม่ต้องมี board_token
 # careers_page = connector แยกรายบริษัท (board_token = ชื่อ connector)
 companies:
@@ -173,6 +174,16 @@ companies:
     board_token: "shopee"
     industry: "e-commerce"
     note: "ats.workatsea.com city_ids=31"
+  - name: "Central Group"
+    source_system: jobs2web
+    board_token: "careers.centralgroup.com"
+    industry: "retail / tech"
+    note: "SuccessFactors jobs2web; ส่วนใหญ่เป็นงานค้าปลีก มีสาย IT บางส่วน"
+  - name: "Krungthai Group"
+    source_system: jobs2web
+    board_token: "careers.hr-krungthaigroup.com"
+    industry: "banking"
+    note: "SuccessFactors jobs2web"
   - name: "CP Axtra"
     source_system: workable_search
     board_token: null
