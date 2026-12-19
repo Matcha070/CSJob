@@ -4,7 +4,7 @@
 
 **สถานะ:** ดู [docs/milestones.md](docs/milestones.md)
 
-**Dashboard:** ยังไม่ได้ deploy (รันในเครื่อง: `uv run streamlit run dashboard/app.py`)
+**Dashboard:** https://fzs8xpj5ob99kfcstwgbhe.streamlit.app (รันในเครื่อง: `uv run streamlit run dashboard/app.py`)
 
 ## เอกสาร
 
