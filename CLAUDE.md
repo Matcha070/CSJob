@@ -104,7 +104,7 @@ setup แล้วถึง M1 (2026-12-18) ต้องมี Postgres แล�
 ## นิยามที่ใช้ทั้งโปรเจค
 
 - **ระดับตำแหน่ง:** `intern`, `entry` (junior / new grad / ประสบการณ์ 0–2 ปี), `mid`, `senior`; dashboard ใช้ค่าเริ่มต้นเป็น intern + entry
-- **กลุ่มอาชีพ:** Data & AI, Network & Security, Software Development, IoT, อื่นๆ (รายการอาชีพเต็มอยู่ใน `docs/PRD.md`)
+- **กลุ่มอาชีพ:** Data & AI, Network & Security, Software Engineer, IoT, อื่นๆ (รายการอาชีพเต็มอยู่ใน `docs/PRD.md`)
 - **ไตรมาสของประกาศ:** นับจาก `first_seen` ประกาศที่เปิดค้างข้ามไตรมาสไม่นับซ้ำ
 - **ประกาศปิด:** ประกาศที่ไม่พบในการดึงรอบล่าสุด
 
