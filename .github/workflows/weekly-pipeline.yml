@@ -38,7 +38,7 @@ jobs:
   pipeline:
     needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180  # first run sends every posting to the LLM (~2 s each); later runs only new ones
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
