@@ -8,7 +8,7 @@
 - **สถานะ:** ใช้อยู่ (Matcha อนุมัติ 2026-12-19) ต้องอัปเดตตัวเลขเองเมื่อรายงานปีใหม่ออก
 
 ## 2026-12-19 เปลี่ยนชื่อกลุ่ม Software Development เป็น Software Engineer
-- **ตัดสินใจ:** ชื่อกลุ่มที่แสดงบน dashboard และในเอกสารเปลี่ยนเป็น "Software Engineer" ส่วนรหัสในข้อมูลยังเป็น `software_dev` เหมือนเดิม อาชีพในกลุ่ม (Software Developer, DevOps / Cloud, QA / Tester) ไม่เปลี่ยน
+- **ตัดสินใจ:** ชื่อกลุ่มที่แสดงบน dashboard และในเอกสารเปลี่ยนเป็น "Software Engineer" ส่วนรหัสในข้อมูลยังเป็น `software_dev` เหมือนเดิม อาชีพ Software Developer เปลี่ยนชื่อที่แสดงเป็น "Software Engineer" ด้วย (รหัส `software_developer` เดิม) ส่วน DevOps / Cloud และ QA / Tester ไม่เปลี่ยน ชื่ออาชีพอยู่ในข้อความที่ส่งให้ LLM จึงเพิ่ม `PROMPT_VERSION` เป็น v4 แต่ประกาศเดิมไม่ถูกส่งเข้า LLM ซ้ำเพราะเช็กจาก content hash
 - **เหตุผล:** เปลี่ยนแค่ป้ายชื่อ จึงไม่ต้องแก้ฐานข้อมูล ไม่ต้องรัน extractor หรือ LLM ซ้ำ และผล eval ไม่เปลี่ยน
 - **สถานะ:** ใช้อยู่ (Matcha ขอ 2026-12-19)
 
