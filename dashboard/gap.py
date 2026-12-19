@@ -23,6 +23,10 @@ TOP_SKILLS = 20
 TOP_RECOMMENDATIONS = 5
 MULTI_ROLE_BONUS = 0.25
 GROWTH_RANGE = (-0.5, 1.0)
+NON_TECH_CATEGORIES = {
+    "soft_business",
+    "language",
+}  # skills.yaml: soft skill / business, human languages
 
 PROFILE_COLUMNS = [
     "skill_name",
@@ -62,6 +66,11 @@ def growth(
     if prev_share == 0:
         return high
     return max(low, min(high, (share - prev_share) / prev_share))
+
+
+def technical_only(shares: pd.DataFrame) -> pd.DataFrame:
+    """Drop soft skills and human languages, so the profile is technical skills only."""
+    return shares[~shares["skill_category"].isin(NON_TECH_CATEGORIES)]
 
 
 def role_profile(shares: pd.DataFrame, top: int = TOP_SKILLS) -> pd.DataFrame:

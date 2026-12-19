@@ -120,3 +120,13 @@ def test_reason_shows_count_period_growth_and_roles():
     row.update(growth=None, roles=["Data Analyst"])
     text = gap.reason(row, "intern + entry", "2026-Q4")
     assert "ไตรมาสก่อน" not in text and "อาชีพที่เลือก" not in text
+
+
+def test_technical_only_drops_soft_skills_and_languages():
+    df = pd.DataFrame(
+        {
+            "skill_name": ["SQL", "Communication", "English", "Python"],
+            "skill_category": ["database_sql", "soft_business", "language", "programming"],
+        }
+    )
+    assert list(gap.technical_only(df)["skill_name"]) == ["SQL", "Python"]
