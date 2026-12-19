@@ -1,0 +1,35 @@
+{
+ "mode": "rules",
+ "model": null,
+ "prompt_version": null,
+ "cost_usd": 0.0,
+ "metrics": {
+  "all": {
+   "n": 100,
+   "role_acc": 0.65,
+   "level_acc": 0.763,
+   "skill_precision": 0.555,
+   "skill_recall": 0.937,
+   "skill_f1": 0.697,
+   "must_nice_agree": null
+  },
+  "th": {
+   "n": 10,
+   "role_acc": 0.7,
+   "level_acc": null,
+   "skill_precision": 0.0,
+   "skill_recall": 0.0,
+   "skill_f1": 0.0,
+   "must_nice_agree": null
+  },
+  "en": {
+   "n": 90,
+   "role_acc": 0.644,
+   "level_acc": 0.763,
+   "skill_precision": 0.563,
+   "skill_recall": 0.937,
+   "skill_f1": 0.703,
+   "must_nice_agree": null
+  }
+ }
+}

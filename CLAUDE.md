@@ -13,7 +13,7 @@
 
 ## สถานะ
 
-ยังไม่มีโค้ด เริ่มจาก **M0: ตรวจว่ามีข้อมูลพอไหม** ห้ามเริ่ม M1 จนกว่า M0 จะผ่านเกณฑ์ใน `docs/milestones.md`
+ดูสถานะล่าสุดที่ `docs/milestones.md` (ที่เดียวที่บอกสถานะจริง)
 
 ## Stack
 
@@ -22,7 +22,7 @@
 | ภาษา | Python 3.12, จัดการ dependency ด้วย `uv` |
 | ฐานข้อมูล | PostgreSQL (Supabase); ตอนพัฒนาบนเครื่องใช้ Postgres ใน Docker |
 | แปลงข้อมูล | dbt (dbt-postgres) |
-| LLM | โมเดลขนาดเล็กราคาถูกผ่าน API |
+| LLM | Typhoon (`typhoon-v2.5-30b-a3b-instruct`) ผ่าน API ฟรีของ opentyphoon.ai, key อยู่ใน `TYPHOON_API_KEY` |
 | Dashboard | Streamlit |
 | ตั้งเวลารัน | GitHub Actions (cron สัปดาห์ละครั้ง) |
 | Lint / test | ruff, pytest |
@@ -61,7 +61,9 @@ setup แล้วถึง M1 (2026-12-18) ต้องมี Postgres แล�
 - `uv run pytest`: รันเทสต์
 - `uv run ruff check . && uv run ruff format .`: ตรวจและจัดรูปแบบโค้ด
 - `uv run python -m jobmarket.pipeline --limit 20`: รัน pipeline กับข้อมูลชุดเล็ก
-- `uv run python -m eval.run`: วัดความแม่นยำกับชุดทดสอบ
+- `uv run python -m jobmarket.extractor [--limit 20] [--no-llm]`: ดึงอาชีพ ระดับ ทักษะ เฉพาะประกาศใหม่หรือเปลี่ยน (pipeline เรียกให้อัตโนมัติ)
+- `uv run python -m jobmarket.extractor.candidates`: ตรวจและอนุมัติทักษะใหม่ใน `skill_candidates`
+- `uv run python -m eval.run [--llm]`: วัดความแม่นยำกับชุดทดสอบ
 - `cd dbt && dbt build`: สร้างตาราง mart
 - `uv run streamlit run dashboard/app.py`: เปิด dashboard
 

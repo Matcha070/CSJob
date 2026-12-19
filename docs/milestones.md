@@ -2,7 +2,7 @@
 
 ทำทีละ milestone ตามลำดับ ต้องผ่านด่านของ milestone ปัจจุบันก่อนถึงจะเริ่มอันถัดไป เสร็จงานไหนให้ติ๊กไว้ แล้วจดสิ่งที่เรียนรู้ในส่วน "บันทึก" ท้ายไฟล์ (การตัดสินใจที่มีผลกับทั้งโปรเจกต์ให้จดใน `docs/decisions.md`)
 
-สถานะปัจจุบัน: **M1** (M0 ผ่านเมื่อ 2026-12-18 ดู `docs/reports/m0-report.md`)
+สถานะปัจจุบัน: **M2** ผ่านด่าน eval เมื่อ 2026-12-19 (role 0.95, level 0.95, skill precision 0.92, recall 0.94) รอ Matcha merge PR #1 และลง migration 003 บน Supabase (M1 โค้ดเสร็จ เหลือ Supabase migration 003 และ GitHub Actions ที่รอ repo; M0 ผ่านเมื่อ 2026-12-18 ดู `docs/reports/m0-report.md`)
 
 ## M0 ตรวจว่ามีข้อมูลพอไหม
 
@@ -30,17 +30,17 @@
 
 ## M2 ดึงอาชีพ ระดับ และทักษะ
 
-- [ ] `config/roles.yaml` ตาม 5 กลุ่มใน PRD หัวข้อ 4
-- [ ] `config/skills.yaml` รุ่นแรก 150–200 ทักษะ พร้อม alias และหมวด
-- [ ] ติดป้ายชุดทดสอบ 100 ประกาศใน `eval/gold/` (ภาษาไทยอย่างน้อย 30%, กระจายทุกกลุ่ม)
-- [ ] `eval/run.py` วัด precision / recall ของทักษะ และ accuracy ของอาชีพกับระดับ แยกตามภาษา
-- [ ] Extractor ขั้นพจนานุกรม (rules)
-- [ ] Extractor ขั้น LLM: schema, temperature 0, retry 1 ครั้ง, `prompt_version`, ข้ามประกาศที่ `content_hash` ไม่เปลี่ยน
-- [ ] ตาราง `posting_skills`, `extraction_runs`, `skill_candidates`
-- [ ] วิธีอนุมัติ `skill_candidates` (script หรือหน้า admin ง่ายๆ)
-- [ ] รายงานค่าใช้จ่าย LLM ต่อรอบ
+- [x] `config/roles.yaml` ตาม 5 กลุ่มใน PRD หัวข้อ 4 (14 อาชีพ + `not_tech`)
+- [x] `config/skills.yaml` รุ่นแรก 150–200 ทักษะ พร้อม alias และหมวด (202 ทักษะ 10 หมวด)
+- [x] ติดป้ายชุดทดสอบ 100 ประกาศใน `eval/gold/` (ภาษาไทยอย่างน้อย 30%, กระจายทุกกลุ่ม) (Claude ร่าง, Matcha ตรวจและเห็นด้วยเมื่อ 2026-12-18; ภาษาไทย 10%: Matcha ลดเกณฑ์เหลือเท่าที่มีเมื่อ 2026-12-18 เพราะข้อมูลมีประกาศไทยแค่ 26 รายการและไม่มีสาย tech)
+- [x] `eval/run.py` วัด precision / recall ของทักษะ และ accuracy ของอาชีพกับระดับ แยกตามภาษา
+- [x] Extractor ขั้นพจนานุกรม (rules)
+- [x] Extractor ขั้น LLM: schema, temperature 0, retry 1 ครั้ง, `prompt_version`, ข้ามประกาศที่ `content_hash` ไม่เปลี่ยน (ใช้ Typhoon prompt v2, รัน eval บน GitHub Actions ด้วย secret)
+- [x] ตาราง `posting_skills`, `extraction_runs`, `skill_candidates` (`migrations/003_extraction.sql`, ยังไม่ได้ลง Supabase)
+- [x] วิธีอนุมัติ `skill_candidates` (`python -m jobmarket.extractor.candidates`)
+- [x] รายงานค่าใช้จ่าย LLM ต่อรอบ (`extraction_runs.cost_usd` + `pipeline_runs.llm_cost_usd`; Typhoon ฟรีจึงเป็น 0)
 
-**ด่าน:** precision ≥ 0.90, recall ≥ 0.80, accuracy อาชีพ/ระดับ ≥ 0.90
+**ด่าน:** precision ≥ 0.90, recall ≥ 0.80, accuracy อาชีพ/ระดับ ≥ 0.90 (ผ่าน 2026-12-19 รอบ LLM 8: 0.917 / 0.936 / 0.95 / 0.949)
 
 ## M3 Analytics และ Dashboard
 
@@ -60,6 +60,12 @@
 ## บันทึก
 
 <!-- จดสิ่งที่เจอระหว่างทำ เช่น การตัดสินใจ ปัญหา และตัวเลขสำคัญ เรียงจากใหม่ไปเก่า -->
+
+- 2026-12-18 M2 eval รอบ Typhoon (prompt v2): role 0.90, level 0.95, skill P 0.79 / R 0.93, must/nice ตรง 0.96 เหลือ skill precision ที่ยังไม่ถึงด่าน
+- 2026-12-19 M2 ผ่านด่าน: eval LLM รอบ 8 (เพิ่มกฎ not_tech ให้ dispute, data privacy, hardware R&D intern ตามที่ Matcha เลือก) role 0.95, level 0.95, skill precision 0.917, recall 0.936
+- 2026-12-18 M2 eval LLM รอบ 7 (gold รอบ 2 ที่ Matcha อนุมัติ): role 0.91, level 0.95, skill precision 0.86, recall 0.94 เหลือ precision ที่ยังไม่ถึง 0.90 ดู `reports/m2-eval-report.md`
+- 2026-12-18 M2 eval แบบกฎอย่างเดียว (gold ร่าง 100 ประกาศ): role acc 0.75 (0.915 เฉพาะชื่อที่กฎตัดสินได้), level acc 0.83, skill precision 0.70 / recall 0.92 ยังไม่ถึงด่าน รอบ LLM ต้องมี `TYPHOON_API_KEY` ดู `reports/m2-eval-report.md`
+- 2026-12-18 พบว่า LINE MAN Wongnai เก็บเนื้อหางานไว้ใน field `content` ไม่ใช่ `description` แก้ connector แล้ว ดึงใหม่ 56 ประกาศ
 
 - 2026-12-18 M1 รันเต็มรอบแรก: 42 แหล่งผ่านหมด, ประกาศในไทยที่เปิดอยู่ 1,726 (ทุกสายงาน, ตัดซ้ำแล้ว), รันซ้ำได้ new 0; เงินเดือนที่อ่านได้ 0; Workable search ตอบ 429 แบบสุ่ม ต้องรอ 30 วิแล้วลองใหม่ต่อหน้า
 - 2026-12-18 Matcha ให้ M0 ผ่าน (386 ประกาศ / 36 บริษัท) ทำ `config/companies.yaml` 60 บริษัท และ `m0-report.md` แล้ว เริ่ม M1

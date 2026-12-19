@@ -90,3 +90,45 @@ def test_pttdigital_has_no_staff_name(load):
 def test_registry():
     assert get_connector("greenhouse", "agoda") is greenhouse
     assert get_connector("careers_page", "shopee") is shopee
+
+
+def test_smartrecruiters_detail_sections(load):
+    item = load("smartrecruiters_keenfinity.json")["content"][0] | load(
+        "smartrecruiters_detail.json"
+    )
+    p = smartrecruiters.parse(item, "Keenfinity")
+    assert "<h3>" in p.description_html and len(p.description_html) > 500
+    company = item["jobAd"]["sections"]["companyDescription"]["text"]
+    assert company not in p.description_html  # boilerplate left out
+
+
+def test_smartrecruiters_without_detail_is_empty(load):
+    p = smartrecruiters.parse(load("smartrecruiters_keenfinity.json")["content"][0], "Keenfinity")
+    assert p.description_html == ""
+
+
+def test_kasikorn_job_description(load):
+    desc = kasikorn.parse_description(load("careers_kasikorn_job.html"))
+    assert "Company Overview" in desc
+    assert "Apply now" not in desc  # stops at the matching </span>
+    assert kasikorn.parse_description("<html>no description</html>") == ""
+
+
+def test_lmwn_description(load):
+    item = load("careers_lmwn.json")[0] | {
+        "description": load("careers_lmwn_detail.json")["description"]
+    }
+    p = lmwn.parse(item, "LINE MAN Wongnai")
+    assert "LINE MAN Wongnai" in p.description_html
+
+
+def test_lmwn_fetch_joins_intro_and_content(load):
+    detail = load("careers_lmwn_detail.json")
+
+    class FakeClient:
+        def get_json(self, url, params=None):
+            return [{"id": 1104}] if url == lmwn.API else detail
+
+    items = lmwn.fetch("", FakeClient())
+    assert "About LINE MAN Wongnai" in items[0]["description"]
+    assert "Build data pipelines" in items[0]["description"]  # the job body
