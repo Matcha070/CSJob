@@ -51,6 +51,7 @@
 - [x] user ฐานข้อมูลแบบอ่านอย่างเดียวสำหรับ dashboard (`migrations/admin/dashboard_reader.sql` รันบน Supabase 2026-12-19, Matcha ตั้งรหัสแล้ว)
 - [x] Deploy และใส่ลิงก์ใน README (Streamlit Community Cloud 2026-12-19)
 - [x] ปรับหน้าตาเป็นโทนมืดโปร่ง ข้อมูลแต่ละชิ้นอยู่ในการ์ด (`.streamlit/config.toml` + `card()` / CSS ใน `dashboard/common.py`, 2026-12-19)
+- [x] กล่อง "อ้างอิงรายงานภายนอก" ในหน้าเจาะอาชีพ เมื่อเงินเดือนจากประกาศยังไม่พอคำนวณ (JobThai, Adecco, JobsDB, Levels.fyi; `dashboard/external_salary.py`, ที่มาใน `reports/salary-external-2026.md`, 2026-12-19)
 
 **ด่านก่อนเริ่มเฟส 2:** มีข้อมูลครบ 2 ไตรมาส (Matcha ให้เริ่มก่อนได้ 2026-12-19; ส่วนที่ต้องใช้ 2 ไตรมาสมีแค่อัตราเติบโต ดู `decisions.md`)
 

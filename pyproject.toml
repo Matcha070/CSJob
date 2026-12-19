@@ -33,4 +33,4 @@ testpaths = ["tests"]
 
 [tool.ruff.lint.isort]
 # dashboard/ modules import each other by bare name (Streamlit puts dashboard/ on sys.path)
-known-first-party = ["jobmarket", "eval", "rules", "metrics", "common", "data", "views", "gap"]
+known-first-party = ["jobmarket", "eval", "rules", "metrics", "common", "data", "views", "gap", "external_salary"]
