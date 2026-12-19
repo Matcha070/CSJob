@@ -2,7 +2,7 @@
 
 ทำทีละ milestone ตามลำดับ ต้องผ่านด่านของ milestone ปัจจุบันก่อนถึงจะเริ่มอันถัดไป เสร็จงานไหนให้ติ๊กไว้ แล้วจดสิ่งที่เรียนรู้ในส่วน "บันทึก" ท้ายไฟล์ (การตัดสินใจที่มีผลกับทั้งโปรเจกต์ให้จดใน `docs/decisions.md`)
 
-สถานะปัจจุบัน: **M3** โค้ด dbt + dashboard เสร็จ ทดสอบกับข้อมูลจริงในเครื่องแล้ว (2026-12-19) สร้าง schema `mart` และ role `dashboard_reader` บน Supabase แล้ว เหลือ Matcha ตั้งรหัส reader, ตั้ง `DATABASE_URL` และ deploy (M2 ผ่านด่าน 2026-12-19: role 0.95, level 0.95, skill precision 0.92, recall 0.94; M1 เหลือ `DATABASE_URL` ใน GitHub Secrets)
+สถานะปัจจุบัน: **M3** งานใน checklist เสร็จครบ 2026-12-19 dashboard ขึ้นที่ https://fzs8xpj5ob99kfcstwgbhe.streamlit.app รอด่าน "ข้อมูลครบ 2 ไตรมาส" ก่อนเริ่มเฟส 2 (pipeline รายสัปดาห์บน GitHub Actions เริ่มรันแล้ว)
 
 ## M0 ตรวจว่ามีข้อมูลพอไหม
 
@@ -25,7 +25,7 @@
 - [x] Collector: ดึงทุกบริษัท, เก็บ raw, อัปเดต `first_seen` / `last_seen` / `is_open`, บริษัทที่ error ไม่ทำให้ทั้งรอบล้ม
 - [x] Cleaner: กรองไทย, HTML → ข้อความ, ระบุภาษา, แปลงเงินเดือนเป็นบาทต่อเดือน, รวมประกาศซ้ำ, ตัดข้อมูลติดต่อผู้สรรหาออก
 - [x] บันทึก `pipeline_runs` ทุกรอบ
-- [ ] GitHub Actions รันสัปดาห์ละครั้ง + แจ้งเตือน Discord เมื่อล้ม หรือจำนวนประกาศตกเกิน 50% (โค้ดแจ้งเตือน + `.github/workflows/weekly-pipeline.yml` เสร็จ รอ GitHub repo และ secrets)
+- [x] GitHub Actions รันสัปดาห์ละครั้ง + แจ้งเตือน Discord เมื่อล้ม หรือจำนวนประกาศตกเกิน 50% (`DATABASE_URL` ตั้งแล้ว 2026-12-19; รอบแรกต้องใช้ timeout 180 นาทีเพราะส่งทุกประกาศเข้า LLM)
 - [x] เทสต์ว่ารันซ้ำแล้วไม่เกิดประกาศซ้ำ
 
 ## M2 ดึงอาชีพ ระดับ และทักษะ
@@ -48,8 +48,8 @@
 - [x] dbt tests: not null / unique / ค่า group อยู่ใน 5 ค่าที่กำหนด (55 รายการ รวมระดับ, สัดส่วน 0–1, ซ่อนเงินเดือน < 10)
 - [x] Streamlit 4 หน้า: ภาพรวมตลาด, เจาะอาชีพ, เทียบอาชีพ, เกี่ยวกับข้อมูล
 - [x] กฎแสดงผล: เตือนเมื่อ < 20 ประกาศ, ซ่อนเงินเดือนเมื่อ < 10, ลูกศรเมื่อเปลี่ยน > 5 จุด (`dashboard/rules.py` + เทสต์)
-- [ ] user ฐานข้อมูลแบบอ่านอย่างเดียวสำหรับ dashboard (`migrations/admin/dashboard_reader.sql` รันบน Supabase แล้ว 2026-12-19 role ยังเป็น NOLOGIN เหลือ Matcha ตั้งรหัส)
-- [ ] Deploy และใส่ลิงก์ใน README (รอ `DATABASE_URL` ใน GitHub Secrets ให้ Supabase มีข้อมูล และเชื่อม Streamlit Community Cloud)
+- [x] user ฐานข้อมูลแบบอ่านอย่างเดียวสำหรับ dashboard (`migrations/admin/dashboard_reader.sql` รันบน Supabase 2026-12-19, Matcha ตั้งรหัสแล้ว)
+- [x] Deploy และใส่ลิงก์ใน README (Streamlit Community Cloud 2026-12-19)
 
 **ด่านก่อนเริ่มเฟส 2:** มีข้อมูลครบ 2 ไตรมาส
 
@@ -60,6 +60,8 @@
 ## บันทึก
 
 <!-- จดสิ่งที่เจอระหว่างทำ เช่น การตัดสินใจ ปัญหา และตัวเลขสำคัญ เรียงจากใหม่ไปเก่า -->
+
+- 2026-12-19 Deploy dashboard บน Streamlit Community Cloud; pipeline รอบแรกบน Actions หมดเวลา 60 นาที (Typhoon ราว 6 วินาทีต่อประกาศ, ทำได้ 362 รายการ) ขยายเป็น 180 นาที (PR #3) แล้วรันต่อ
 
 - 2026-12-19 M3 ทดสอบกับข้อมูลจริงในเครื่อง (42 แหล่ง, 1,726 ประกาศเปิดอยู่, extractor แบบกฎเพราะ container เรียก Typhoon ไม่ได้): ได้ประกาศ tech 371 จาก 35 บริษัท, `dbt build` ผ่าน 55/55, dashboard 4 หน้าไม่มี error; ทดลองย้ายครึ่งหนึ่งไปไตรมาสก่อนแล้ว `share_change` และลูกศรคิดถูก; ตอนนี้มีไตรมาสเดียวและเงินเดือน 0 ประกาศ เทรนด์/ลูกศร/เงินเดือนจึงขึ้นว่าข้อมูลยังไม่พอ; Supabase role `jobmarket_pipeline` สร้าง schema ไม่ได้ ต้องให้ admin รัน `migrations/admin/dashboard_reader.sql`
 
