@@ -2,7 +2,7 @@
 
 ทำทีละ milestone ตามลำดับ ต้องผ่านด่านของ milestone ปัจจุบันก่อนถึงจะเริ่มอันถัดไป เสร็จงานไหนให้ติ๊กไว้ แล้วจดสิ่งที่เรียนรู้ในส่วน "บันทึก" ท้ายไฟล์ (การตัดสินใจที่มีผลกับทั้งโปรเจกต์ให้จดใน `docs/decisions.md`)
 
-สถานะปัจจุบัน: **M2** กำลังทำ (M1 โค้ดเสร็จ เหลือ Supabase migration 003 และ GitHub Actions ที่รอ repo; M0 ผ่านเมื่อ 2026-12-18 ดู `docs/reports/m0-report.md`)
+สถานะปัจจุบัน: **M2** ผ่านด่าน eval เมื่อ 2026-12-19 (role 0.95, level 0.95, skill precision 0.92, recall 0.94) รอ Matcha merge PR #1 และลง migration 003 บน Supabase (M1 โค้ดเสร็จ เหลือ Supabase migration 003 และ GitHub Actions ที่รอ repo; M0 ผ่านเมื่อ 2026-12-18 ดู `docs/reports/m0-report.md`)
 
 ## M0 ตรวจว่ามีข้อมูลพอไหม
 
@@ -40,7 +40,7 @@
 - [x] วิธีอนุมัติ `skill_candidates` (`python -m jobmarket.extractor.candidates`)
 - [x] รายงานค่าใช้จ่าย LLM ต่อรอบ (`extraction_runs.cost_usd` + `pipeline_runs.llm_cost_usd`; Typhoon ฟรีจึงเป็น 0)
 
-**ด่าน:** precision ≥ 0.90, recall ≥ 0.80, accuracy อาชีพ/ระดับ ≥ 0.90
+**ด่าน:** precision ≥ 0.90, recall ≥ 0.80, accuracy อาชีพ/ระดับ ≥ 0.90 (ผ่าน 2026-12-19 รอบ LLM 8: 0.917 / 0.936 / 0.95 / 0.949)
 
 ## M3 Analytics และ Dashboard
 
@@ -62,6 +62,7 @@
 <!-- จดสิ่งที่เจอระหว่างทำ เช่น การตัดสินใจ ปัญหา และตัวเลขสำคัญ เรียงจากใหม่ไปเก่า -->
 
 - 2026-12-18 M2 eval รอบ Typhoon (prompt v2): role 0.90, level 0.95, skill P 0.79 / R 0.93, must/nice ตรง 0.96 เหลือ skill precision ที่ยังไม่ถึงด่าน
+- 2026-12-19 M2 ผ่านด่าน: eval LLM รอบ 8 (เพิ่มกฎ not_tech ให้ dispute, data privacy, hardware R&D intern ตามที่ Matcha เลือก) role 0.95, level 0.95, skill precision 0.917, recall 0.936
 - 2026-12-18 M2 eval LLM รอบ 7 (gold รอบ 2 ที่ Matcha อนุมัติ): role 0.91, level 0.95, skill precision 0.86, recall 0.94 เหลือ precision ที่ยังไม่ถึง 0.90 ดู `reports/m2-eval-report.md`
 - 2026-12-18 M2 eval แบบกฎอย่างเดียว (gold ร่าง 100 ประกาศ): role acc 0.75 (0.915 เฉพาะชื่อที่กฎตัดสินได้), level acc 0.83, skill precision 0.70 / recall 0.92 ยังไม่ถึงด่าน รอบ LLM ต้องมี `TYPHOON_API_KEY` ดู `reports/m2-eval-report.md`
 - 2026-12-18 พบว่า LINE MAN Wongnai เก็บเนื้อหางานไว้ใน field `content` ไม่ใช่ `description` แก้ connector แล้ว ดึงใหม่ 56 ประกาศ

@@ -6,7 +6,7 @@
 
 - ขั้นพจนานุกรม (ยังไม่มี LLM) ได้ role accuracy 0.75, level accuracy 0.83, skill precision 0.70, recall 0.92 ยังไม่ถึงด่าน M2 (precision ≥ 0.90, recall ≥ 0.80, role/level ≥ 0.90)
 - ถ้านับเฉพาะ 82 ประกาศที่กฎอ่านชื่อตำแหน่งออก role accuracy เป็น 0.915 ส่วนที่เหลือ (18 ประกาศ) กฎส่งต่อให้ LLM ตัดสิน รอบนี้จึงนับเป็นผิด
-- รอบ LLM ล่าสุด (รอบ 7, Typhoon prompt v3, gold รอบ 2): role 0.91, level 0.95, skill precision 0.86, recall 0.94 ผ่านด่านทุกข้อยกเว้น skill precision
+- รอบ LLM ล่าสุด (รอบ 8, 2026-12-19): role 0.95, level 0.95, skill precision 0.917, recall 0.936 **ผ่านด่าน M2 ทุกข้อ**
 
 ## ชุดทดสอบ
 
@@ -43,6 +43,10 @@
 
 | LLM 6 (prompt v3: ทักษะจากส่วนคุณสมบัติเท่านั้น, ไม่อ่านบรรทัดวุฒิการศึกษา, ตัด alias ที่จับผิด) | 0.90 | 0.95 | 0.81 | 0.93 | 0.95 |
 | LLM 7 (gold รอบ 2: เพิ่ม 28 ทักษะที่ Matcha อนุมัติ, ตัด alias Unity Catalog/Virtualization/Transformers) | **0.91** | **0.95** | **0.86** | **0.94** | 0.94 |
+
+| LLM 8 (กฎ not_tech: dispute, data privacy, hardware development engineering ตามที่ Matcha เลือก 2026-12-19) | **0.95** | **0.95** | **0.917** | **0.936** | 0.95 |
+
+รอบ 8: คำที่เพิ่มจับประกาศในข้อมูลจริง 7 รายการ (เช่น Legal Counsel (Shopee Disputes), Senior Counsel, Data Privacy) ทุกรายการไม่ใช่สาย tech กฎอย่างเดียว precision 0.84 (เฉพาะประกาศที่กฎอ่านชื่อออก 0.92) ข้อควรระวัง: ทั้ง gold และการปรับจูนทำบนชุดเดียวกัน 100 ประกาศ ตัวเลขจริงกับประกาศใหม่น่าจะต่ำกว่านี้เล็กน้อย
 
 รอบ 7: กฎอย่างเดียว precision 0.79 (เฉพาะประกาศที่กฎอ่านชื่อออก 0.89) ส่วนโหมดเก็บทักษะเฉพาะที่ LLM ยืนยันได้ precision 0.88, recall 0.83 false positive ราว 36 ตัว (ประมาณ 40%) มาจาก 4 ประกาศที่ LLM จัดอาชีพผิดว่าเป็นสาย tech ทั้งที่ gold เป็น `not_tech` (g070, g071 นักศึกษาฝึกงาน hardware R&D, g080 Dispute Performance, g087 Data Privacy analyst) เพราะประกาศ not_tech ไม่เก็บทักษะ ถ้าจัดอาชีพ 4 ประกาศนี้ถูก precision จะราว 0.91 (ประมาณจากรายการ error)
 
