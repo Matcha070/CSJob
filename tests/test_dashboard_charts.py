@@ -25,14 +25,16 @@ def test_horizontal_bar_highlights_hovered_bar():
     assert enc["color"]["condition"]["value"] == charts.HIGHLIGHT
     assert enc["color"]["value"] == charts.BAR
     assert enc["tooltip"][0]["title"] == "อาชีพ"
+    assert "opacity" not in enc  # other bars keep their colour
 
 
-def test_stacked_bar_highlights_hovered_series():
+def test_stacked_bar_highlights_only_hovered_segment():
     spec = charts.build_bar_chart(
         data(), "role", "n", category_name="อาชีพ", value_title="ประกาศ", color="group"
     ).to_dict()
-    assert spec["params"][0]["select"]["fields"] == ["group"]
+    assert spec["params"][0]["select"]["fields"] == ["role", "group"]
     enc = spec["encoding"]
     assert enc["x"]["field"] == "role" and enc["y"]["field"] == "n"
-    assert enc["color"]["field"] == "group"
-    assert enc["opacity"]["value"] == 0.4  # others fade while one series is hovered
+    assert enc["color"]["condition"]["value"] == charts.HIGHLIGHT
+    assert enc["color"]["field"] == "group"  # the rest keep their group colour
+    assert "opacity" not in enc
