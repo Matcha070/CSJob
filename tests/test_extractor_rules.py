@@ -62,6 +62,9 @@ def test_role_from_title(title, role):
         "Customer Service Officer",
         "SOC Operations Supervisor",
         "Warehouse Supervisor",
+        "Dispute Performance (SPX Express)",
+        "Senior Analyst, Data Privacy & AI",
+        "Research Intern, Hardware Development Engineering",
     ],
 )
 def test_not_tech_titles(title):

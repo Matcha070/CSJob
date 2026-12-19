@@ -33,6 +33,8 @@ not_tech:
   - banquet|bell attendant|concierge|\bguest\b|booking
   - \bsku\b|\bsmt\b|process (quality )?engineer
   - safety and security|security (guard|officer)|loss prevention
+  # payment disputes, privacy/compliance analysts, hardware R&D research interns
+  - \bdisputes?\b|data privacy(?! engineer)|data protection officer|hardware development engineering
 
 # Titles too vague for a rule; always sent to the LLM.
 ambiguous:
