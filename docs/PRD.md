@@ -97,7 +97,8 @@ Business Analyst และ BI Developer อยู่ในกลุ่ม Data &
 - SmartRecruiters Posting API, Ashby Posting API และหน้าค้นหารวมของ Workable (`jobs.workable.com`, location=Thailand) (Matcha อนุมัติ 2026-12-18)
 - หน้า careers ของบริษัทไทยที่ robots.txt ไม่ห้าม ใช้ JSON/HTML ที่หน้าเว็บโหลดเอง: LINE MAN Wongnai, Kasikorn/KBTG, Shopee, PTT Digital (Matcha อนุมัติ 2026-12-18) เพิ่มบริษัทใหม่ได้ต่อเมื่อเช็ก robots.txt และข้อตกลงแล้ว
 - เว็บ careers ที่ใช้ SAP SuccessFactors (jobs2web) ผ่าน connector กลาง `jobs2web` เพิ่มบริษัทได้ด้วยการใส่ host ใน `companies.yaml` หลังเช็ก robots.txt: Central Group, Krungthai Group (Matcha อนุมัติ 2026-12-19)
-- ไม่ใช้: Workday (บล็อกการเรียกอัตโนมัติ), Facebook, JobsDB, JobThai, LinkedIn, Blognone Jobs (Cloudflare บล็อกการเรียกอัตโนมัติ), Careerjet / Jooble (API มีไว้ให้เว็บอื่นแสดงผล ได้แค่คำอธิบายสั้น) ส่วนบอร์ดรวมอื่นต้องให้ Matcha อนุมัติก่อน
+- ไม่ใช้: Workday (บล็อกการเรียกอัตโนมัติ), Facebook, JobsDB, JobThai, LinkedIn, Blognone Jobs (Cloudflare บล็อกการเรียกอัตโนมัติ), Careerjet / Jooble (API มีไว้ให้เว็บอื่นแสดงผล ได้แค่คำอธิบายสั้น), ไทยมีงานทำ (เข้าจากนอกประเทศไม่ได้) ส่วนบอร์ดรวมอื่นต้องให้ Matcha อนุมัติก่อน
+- หาบริษัทเพิ่มด้วยการเช็กรายชื่อบริษัทที่ใช้ ATS จากรายการสาธารณะผ่าน API เดิม (กวาด 18,724 แห่ง 2026-12-19 ดู `decisions.md`)
 - รายชื่อบริษัทอยู่ในไฟล์ที่ดูแลเอง (`config/companies.yaml`) มีชื่อบริษัท ระบบที่ใช้ รหัสบอร์ด และอุตสาหกรรม เริ่มที่ 50 บริษัทที่มีสำนักงานในไทยและเปิดรับงาน tech
 
 **ข้อจำกัดที่ต้องบอกผู้ใช้:** ข้อมูลมาจากบริษัทที่ใช้ระบบรับสมัครงานออนไลน์เท่านั้น จึงสะท้อนบริษัท tech สตาร์ทอัพ และบริษัทต่างชาติมากกว่าบริษัทไทยทั่วไป

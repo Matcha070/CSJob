@@ -260,3 +260,177 @@ companies:
     source_system: workable_search
     board_token: null
     industry: "IT services"
+  # --- เพิ่มจากการกวาดรายชื่อบริษัทใน Greenhouse/Lever/Ashby/SmartRecruiters 18,724 แห่ง (2026-12-19)
+  # เลือกเฉพาะบริษัทที่มีประกาศในไทยอย่างน้อย 1 ตำแหน่งที่ชื่อดูเป็นสาย tech
+  - name: "Meridial"
+    source_system: greenhouse
+    board_token: "agency"
+    note: "กวาดจากรายชื่อ ATS 2026-12-19; ประกาศ remote งานสอน AI จำนวนมาก ระวังนับเกิน"
+  - name: "aCommerce"
+    source_system: greenhouse
+    board_token: "acommerce"
+  - name: "Lumilens"
+    source_system: ashby
+    board_token: "lumilens"
+  - name: "TSMG"
+    source_system: lever
+    board_token: "tsmg"
+  - name: "The Flex"
+    source_system: ashby
+    board_token: "the-flex"
+  - name: "WeLo Global"
+    source_system: lever
+    board_token: "weloglobal"
+  - name: "GRVT"
+    source_system: ashby
+    board_token: "grvt"
+  - name: "SAP IT Business Systeme"
+    source_system: smartrecruiters
+    board_token: "sapitbusinesssysteme"
+  - name: "Sika AG"
+    source_system: smartrecruiters
+    board_token: "sikaag"
+  - name: "HumanSignal"
+    source_system: greenhouse
+    board_token: "humansignal"
+  - name: "Xsolla"
+    source_system: lever
+    board_token: "xsolla"
+  - name: "Accor (corporate)"
+    source_system: smartrecruiters
+    board_token: "accorcorpo"
+  - name: "AECOM"
+    source_system: smartrecruiters
+    board_token: "aecom2"
+  - name: "Lifted (Upwork)"
+    source_system: smartrecruiters
+    board_token: "liftedanupworkcompany"
+  - name: "NielsenIQ"
+    source_system: smartrecruiters
+    board_token: "nielseniq"
+  - name: "Teach For All"
+    source_system: greenhouse
+    board_token: "teachforall"
+  - name: "Aeva"
+    source_system: lever
+    board_token: "aeva"
+  - name: "Lilt"
+    source_system: ashby
+    board_token: "lilt-production"
+  - name: "UiPath"
+    source_system: ashby
+    board_token: "uipath"
+  - name: "Ikano Retail"
+    source_system: smartrecruiters
+    board_token: "ikanoretail"
+  - name: "Renesas Electronics"
+    source_system: smartrecruiters
+    board_token: "renesaselectronics"
+  - name: "Trustonic"
+    source_system: smartrecruiters
+    board_token: "trustonic"
+  - name: "AppsFlyer"
+    source_system: greenhouse
+    board_token: "appsflyer"
+  - name: "Catapult Sports"
+    source_system: greenhouse
+    board_token: "catapultsports"
+  - name: "ChargePoint"
+    source_system: greenhouse
+    board_token: "chargepoint"
+  - name: "Cloudbeds"
+    source_system: greenhouse
+    board_token: "cloudbeds"
+  - name: "INFUSE"
+    source_system: greenhouse
+    board_token: "infuse"
+  - name: "Lighthouse"
+    source_system: greenhouse
+    board_token: "lighthouse"
+  - name: "Rocket Travel"
+    source_system: greenhouse
+    board_token: "rocketmiles"
+  - name: "Zscaler"
+    source_system: greenhouse
+    board_token: "zscaler"
+  - name: "Audinate"
+    source_system: lever
+    board_token: "audinate"
+  - name: "cargo-partner"
+    source_system: lever
+    board_token: "cargo-partner"
+  - name: "CoinMarketCap"
+    source_system: lever
+    board_token: "coinmarketcap"
+  - name: "Coins.ph"
+    source_system: lever
+    board_token: "coins"
+  - name: "Wing"
+    source_system: lever
+    board_token: "getwingapp"
+  - name: "Insider"
+    source_system: lever
+    board_token: "insiderone"
+  - name: "RWS"
+    source_system: lever
+    board_token: "rws"
+  - name: "SnapLogic"
+    source_system: lever
+    board_token: "snaplogic"
+  - name: "Anyone AI"
+    source_system: ashby
+    board_token: "anyone-ai"
+  - name: "PALO IT"
+    source_system: ashby
+    board_token: "palo-it"
+  - name: "Paymentology"
+    source_system: ashby
+    board_token: "paymentology"
+  - name: "Pebl"
+    source_system: ashby
+    board_token: "pebl"
+  - name: "Pragmatike"
+    source_system: ashby
+    board_token: "pragmatike"
+  - name: "Reedsy"
+    source_system: ashby
+    board_token: "reedsy"
+  - name: "Snowflake"
+    source_system: ashby
+    board_token: "snowflake"
+  - name: "The Studio"
+    source_system: ashby
+    board_token: "the-studio"
+  - name: "Wonderful"
+    source_system: ashby
+    board_token: "wonderful"
+  - name: "Anton Paar"
+    source_system: smartrecruiters
+    board_token: "antonpaar1"
+  - name: "Applus IDIADA"
+    source_system: smartrecruiters
+    board_token: "applusidiada1"
+  - name: "Believe"
+    source_system: smartrecruiters
+    board_token: "believe"
+  - name: "Coface"
+    source_system: smartrecruiters
+    board_token: "coface"
+  - name: "Expeditors"
+    source_system: smartrecruiters
+    board_token: "expeditors"
+  - name: "LVMH"
+    source_system: smartrecruiters
+    board_token: "lvmh2"
+  - name: "Radisson Hotel Group"
+    source_system: smartrecruiters
+    board_token: "rhg"
+  - name: "Roland Berger"
+    source_system: smartrecruiters
+    board_token: "rolandberger"
+  - name: "Santen"
+    source_system: smartrecruiters
+    board_token: "santen"
+  - name: "The Wonderful Company"
+    source_system: smartrecruiters
+    board_token: "thewonderfulcompany"
