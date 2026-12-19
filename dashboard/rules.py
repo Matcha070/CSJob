@@ -28,7 +28,7 @@ LEVEL_LABELS = {
 GROUP_LABELS = {
     "data_ai": "Data & AI",
     "network_security": "Network & Security",
-    "software_dev": "Software Engineer",
+    "software_dev": "Software Development",
     "iot": "IoT",
     "other": "อื่นๆ",
 }

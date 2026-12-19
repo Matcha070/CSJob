@@ -111,7 +111,7 @@ roles:
     title:
       - network|\bnoc\b|\bccna\b|\bccnp\b|telecom|wireless|\bran\b engineer
 
-  # --- Software Engineer (coarse) -------------------------------------------------------
+  # --- Software Development (coarse) -------------------------------------------------------
   - id: qa_tester
     name: QA / Tester
     group: software_dev

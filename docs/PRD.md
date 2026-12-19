@@ -51,7 +51,7 @@
 
 ## 4. ขอบเขตอาชีพและพจนานุกรมทักษะ
 
-อาชีพแบ่งเป็น 5 กลุ่ม: Data & AI, Network & Security, Software Engineer, IoT และอื่นๆ สองกลุ่มแรกแยกอาชีพละเอียด ส่วนกลุ่มที่เหลือแยกหยาบกว่า dashboard ให้กรองตามกลุ่มก่อนแล้วค่อยเลือกอาชีพ
+อาชีพแบ่งเป็น 5 กลุ่ม: Data & AI, Network & Security, Software Development, IoT และอื่นๆ สองกลุ่มแรกแยกอาชีพละเอียด ส่วนกลุ่มที่เหลือแยกหยาบกว่า dashboard ให้กรองตามกลุ่มก่อนแล้วค่อยเลือกอาชีพ
 
 ระบบจัดประกาศเข้าอาชีพจากชื่อตำแหน่งก่อน ถ้าชื่อกำกวม เช่น "Data Specialist" ให้ LLM ตัดสินจากเนื้อหาประกาศ
 
@@ -66,9 +66,9 @@
 | Network & Security | Network Engineer | ละเอียด | Network Engineer, NOC Engineer, Network Administrator |
 | Network & Security | Security Engineer | ละเอียด | Security Engineer, Network Security Engineer, Cloud Security |
 | Network & Security | SOC / Security Analyst | ละเอียด | SOC Analyst, Cybersecurity Analyst, Pentester |
-| Software Engineer | Software Engineer | หยาบ | Backend, Frontend, Full-stack, Mobile Developer |
-| Software Engineer | DevOps / Cloud | หยาบ | DevOps, SRE, Cloud Engineer, Platform Engineer |
-| Software Engineer | QA / Tester | หยาบ | QA Engineer, Test Automation Engineer |
+| Software Development | Software Engineer | หยาบ | Backend, Frontend, Full-stack, Mobile Developer |
+| Software Development | DevOps / Cloud | หยาบ | DevOps, SRE, Cloud Engineer, Platform Engineer |
+| Software Development | QA / Tester | หยาบ | QA Engineer, Test Automation Engineer |
 | IoT | IoT / Embedded | หยาบ | IoT Engineer, Embedded Developer, Firmware Engineer |
 | อื่นๆ | อื่นๆ ใน tech | หยาบ | IT Support, UX/UI Designer, ERP/SAP Consultant, IT Project Manager |
 
