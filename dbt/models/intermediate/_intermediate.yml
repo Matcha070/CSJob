@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: int_tech_postings
+    description: Tech postings (not_tech removed) with role, group, level and quarter.
+    columns:
+      - name: posting_id
+        data_tests: [unique, not_null]
+      - name: role_group
+        description: The 5 groups in PRD section 4.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [data_ai, network_security, software_dev, iot, other]
+      - name: seniority
+        description: intern / entry / mid / senior, or unknown when no level was found.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [intern, entry, mid, senior, unknown]
+      - name: quarter
+        data_tests: [not_null]

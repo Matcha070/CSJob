@@ -55,7 +55,7 @@ docs/
 
 ## คำสั่ง
 
-setup แล้วถึง M1 (2026-12-18) ต้องมี Postgres และ `DATABASE_URL` ใน `.env` (ดู `.env.example`) เทสต์ที่ใช้ฐานข้อมูลจะรันเมื่อตั้ง `TEST_DATABASE_URL` (ฐานนั้นจะถูกล้าง) คำสั่งที่ยังไม่มีของ (eval, dbt, dashboard) ทำใน milestone ถัดไป:
+setup แล้วถึง M1 (2026-12-18) ต้องมี Postgres และ `DATABASE_URL` ใน `.env` (ดู `.env.example`) เทสต์ที่ใช้ฐานข้อมูลจะรันเมื่อตั้ง `TEST_DATABASE_URL` (ฐานนั้นจะถูกล้าง) dashboard อ่าน `DASHBOARD_DATABASE_URL` (user `dashboard_reader`) ถ้าไม่ตั้งจะใช้ `DATABASE_URL`:
 
 - `uv sync`: ติดตั้ง dependency
 - `uv run pytest`: รันเทสต์
@@ -64,7 +64,7 @@ setup แล้วถึง M1 (2026-12-18) ต้องมี Postgres แล�
 - `uv run python -m jobmarket.extractor [--limit 20] [--no-llm]`: ดึงอาชีพ ระดับ ทักษะ เฉพาะประกาศใหม่หรือเปลี่ยน (pipeline เรียกให้อัตโนมัติ)
 - `uv run python -m jobmarket.extractor.candidates`: ตรวจและอนุมัติทักษะใหม่ใน `skill_candidates`
 - `uv run python -m eval.run [--llm]`: วัดความแม่นยำกับชุดทดสอบ
-- `cd dbt && dbt build`: สร้างตาราง mart
+- `uv run python -m jobmarket.transform build`: สร้างตาราง mart ด้วย dbt (อ่าน `DATABASE_URL` ให้เอง; หรือ `cd dbt && dbt build` ถ้าตั้ง `DBT_HOST` ฯลฯ ไว้)
 - `uv run streamlit run dashboard/app.py`: เปิด dashboard
 
 ## กฎที่ห้ามละเมิด

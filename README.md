@@ -2,7 +2,9 @@
 
 เก็บประกาศงานสาย tech ในไทยจาก API สาธารณะ (Greenhouse, Lever) ดึงอาชีพ ระดับ และทักษะด้วยพจนานุกรมร่วมกับ LLM แล้วแสดงบน dashboard เพื่อบอกนักศึกษา CS ว่าตลาดต้องการทักษะอะไร
 
-**สถานะ:** M0 ตรวจว่ามีข้อมูลพอไหม (ยังไม่มีโค้ด)
+**สถานะ:** ดู [docs/milestones.md](docs/milestones.md)
+
+**Dashboard:** ยังไม่ได้ deploy (รันในเครื่อง: `uv run streamlit run dashboard/app.py`)
 
 ## เอกสาร
 

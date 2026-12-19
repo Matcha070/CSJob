@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: mart_postings
+    description: One row per tech posting, the fields the dashboard lists (no description text).
+    columns:
+      - name: posting_id
+        data_tests: [unique, not_null]
+      - name: role_group
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [data_ai, network_security, software_dev, iot, other]
+
+  - name: mart_role_quarter
+    description: Role x level x quarter posting counts, English and work-mode counts.
+    columns:
+      - name: role_id
+        data_tests: [not_null]
+      - name: seniority
+        data_tests: [not_null]
+      - name: quarter
+        data_tests: [not_null]
+      - name: posting_count
+        data_tests: [not_null]
+      - name: role_group
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [data_ai, network_security, software_dev, iot, other]
+
+  - name: mart_role_skill_quarter
+    description: Role x level x skill x quarter. skill_share = skill_count / posting_count.
+    columns:
+      - name: skill_name
+        data_tests: [not_null]
+      - name: skill_count
+        data_tests: [not_null]
+      - name: skill_share
+        data_tests: [not_null]
+      - name: role_group
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [data_ai, network_security, software_dev, iot, other]
+
+  - name: mart_role_salary_quarter
+    description: Salary p25 / median / p75 per role x level x quarter (NULL below 10 salaries).
+    columns:
+      - name: role_id
+        data_tests: [not_null]
+      - name: n_with_salary
+        data_tests: [not_null]
+
+  - name: mart_skill_cooccurrence
+    description: Skill pairs found in the same posting, per role group and 'all'.
+    columns:
+      - name: pair_count
+        data_tests: [not_null]
+
+  - name: mart_skill_cross_role
+    description: Skill x role share over all quarters, with roles_ge_20pct.
+
+  - name: mart_data_info
+    description: One row with the latest run time and overall counts.
+
+  - name: mart_source_summary
+    description: Tech postings per source system.
+    columns:
+      - name: source_system
+        data_tests: [unique, not_null]

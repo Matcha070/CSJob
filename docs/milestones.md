@@ -2,7 +2,7 @@
 
 ทำทีละ milestone ตามลำดับ ต้องผ่านด่านของ milestone ปัจจุบันก่อนถึงจะเริ่มอันถัดไป เสร็จงานไหนให้ติ๊กไว้ แล้วจดสิ่งที่เรียนรู้ในส่วน "บันทึก" ท้ายไฟล์ (การตัดสินใจที่มีผลกับทั้งโปรเจกต์ให้จดใน `docs/decisions.md`)
 
-สถานะปัจจุบัน: **M2** ผ่านด่าน eval เมื่อ 2026-12-19 (role 0.95, level 0.95, skill precision 0.92, recall 0.94) รอ Matcha merge PR #1 และลง migration 003 บน Supabase (M1 โค้ดเสร็จ เหลือ Supabase migration 003 และ GitHub Actions ที่รอ repo; M0 ผ่านเมื่อ 2026-12-18 ดู `docs/reports/m0-report.md`)
+สถานะปัจจุบัน: **M3** โค้ด dbt + dashboard เสร็จ ทดสอบกับข้อมูลจริงในเครื่องแล้ว (2026-12-19) สร้าง schema `mart` และ role `dashboard_reader` บน Supabase แล้ว เหลือ Matcha ตั้งรหัส reader, ตั้ง `DATABASE_URL` และ deploy (M2 ผ่านด่าน 2026-12-19: role 0.95, level 0.95, skill precision 0.92, recall 0.94; M1 เหลือ `DATABASE_URL` ใน GitHub Secrets)
 
 ## M0 ตรวจว่ามีข้อมูลพอไหม
 
@@ -44,12 +44,12 @@
 
 ## M3 Analytics และ Dashboard
 
-- [ ] dbt models: staging → clean → `mart_role_skill_quarter`, `mart_role_salary_quarter`, co-occurrence
-- [ ] dbt tests: not null / unique / ค่า group อยู่ใน 5 ค่าที่กำหนด
-- [ ] Streamlit 4 หน้า: ภาพรวมตลาด, เจาะอาชีพ, เทียบอาชีพ, เกี่ยวกับข้อมูล
-- [ ] กฎแสดงผล: เตือนเมื่อ < 20 ประกาศ, ซ่อนเงินเดือนเมื่อ < 10, ลูกศรเมื่อเปลี่ยน > 5 จุด
-- [ ] user ฐานข้อมูลแบบอ่านอย่างเดียวสำหรับ dashboard
-- [ ] Deploy และใส่ลิงก์ใน README
+- [x] dbt models: staging → clean → `mart_role_skill_quarter`, `mart_role_salary_quarter`, co-occurrence (+ `mart_role_quarter`, `mart_postings`, `mart_skill_cross_role`, `mart_data_info`, `mart_source_summary`; รันผ่าน `python -m jobmarket.transform`)
+- [x] dbt tests: not null / unique / ค่า group อยู่ใน 5 ค่าที่กำหนด (55 รายการ รวมระดับ, สัดส่วน 0–1, ซ่อนเงินเดือน < 10)
+- [x] Streamlit 4 หน้า: ภาพรวมตลาด, เจาะอาชีพ, เทียบอาชีพ, เกี่ยวกับข้อมูล
+- [x] กฎแสดงผล: เตือนเมื่อ < 20 ประกาศ, ซ่อนเงินเดือนเมื่อ < 10, ลูกศรเมื่อเปลี่ยน > 5 จุด (`dashboard/rules.py` + เทสต์)
+- [ ] user ฐานข้อมูลแบบอ่านอย่างเดียวสำหรับ dashboard (`migrations/admin/dashboard_reader.sql` รันบน Supabase แล้ว 2026-12-19 role ยังเป็น NOLOGIN เหลือ Matcha ตั้งรหัส)
+- [ ] Deploy และใส่ลิงก์ใน README (รอ `DATABASE_URL` ใน GitHub Secrets ให้ Supabase มีข้อมูล และเชื่อม Streamlit Community Cloud)
 
 **ด่านก่อนเริ่มเฟส 2:** มีข้อมูลครบ 2 ไตรมาส
 
@@ -60,6 +60,8 @@
 ## บันทึก
 
 <!-- จดสิ่งที่เจอระหว่างทำ เช่น การตัดสินใจ ปัญหา และตัวเลขสำคัญ เรียงจากใหม่ไปเก่า -->
+
+- 2026-12-19 M3 ทดสอบกับข้อมูลจริงในเครื่อง (42 แหล่ง, 1,726 ประกาศเปิดอยู่, extractor แบบกฎเพราะ container เรียก Typhoon ไม่ได้): ได้ประกาศ tech 371 จาก 35 บริษัท, `dbt build` ผ่าน 55/55, dashboard 4 หน้าไม่มี error; ทดลองย้ายครึ่งหนึ่งไปไตรมาสก่อนแล้ว `share_change` และลูกศรคิดถูก; ตอนนี้มีไตรมาสเดียวและเงินเดือน 0 ประกาศ เทรนด์/ลูกศร/เงินเดือนจึงขึ้นว่าข้อมูลยังไม่พอ; Supabase role `jobmarket_pipeline` สร้าง schema ไม่ได้ ต้องให้ admin รัน `migrations/admin/dashboard_reader.sql`
 
 - 2026-12-18 M2 eval รอบ Typhoon (prompt v2): role 0.90, level 0.95, skill P 0.79 / R 0.93, must/nice ตรง 0.96 เหลือ skill precision ที่ยังไม่ถึงด่าน
 - 2026-12-19 M2 ผ่านด่าน: eval LLM รอบ 8 (เพิ่มกฎ not_tech ให้ dispute, data privacy, hardware R&D intern ตามที่ Matcha เลือก) role 0.95, level 0.95, skill precision 0.917, recall 0.936

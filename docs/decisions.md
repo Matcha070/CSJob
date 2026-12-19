@@ -2,6 +2,13 @@
 
 จดการตัดสินใจที่มีผลกับทั้งโปรเจกต์ เรียงจากใหม่ไปเก่า แต่ละข้อมี วันที่, เรื่อง, ตัดสินใจว่า, เหตุผล, สถานะ (ใช้อยู่ / ยกเลิก / รอ Matcha ยืนยัน)
 
+## 2026-12-19 M3: ตาราง mart, dashboard และ user อ่านอย่างเดียว
+- **ตัดสินใจ:** dbt สร้างตาราง mart ใน schema `mart` (staging/intermediate เป็น view ใน `dbt_staging`) mart เก็บ "จำนวน" ไม่ใช่ % เพื่อให้ dashboard รวมระดับหรืออาชีพแบบไหนก็ได้แล้วคิด % เอง; มี `mart_postings` ระดับประกาศ (ไม่มีเนื้อหาประกาศ) ไว้คิดเงินเดือน P25/มัธยฐาน/P75 ตามตัวกรองและแสดงประกาศล่าสุด; ประกาศที่หาระดับไม่ได้ใช้ระดับ `unknown` (ไม่อยู่ในค่าเริ่มต้น intern + entry)
+- **user อ่านอย่างเดียว:** role `dashboard_reader` เห็นแค่ schema `mart` และทุก transaction เป็น read-only สร้างด้วย `migrations/admin/dashboard_reader.sql` ที่ admin รันครั้งเดียว (ไม่อยู่ใน migration อัตโนมัติ เพราะ `jobmarket_pipeline` สร้าง role และ schema ไม่ได้)
+- **deploy:** Streamlit Community Cloud ใช้ `dashboard/requirements.txt` (streamlit, pandas, psycopg) ไม่ติดตั้ง dbt; dependency ใหม่ `streamlit` (หลัก) และ `dbt-postgres` (dev)
+- **เหตุผล:** PRD หัวข้อ 6, 7, 9: dashboard อ่าน mart อย่างเดียวด้วย user อ่านอย่างเดียว
+- **สถานะ:** ใช้อยู่ (Matcha อนุมัติแผน 2026-12-19)
+
 ## 2026-12-18 M2: อ่านทักษะจากส่วนคุณสมบัติของประกาศ และ gold set
 - **ตัดสินใจ:** พจนานุกรมทักษะอ่านเฉพาะส่วนที่เริ่มด้วยหัวข้อแบบ "Qualifications / Requirements / What you'll need / คุณสมบัติ" ไปจนถึงหัวข้อสวัสดิการหรือข้อความบริษัท ถ้าหาหัวข้อไม่เจอ หรือหัวข้อแรกเป็น "Nice to have" ให้อ่านทั้งประกาศ ชุดทดสอบ (`eval/gold/labels.yaml`) ใช้กติกาเดียวกัน: ทักษะที่อยู่แค่ในหน้าที่งานไม่นับ ชื่อตำแหน่งแบบ Product/Project/Program Manager ไม่ถือเป็นระดับ senior
 - **เหตุผล:** ทักษะที่โผล่ในคำอธิบายบริษัทหรือหน้าที่งานทำให้ precision ต่ำ (0.65 → 0.70 หลังแก้ ส่วน recall ลด 0.01)

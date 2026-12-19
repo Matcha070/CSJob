@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_postings
+    columns:
+      - name: posting_id
+        data_tests: [unique, not_null]
+      - name: quarter
+        data_tests: [not_null]
+  - name: stg_roles
+    columns:
+      - name: role_id
+        data_tests: [unique, not_null]
+      - name: role_group
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [data_ai, network_security, software_dev, iot, other, not_tech]
+  - name: stg_skills
+    columns:
+      - name: skill_id
+        data_tests: [unique, not_null]
