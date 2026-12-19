@@ -62,6 +62,12 @@ STYLE = """
   [data-testid="stFormSubmitButton"] button:hover, [data-testid="stExpander"] summary:hover,
   [data-testid="stSidebarCollapseButton"] button:hover, [data-tag]:hover { transform: none; }
 }
+/* white text on the amber accent is hard to read: use dark text on amber */
+[data-tag], [data-tag] *,
+[data-testid^="stBaseButton-primary"], [data-testid^="stBaseButton-primary"] * {
+  color: #1b1408 !important;
+  fill: #1b1408;
+}
 [data-testid="stMetricLabel"] p { opacity: 0.7; font-size: 0.9rem; }
 [data-testid="stMetricValue"] { letter-spacing: -0.02em; }
 h1 { font-weight: 700 !important; letter-spacing: -0.01em; }
