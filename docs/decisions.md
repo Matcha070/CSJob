@@ -2,6 +2,11 @@
 
 จดการตัดสินใจที่มีผลกับทั้งโปรเจกต์ เรียงจากใหม่ไปเก่า แต่ละข้อมี วันที่, เรื่อง, ตัดสินใจว่า, เหตุผล, สถานะ (ใช้อยู่ / ยกเลิก / รอ Matcha ยืนยัน)
 
+## 2026-12-19 เพิ่มแหล่งงานไทย: connector jobs2web กลาง, ไม่ใช้ Blognone Jobs
+- **ตัดสินใจ:** แยก parser ของ Kasikorn ออกเป็น connector กลาง `jobs2web` (`board_token` = host) แล้วเพิ่ม Central Group และ Krungthai Group; Kasikorn ยังใช้ `source_system = careers_page` เหมือนเดิมเพื่อให้รหัสประกาศเดิมไม่เปลี่ยน แถวที่ระบุแค่รหัสไปรษณีย์หรือไม่ระบุที่ตั้งถือเป็นไทย ส่วนแถวที่ระบุเมืองให้ตัวกรองไทยของ cleaner ตัดสิน ไม่ใช้ Blognone Jobs
+- **เหตุผล:** JobThai, JobsDB, LinkedIn ไม่มี API ให้บุคคลภายนอกอ่านและข้อตกลงห้ามเก็บข้อมูล Careerjet / Jooble เป็น API ให้เว็บอื่นแสดงผล ได้แค่คำอธิบายสั้นและส่วนใหญ่ดึงมาจาก JobsDB Matcha เลือก Blognone Jobs + jobs2web แต่ Blognone (robots.txt อนุญาต) ตอบ Cloudflare 403 "you have been blocked" ทั้ง User-Agent ของโปรเจคและของเบราว์เซอร์ จึงถือว่าเว็บไม่ต้องการให้ดึงอัตโนมัติ ไม่หาทางเลี่ยง
+- **สถานะ:** ใช้อยู่ (Matcha เลือก 2026-12-19)
+
 ## 2026-12-19 เปลี่ยนชื่อกลุ่ม Software Development เป็น Software Engineer
 - **ตัดสินใจ:** ชื่อกลุ่มที่แสดงบน dashboard และในเอกสารเปลี่ยนเป็น "Software Engineer" ส่วนรหัสในข้อมูลยังเป็น `software_dev` เหมือนเดิม อาชีพในกลุ่ม (Software Developer, DevOps / Cloud, QA / Tester) ไม่เปลี่ยน
 - **เหตุผล:** เปลี่ยนแค่ป้ายชื่อ จึงไม่ต้องแก้ฐานข้อมูล ไม่ต้องรัน extractor หรือ LLM ซ้ำ และผล eval ไม่เปลี่ยน

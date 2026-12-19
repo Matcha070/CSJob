@@ -3,7 +3,7 @@ and parse(item, company_name) -> JobPosting, so parsing is testable offline."""
 
 from types import ModuleType
 
-from jobmarket.connectors import ashby, greenhouse, lever, smartrecruiters, workable
+from jobmarket.connectors import ashby, greenhouse, jobs2web, lever, smartrecruiters, workable
 from jobmarket.connectors.careers import kasikorn, lmwn, pttdigital, shopee
 
 ATS: dict[str, ModuleType] = {
@@ -12,6 +12,7 @@ ATS: dict[str, ModuleType] = {
     "ashby": ashby,
     "smartrecruiters": smartrecruiters,
     "workable_search": workable,
+    "jobs2web": jobs2web,  # board_token = careers-site host
 }
 CAREERS_PAGES: dict[str, ModuleType] = {
     "kasikorn": kasikorn,

@@ -73,6 +73,8 @@
 
 <!-- จดสิ่งที่เจอระหว่างทำ เช่น การตัดสินใจ ปัญหา และตัวเลขสำคัญ เรียงจากใหม่ไปเก่า -->
 
+- 2026-12-19 เพิ่มแหล่งงานไทย: connector `jobs2web` กลาง + Central Group (91 ประกาศ, ชื่อสาย tech 5) และ Krungthai Group (14 ประกาศ, สาย tech 3) ทดสอบ `--limit 20` กับ Postgres ในเครื่องผ่าน; ประกาศของ Central Pattana บางส่วนต้นทางมีแต่หัวข้อไม่มีเนื้อหา; Blognone Jobs ตอบ Cloudflare 403 จึงไม่ใช้ (ดู `decisions.md`)
+
 - 2026-12-19 M4a ทดสอบหน้า "ทักษะของฉัน" กับ mart จริงบน Supabase (2026-Q4, intern + entry): Data Analyst 23 ประกาศ, Business Analyst 35 ประกาศ, ส่วน Data Scientist / BI / IoT มีไม่ถึง 20 จึงขึ้นคำเตือน; 5 อันดับที่ควรเรียนติด soft skill (Communication, English, Problem Solving) ก่อนทักษะเทคนิค
 
 - 2026-12-19 Deploy dashboard บน Streamlit Community Cloud; pipeline รอบแรกบน Actions หมดเวลา 60 นาที (Typhoon ราว 6 วินาทีต่อประกาศ, ทำได้ 362 รายการ) ขยายเป็น 180 นาที (PR #3) แล้วรันต่อ
