@@ -51,7 +51,7 @@ def main() -> None:
     st.set_page_config(page_title="ตลาดงานสาย tech ในไทย", page_icon="📊", layout="wide")
     filters = sidebar_filters()
 
-    from views import about, compare, overview, role  # noqa: PLC0415 (after page config)
+    from views import about, compare, my_skills, overview, role  # noqa: PLC0415 (after page config)
 
     def need_data(render):
         def page():
@@ -72,6 +72,7 @@ def main() -> None:
             ),
             st.Page(need_data(role.render), title="เจาะอาชีพ", url_path="role"),
             st.Page(need_data(compare.render), title="เทียบอาชีพ", url_path="compare"),
+            st.Page(need_data(my_skills.render), title="ทักษะของฉัน", url_path="my-skills"),
             st.Page(about.render, title="เกี่ยวกับข้อมูล", url_path="about"),
         ]
     )
