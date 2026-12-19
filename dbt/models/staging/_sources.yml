@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: pipeline
+    description: Tables written by the Python pipeline (collector, cleaner, extractor).
+    schema: public
+    tables:
+      - name: companies
+      - name: postings
+      - name: roles
+      - name: skills
+      - name: posting_skills
+      - name: pipeline_runs

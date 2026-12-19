@@ -1,0 +1,14 @@
+# Connection comes from env vars. `uv run python -m jobmarket.transform` fills them from DATABASE_URL.
+jobmarket:
+  target: default
+  outputs:
+    default:
+      type: postgres
+      host: "{{ env_var('DBT_HOST', 'localhost') }}"
+      port: "{{ env_var('DBT_PORT', '5432') | int }}"
+      user: "{{ env_var('DBT_USER', 'jobmarket') }}"
+      password: "{{ env_var('DBT_PASSWORD', 'jobmarket') }}"
+      dbname: "{{ env_var('DBT_DBNAME', 'jobmarket') }}"
+      schema: public
+      sslmode: "{{ env_var('DBT_SSLMODE', 'prefer') }}"
+      threads: 4

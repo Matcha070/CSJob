@@ -1,0 +1,31 @@
+name: jobmarket
+version: "1.0.0"
+config-version: 2
+profile: jobmarket
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  jobmarket:
+    # staging + intermediate are views over the pipeline's public tables;
+    # marts are tables in schema `mart`, the only schema the dashboard can read.
+    staging:
+      +materialized: view
+      +schema: dbt_staging
+    intermediate:
+      +materialized: view
+      +schema: dbt_staging
+    marts:
+      +materialized: table
+      +schema: mart
+
+vars:
+  # PRD rules: warn below 20 postings, hide salary below 10
+  min_postings: 20
+  min_salary_postings: 10
+
+flags:
+  send_anonymous_usage_stats: false
