@@ -81,13 +81,23 @@ def render(f) -> None:
         st.subheader("เงินเดือน (บาท/เดือน)")
         salary = rules.salary_range(postings["salary_mid_thb"].tolist())
         n_salary = int(postings["salary_mid_thb"].notna().sum())
+        entry_first = set(f.levels) <= {"intern", "entry"}
         if salary is None:
-            st.metric("มัธยฐาน", rules.SALARY_NOT_ENOUGH)
+            ref = external_salary.headline(role_id, entry_first)
+            st.caption(f"อ้างอิงภายนอก: {ref.label}")
+            st.markdown(f"### {external_salary.range_text(ref)}")
+            st.caption(f"ที่มา: [{ref.source.name}]({ref.source.url}) ({ref.source.published})")
+            st.caption(
+                f"ประกาศในระบบระบุเงินเดือน {n_salary:,} รายการ ยังไม่ถึง "
+                f"{rules.MIN_SALARY_POSTINGS} จึง{rules.SALARY_NOT_ENOUGH}เอง ดูแหล่งอื่นในกล่องด้านล่าง"
+            )
         else:
             p25, median, p75 = salary
             st.metric("มัธยฐาน", f"{median:,.0f}")
             st.write(f"P25 {p25:,.0f} · P75 {p75:,.0f}")
-        st.caption(f"จาก {n_salary:,} ประกาศที่ระบุเงินเดือน (ต้องมีอย่างน้อย {rules.MIN_SALARY_POSTINGS})")
+            st.caption(
+                f"จาก {n_salary:,} ประกาศที่ระบุเงินเดือน (ต้องมีอย่างน้อย {rules.MIN_SALARY_POSTINGS})"
+            )
     with c2:
         st.subheader("ขอภาษาอังกฤษ")
         known = int(sel["english_known_count"].sum())
@@ -110,7 +120,7 @@ def render(f) -> None:
 
     if salary is None:
         group = rq.loc[rq["role_id"] == role_id, "role_group"].iloc[0]
-        show_external_salary(group, set(f.levels) <= {"intern", "entry"})
+        show_external_salary(group, entry_first)
 
     with card("latest"):
         st.subheader("ประกาศล่าสุด")

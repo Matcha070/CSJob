@@ -51,19 +51,44 @@ class Figure:
     high_thb: int | None  # None = "from low_thb"
     source: Source
     note: str = ""
+    roles: tuple[str, ...] = ()  # role_ids (config/roles.yaml) this figure is about
 
 
 FIGURES = [
     Figure("งานคอมพิวเตอร์/ไอที เด็กจบใหม่ (เฉลี่ย)", None, True, 19_500, 28_110, JOBTHAI),
     Figure("งานคอมพิวเตอร์/ไอที ทุกระดับ (เฉลี่ย)", None, False, 26_896, 39_524, JOBTHAI),
     Figure("ทุกสายงาน ประสบการณ์ ≤ 3 ปี (เฉลี่ย)", None, True, 20_000, 38_000, ADECCO),
-    Figure("Data Analyst จบใหม่", "data_ai", True, 30_000, 55_000, JOBSDB),
-    Figure("Data Scientist จบใหม่", "data_ai", True, 45_000, None, JOBSDB),
-    Figure("Data Scientist / Data Engineer", "data_ai", False, None, 80_000, ADECCO),
+    Figure("Data Analyst จบใหม่", "data_ai", True, 30_000, 55_000, JOBSDB, roles=("data_analyst",)),
     Figure(
-        "Cybersecurity / Security Analyst จบใหม่", "network_security", True, 40_000, 70_000, JOBSDB
+        "Data Scientist จบใหม่", "data_ai", True, 45_000, None, JOBSDB, roles=("data_scientist",)
     ),
-    Figure("Software Developer / ERP Consultant", "software_dev", False, None, 70_000, ADECCO),
+    Figure(
+        "Data Scientist / Data Engineer",
+        "data_ai",
+        False,
+        None,
+        80_000,
+        ADECCO,
+        roles=("data_scientist", "data_engineer"),
+    ),
+    Figure(
+        "Cybersecurity / Security Analyst จบใหม่",
+        "network_security",
+        True,
+        40_000,
+        70_000,
+        JOBSDB,
+        roles=("soc_analyst", "security_engineer"),
+    ),
+    Figure(
+        "Software Developer / ERP Consultant",
+        "software_dev",
+        False,
+        None,
+        70_000,
+        ADECCO,
+        roles=("software_developer",),
+    ),
     Figure(
         "Software Engineer ทุกระดับ (มัธยฐาน)",
         "software_dev",
@@ -71,6 +96,7 @@ FIGURES = [
         78_910,
         78_910,
         LEVELS_FYI,
+        roles=("software_developer",),
     ),
     Figure(
         "Senior Software Engineer (มัธยฐาน)",
@@ -80,6 +106,7 @@ FIGURES = [
         179_218,
         LEVELS_FYI,
         "จาก 107 ข้อมูล",
+        roles=("software_developer",),
     ),
 ]
 
@@ -102,3 +129,17 @@ def figures_for(group: str | None, entry_first: bool) -> list[Figure]:
     if entry_first:
         rows.sort(key=lambda f: not f.entry)  # stable: keeps the order within each part
     return rows
+
+
+def headline(role_id: str, entry_first: bool) -> Figure:
+    """The one figure the salary card shows while our postings can't give a range:
+    a figure about this role at the chosen level if there is one, else the all-IT figure
+    for that level (JobThai), so every role gets a number with a named source."""
+    for pool in (
+        [f for f in FIGURES if role_id in f.roles],
+        [f for f in FIGURES if f.group is None],
+    ):
+        for fig in pool:
+            if fig.entry == entry_first:
+                return fig
+    return FIGURES[0]
