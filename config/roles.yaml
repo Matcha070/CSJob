@@ -111,7 +111,7 @@ roles:
     title:
       - network|\bnoc\b|\bccna\b|\bccnp\b|telecom|wireless|\bran\b engineer
 
-  # --- Software Development (coarse) -------------------------------------------------------
+  # --- Software Engineer (coarse) -------------------------------------------------------
   - id: qa_tester
     name: QA / Tester
     group: software_dev
@@ -131,7 +131,7 @@ roles:
     title:
       - \biot\b|embedded|firmware|hardware|robotic|\bplc\b|automation engineer|electronic|\bfpga\b|scada
   - id: software_developer
-    name: Software Developer
+    name: Software Engineer
     group: software_dev
     depth: coarse
     title:

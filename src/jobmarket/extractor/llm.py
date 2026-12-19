@@ -26,7 +26,7 @@ log = logging.getLogger("jobmarket.extractor.llm")
 
 API_URL = "https://api.opentyphoon.ai/v1/chat/completions"
 MODEL = "typhoon-v2.5-30b-a3b-instruct"
-PROMPT_VERSION = "v3"
+PROMPT_VERSION = "v4"
 # The free Typhoon API costs nothing; keep the prices here so cost reports stay honest
 # if the project moves to a paid host. USD per million tokens.
 PRICE_IN = 0.0
