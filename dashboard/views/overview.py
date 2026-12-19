@@ -5,7 +5,7 @@ import streamlit as st
 
 import metrics
 import rules
-from common import pct, show_data_bar, warn_if_low
+from common import card, pct, show_data_bar, warn_if_low
 from data import load
 
 
@@ -20,12 +20,12 @@ def render(f) -> None:
         st.info("ไม่มีประกาศตามตัวกรองนี้")
         return
 
-    c1, c2, c3 = st.columns(3)
+    c1, c2, c3 = st.columns(3, border=True)
     c1.metric("ประกาศ", f"{n:,}")
     c2.metric("อาชีพที่มีประกาศ", f"{sel['role_id'].nunique():,}")
     c3.metric("ยังเปิดรับอยู่", f"{int(sel['open_count'].sum()):,}")
 
-    left, right = st.columns(2)
+    left, right = st.columns(2, border=True)
     with left:
         st.subheader("จำนวนประกาศต่อกลุ่มอาชีพ")
         by_group = sel.groupby("role_group", as_index=False)["posting_count"].sum()
@@ -51,23 +51,24 @@ def render(f) -> None:
             sort="-posting_count",
         )
 
-    st.subheader("จำนวนประกาศตามไตรมาส")
-    trend = (
-        metrics.select(rq, groups=f.groups, levels=f.levels)
-        .groupby(["quarter", "role_group"], as_index=False)["posting_count"]
-        .sum()
-    )
-    if trend["quarter"].nunique() < 2:
-        st.info("ยังมีข้อมูลไม่ครบ 2 ไตรมาส จึงยังไม่แสดงเทรนด์")
-    else:
-        trend["กลุ่ม"] = trend["role_group"].map(rules.GROUP_LABELS)
-        st.bar_chart(trend, x="quarter", y="posting_count", color="กลุ่ม", y_label="ประกาศ")
-        st.caption(f"ไตรมาส {f.quarters[0]} ถึง {f.quarters[-1]}")
+    with card("trend"):
+        st.subheader("จำนวนประกาศตามไตรมาส")
+        trend = (
+            metrics.select(rq, groups=f.groups, levels=f.levels)
+            .groupby(["quarter", "role_group"], as_index=False)["posting_count"]
+            .sum()
+        )
+        if trend["quarter"].nunique() < 2:
+            st.info("ยังมีข้อมูลไม่ครบ 2 ไตรมาส จึงยังไม่แสดงเทรนด์")
+        else:
+            trend["กลุ่ม"] = trend["role_group"].map(rules.GROUP_LABELS)
+            st.bar_chart(trend, x="quarter", y="posting_count", color="กลุ่ม", y_label="ประกาศ")
+            st.caption(f"ไตรมาส {f.quarters[0]} ถึง {f.quarters[-1]}")
 
     shares = metrics.skill_shares(
         rq, load("mart_role_skill_quarter"), f.quarter, groups=f.groups, levels=f.levels
     )
-    left, right = st.columns(2)
+    left, right = st.columns(2, border=True)
     with left:
         st.subheader("ทักษะ 10 อันดับแรก")
         st.caption(f"% ของ {n:,} ประกาศที่ขอทักษะนั้น")

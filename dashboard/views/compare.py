@@ -4,7 +4,7 @@ import streamlit as st
 
 import metrics
 import rules
-from common import show_data_bar
+from common import card, show_data_bar
 from data import load
 from views.role import role_options
 
@@ -49,23 +49,24 @@ def render(f) -> None:
     if table.empty:
         st.info("ยังไม่มีทักษะที่ขอในอย่างน้อย 20% ของประกาศของอาชีพใดเลย")
         return
-    st.caption(
-        f"แสดงทักษะที่อย่างน้อย 1 อาชีพขอใน ≥ {metrics.SHARED_THRESHOLD:.0%} ของประกาศ · "
-        "'ใช้ร่วมกัน' คือทุกอาชีพที่เลือกขอถึงเกณฑ์นี้"
-    )
-    names = list(per_role)
-    shown = table.copy()
-    shown[names] = shown[names] * 100
-    st.dataframe(
-        shown.rename(columns={"skill_name": "ทักษะ", "kind": "ประเภท"}),
-        hide_index=True,
-        column_config={
-            name: st.column_config.ProgressColumn(
-                f"{name} (%)", format="%.0f%%", min_value=0, max_value=100
-            )
-            for name in names
-        },
-    )
-    shared = table[table["kind"] == "ใช้ร่วมกัน"]["skill_name"].tolist()
-    if shared:
-        st.success("เรียนแล้วเปิดทางได้ทุกอาชีพที่เลือก: " + ", ".join(shared[:10]))
+    with card("compare"):
+        st.caption(
+            f"แสดงทักษะที่อย่างน้อย 1 อาชีพขอใน ≥ {metrics.SHARED_THRESHOLD:.0%} ของประกาศ · "
+            "'ใช้ร่วมกัน' คือทุกอาชีพที่เลือกขอถึงเกณฑ์นี้"
+        )
+        names = list(per_role)
+        shown = table.copy()
+        shown[names] = shown[names] * 100
+        st.dataframe(
+            shown.rename(columns={"skill_name": "ทักษะ", "kind": "ประเภท"}),
+            hide_index=True,
+            column_config={
+                name: st.column_config.ProgressColumn(
+                    f"{name} (%)", format="%.0f%%", min_value=0, max_value=100
+                )
+                for name in names
+            },
+        )
+        shared = table[table["kind"] == "ใช้ร่วมกัน"]["skill_name"].tolist()
+        if shared:
+            st.success("เรียนแล้วเปิดทางได้ทุกอาชีพที่เลือก: " + ", ".join(shared[:10]))

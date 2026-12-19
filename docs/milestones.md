@@ -50,6 +50,7 @@
 - [x] กฎแสดงผล: เตือนเมื่อ < 20 ประกาศ, ซ่อนเงินเดือนเมื่อ < 10, ลูกศรเมื่อเปลี่ยน > 5 จุด (`dashboard/rules.py` + เทสต์)
 - [x] user ฐานข้อมูลแบบอ่านอย่างเดียวสำหรับ dashboard (`migrations/admin/dashboard_reader.sql` รันบน Supabase 2026-12-19, Matcha ตั้งรหัสแล้ว)
 - [x] Deploy และใส่ลิงก์ใน README (Streamlit Community Cloud 2026-12-19)
+- [x] ปรับหน้าตาเป็นโทนมืดโปร่ง ข้อมูลแต่ละชิ้นอยู่ในการ์ด (`.streamlit/config.toml` + `card()` / CSS ใน `dashboard/common.py`, 2026-12-19)
 
 **ด่านก่อนเริ่มเฟส 2:** มีข้อมูลครบ 2 ไตรมาส (Matcha ให้เริ่มก่อนได้ 2026-12-19; ส่วนที่ต้องใช้ 2 ไตรมาสมีแค่อัตราเติบโต ดู `decisions.md`)
 
