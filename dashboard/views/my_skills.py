@@ -45,7 +45,15 @@ def render(f) -> None:
         default=_from_url("skill", set(all_skills)),
         key="my_skills",
     )
-    st.query_params.from_dict({"role": chosen, "skill": owned})
+    hide_soft = st.checkbox(
+        "ซ่อน soft skill และภาษา (ดูเฉพาะทักษะเทคนิค)",
+        value=st.query_params.get("soft") != "show",
+        key="my_hide_soft",
+    )
+    params = {"role": chosen, "skill": owned}
+    if not hide_soft:
+        params["soft"] = "show"
+    st.query_params.from_dict(params)
     st.caption(
         "ไม่ต้องล็อกอินและไม่เก็บข้อมูลของคุณ ตัวเลือกอยู่ในลิงก์ของหน้านี้ "
         "bookmark ไว้แล้วกลับมาเปิดจะเห็นของเดิม · รายการทักษะมีเฉพาะที่เคยพบในประกาศ"
@@ -64,13 +72,16 @@ def render(f) -> None:
             ].sum()
         )
         shares = metrics.skill_shares(rq, rs, f.quarter, roles=[role_id], levels=f.levels)
+        if hide_soft:
+            shares = gap.technical_only(shares)
         profiles[name] = gap.role_profile(shares)
     show_data_bar(sum(counts.values()), [f.quarter])
     owned_set = set(owned)
 
     st.subheader("ความพร้อมต่ออาชีพ")
     st.caption(
-        f"เทียบกับทักษะ {gap.TOP_SKILLS} อันดับแรกที่ประกาศระดับ {levels_label} ขอ "
+        f"เทียบกับทักษะ{'เทคนิค ' if hide_soft else ' '}{gap.TOP_SKILLS} อันดับแรก"
+        f"ที่ประกาศระดับ {levels_label} ขอ "
         "ทักษะที่ถูกขอบ่อยมีน้ำหนักมาก และทักษะที่ประกาศระบุว่า 'ต้องมี' นับสูงสุด 2 เท่า"
     )
     cols = st.columns(len(chosen), border=True)
