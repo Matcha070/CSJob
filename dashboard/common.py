@@ -34,6 +34,34 @@ STYLE = """
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   padding: 1.1rem 1.25rem !important;
 }
+/* buttons and other clickable bits grow a little under the mouse */
+[data-testid="stSidebarNavLink"],
+[data-testid="stButton"] button,
+[data-testid="stDownloadButton"] button,
+[data-testid="stLinkButton"] a,
+[data-testid="stFormSubmitButton"] button,
+[data-testid="stExpander"] summary,
+[data-testid="stSidebarCollapseButton"] button,
+[data-tag] {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+[data-testid="stSidebarNavLink"]:hover,
+[data-testid="stButton"] button:hover,
+[data-testid="stDownloadButton"] button:hover,
+[data-testid="stLinkButton"] a:hover,
+[data-testid="stFormSubmitButton"] button:hover,
+[data-testid="stSidebarCollapseButton"] button:hover,
+[data-tag]:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+[data-testid="stExpander"] summary:hover { transform: scale(1.01); }
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="stSidebarNavLink"]:hover, [data-testid="stButton"] button:hover,
+  [data-testid="stDownloadButton"] button:hover, [data-testid="stLinkButton"] a:hover,
+  [data-testid="stFormSubmitButton"] button:hover, [data-testid="stExpander"] summary:hover,
+  [data-testid="stSidebarCollapseButton"] button:hover, [data-tag]:hover { transform: none; }
+}
 [data-testid="stMetricLabel"] p { opacity: 0.7; font-size: 0.9rem; }
 [data-testid="stMetricValue"] { letter-spacing: -0.02em; }
 h1 { font-weight: 700 !important; letter-spacing: -0.01em; }
