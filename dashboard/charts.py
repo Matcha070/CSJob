@@ -1,4 +1,4 @@
-"""Bar charts with a hover highlight: the bar under the mouse lights up.
+"""Bar charts with a hover highlight: only the bar under the mouse lights up.
 
 st.bar_chart can't do per-bar hover, so these build the same charts in Altair (which
 Streamlit itself uses for st.bar_chart) and add a pointer selection."""
@@ -29,7 +29,8 @@ def build_bar_chart(
 ) -> alt.Chart:
     """One bar per `category` (sorted by `value` when horizontal), or stacked by `color`.
     `category_name` names the category in the tooltip; `category_title` is the axis title."""
-    hover = alt.selection_point(on="pointerover", clear="pointerout", fields=[color or category])
+    fields = [category, color] if color else [category]  # one bar, or one stacked segment
+    hover = alt.selection_point(on="pointerover", clear="pointerout", fields=fields)
     cat_enc = alt.Y if horizontal else alt.X
     val_enc = alt.X if horizontal else alt.Y
     sort = "-x" if horizontal else None
@@ -42,23 +43,16 @@ def build_bar_chart(
             alt.Tooltip(f"{value}:Q", title=value_title, format=",.0f"),
         ],
     }
-    # while the mouse is on a bar, the others fade so the hovered one stands out
-    opacity = alt.condition(hover, alt.value(1.0), alt.value(0.4))
-    if color:
-        paint = alt.Color(f"{color}:N", title=color)
-        stroke = alt.condition(hover, alt.value(HIGHLIGHT), alt.value(None), empty=False)
-    else:
-        paint = alt.condition(hover, alt.value(HIGHLIGHT), alt.value(BAR), empty=False)
-        stroke = alt.value(None)
+    # only the bar under the mouse changes colour; every other bar keeps its own
+    base = alt.Color(f"{color}:N", title=color) if color else alt.value(BAR)
+    paint = alt.condition(hover, alt.value(HIGHLIGHT), base, empty=False)
     return (
         alt.Chart(data)
-        .mark_bar(cornerRadius=4, strokeWidth=2)
+        .mark_bar(cornerRadius=4)
         .encode(
             encodings["category"],
             encodings["value"],
             color=paint,
-            opacity=opacity,
-            stroke=stroke,
             tooltip=encodings["tooltip"],
         )
         .add_params(hover)
