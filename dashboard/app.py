@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 import streamlit as st
 
+import common
 import rules
 from data import load
 
@@ -49,6 +50,7 @@ def sidebar_filters() -> Filters | None:
 
 def main() -> None:
     st.set_page_config(page_title="ตลาดงานสาย tech ในไทย", page_icon="📊", layout="wide")
+    common.apply_style()
     filters = sidebar_filters()
 
     from views import about, compare, my_skills, overview, role  # noqa: PLC0415 (after page config)

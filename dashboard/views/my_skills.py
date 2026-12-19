@@ -9,7 +9,7 @@ import streamlit as st
 import gap
 import metrics
 import rules
-from common import show_data_bar, warn_if_low
+from common import card, show_data_bar, warn_if_low
 from data import load
 from views.role import role_options
 
@@ -73,7 +73,7 @@ def render(f) -> None:
         f"เทียบกับทักษะ {gap.TOP_SKILLS} อันดับแรกที่ประกาศระดับ {levels_label} ขอ "
         "ทักษะที่ถูกขอบ่อยมีน้ำหนักมาก และทักษะที่ประกาศระบุว่า 'ต้องมี' นับสูงสุด 2 เท่า"
     )
-    cols = st.columns(len(chosen))
+    cols = st.columns(len(chosen), border=True)
     for col, name in zip(cols, profiles, strict=True):
         with col:
             n = counts[name]
@@ -86,24 +86,25 @@ def render(f) -> None:
             st.caption(f"มี {has}/{total} ทักษะหลัก · จาก {n:,} ประกาศ ไตรมาส {f.quarter}")
             warn_if_low(n)
 
-    st.subheader(f"ควรเรียนอะไรต่อ ({gap.TOP_RECOMMENDATIONS} อันดับ)")
-    has_prev = any(p["growth"].notna().any() for p in profiles.values())
-    st.caption(
-        "เรียงตาม % ของประกาศที่ขอ × (1 + อัตราเติบโตจากไตรมาสก่อน) "
-        f"และได้คะแนนเพิ่ม {gap.MULTI_ROLE_BONUS:.0%} ต่ออาชีพเป้าหมายที่ใช้ทักษะนั้นเพิ่มอีก 1 อาชีพ"
-        + (
-            ""
-            if has_prev
-            else f" · ยังไม่มีข้อมูลไตรมาสก่อนที่มีอย่างน้อย {rules.MIN_POSTINGS} ประกาศ จึงยังไม่คิดอัตราเติบโต"
+    with card("next"):
+        st.subheader(f"ควรเรียนอะไรต่อ ({gap.TOP_RECOMMENDATIONS} อันดับ)")
+        has_prev = any(p["growth"].notna().any() for p in profiles.values())
+        st.caption(
+            "เรียงตาม % ของประกาศที่ขอ × (1 + อัตราเติบโตจากไตรมาสก่อน) "
+            f"และได้คะแนนเพิ่ม {gap.MULTI_ROLE_BONUS:.0%} ต่ออาชีพเป้าหมายที่ใช้ทักษะนั้นเพิ่มอีก 1 อาชีพ"
+            + (
+                ""
+                if has_prev
+                else f" · ยังไม่มีข้อมูลไตรมาสก่อนที่มีอย่างน้อย {rules.MIN_POSTINGS} ประกาศ จึงยังไม่คิดอัตราเติบโต"
+            )
         )
-    )
-    recs = gap.recommend(profiles, owned_set)
-    if recs.empty:
-        st.success("คุณมีทักษะหลักของอาชีพที่เลือกครบแล้ว")
-        return
-    for i, row in recs.iterrows():
-        st.markdown(f"**{i + 1}. {row['skill_name']}**")
-        st.caption(gap.reason(row, levels_label, f.quarter))
+        recs = gap.recommend(profiles, owned_set)
+        if recs.empty:
+            st.success("คุณมีทักษะหลักของอาชีพที่เลือกครบแล้ว")
+            return
+        for i, row in recs.iterrows():
+            st.markdown(f"**{i + 1}. {row['skill_name']}**")
+            st.caption(gap.reason(row, levels_label, f.quarter))
 
     with st.expander("ทักษะหลักของแต่ละอาชีพ"):
         for name, profile in profiles.items():

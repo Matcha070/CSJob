@@ -1,5 +1,22 @@
 [theme]
-base = "light"
+# Dark, see-through "glass" look; the cards themselves are styled in dashboard/common.py
+base = "dark"
+primaryColor = "#f4b860"
+backgroundColor = "#0e1014"
+secondaryBackgroundColor = "#1a1d24"
+textColor = "#e9e7e3"
+borderColor = "#2c303a"
+showWidgetBorder = true
+baseRadius = "14px"
+buttonRadius = "full"
+font = "IBM Plex Sans Thai:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"
+headingFont = "IBM Plex Sans Thai"
+metricValueFontWeight = 600
+chartCategoricalColors = ["#f4b860", "#6fd3c1", "#a99cf5", "#f28b82", "#7fb6f5", "#d7d39a"]
+
+[theme.sidebar]
+backgroundColor = "#12151b"
+secondaryBackgroundColor = "#1c2029"
 
 [server]
 headless = true
