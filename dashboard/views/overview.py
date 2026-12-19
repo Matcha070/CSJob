@@ -2,6 +2,7 @@
 
 import pandas as pd
 import streamlit as st
+from charts import bar_chart
 
 import metrics
 import rules
@@ -30,25 +31,24 @@ def render(f) -> None:
         st.subheader("จำนวนประกาศต่อกลุ่มอาชีพ")
         by_group = sel.groupby("role_group", as_index=False)["posting_count"].sum()
         by_group["กลุ่ม"] = by_group["role_group"].map(rules.GROUP_LABELS)
-        st.bar_chart(
+        bar_chart(
             by_group,
-            x="กลุ่ม",
-            y="posting_count",
-            y_label="ประกาศ",
+            "กลุ่ม",
+            "posting_count",
+            category_name="กลุ่ม",
+            value_title="ประกาศ",
             horizontal=True,
-            sort="-posting_count",
         )
     with right:
         st.subheader("จำนวนประกาศต่ออาชีพ")
         by_role = sel.groupby("role_name", as_index=False)["posting_count"].sum()
-        st.bar_chart(
+        bar_chart(
             by_role,
-            x="role_name",
-            y="posting_count",
-            x_label="",
-            y_label="ประกาศ",
+            "role_name",
+            "posting_count",
+            category_name="อาชีพ",
+            value_title="ประกาศ",
             horizontal=True,
-            sort="-posting_count",
         )
 
     with card("trend"):
@@ -62,7 +62,14 @@ def render(f) -> None:
             st.info("ยังมีข้อมูลไม่ครบ 2 ไตรมาส จึงยังไม่แสดงเทรนด์")
         else:
             trend["กลุ่ม"] = trend["role_group"].map(rules.GROUP_LABELS)
-            st.bar_chart(trend, x="quarter", y="posting_count", color="กลุ่ม", y_label="ประกาศ")
+            bar_chart(
+                trend,
+                "quarter",
+                "posting_count",
+                category_name="ไตรมาส",
+                value_title="ประกาศ",
+                color="กลุ่ม",
+            )
             st.caption(f"ไตรมาส {f.quarters[0]} ถึง {f.quarters[-1]}")
 
     shares = metrics.skill_shares(
@@ -74,14 +81,13 @@ def render(f) -> None:
         st.caption(f"% ของ {n:,} ประกาศที่ขอทักษะนั้น")
         top = shares.head(10).copy()
         top["percent"] = top["share"] * 100
-        st.bar_chart(
+        bar_chart(
             top,
-            x="skill_name",
-            y="percent",
-            x_label="",
-            y_label="% ของประกาศ",
+            "skill_name",
+            "percent",
+            category_name="ทักษะ",
+            value_title="% ของประกาศ",
             horizontal=True,
-            sort="-percent",
         )
     with right:
         st.subheader("ทักษะที่เพิ่มขึ้นเร็วที่สุด")

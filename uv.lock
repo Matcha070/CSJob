@@ -474,6 +474,7 @@ name = "jobmarket"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "altair" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pyyaml" },
     { name = "streamlit" },
@@ -488,6 +489,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "altair", specifier = ">=6.4.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.10" },
     { name = "pyyaml", specifier = ">=6.0.5" },
     { name = "streamlit", specifier = ">=1.68.0" },
